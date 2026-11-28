@@ -55,6 +55,9 @@ def main():
     names = [d['name'] for d in ev['drops']]
     ends = {nm: (starts[names[i + 1]] if i + 1 < len(names) else ev['total']) for i, nm in enumerate(names)}
 
+    cfg_p0 = os.path.join(HERE, '..', 'voice', 'config.json')
+    if os.path.exists(cfg_p0) and json.load(open(cfg_p0)).get('mode') == 'off':
+        print('VOICE_UNAVAILABLE anlatım kapalı (voice/config.json mode=off)'); sys.exit(2)
     try:
         import torch
         from omnivoice import OmniVoice
