@@ -1,4 +1,4 @@
-"""Seslendirme (OmniVoice klonu) — audio_<kod>.wav üstüne sahne sahne anlatım ekler.
+"""Seslendirme (OmniVoice; ../voice/config.json: mode "design" = tarifle anlatıcı, "clone" = ref.wav klonu) — audio_<kod>.wav üstüne sahne sahne anlatım ekler.
 
 Kullanım:  MATCH=<kod> python3 voice.py   (önce render.py full + audio.py çalışmış olmalı)
 Çıktı:     audio_<kod>_vo.wav   (müzik anlatım sırasında kısılır)
@@ -59,8 +59,14 @@ def main():
         import torch
         from omnivoice import OmniVoice
         model = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
-        ref_text = open(REF_TXT, encoding='utf8').read().strip() if os.path.exists(REF_TXT) else None
-        prompt = model.create_voice_clone_prompt(ref_audio=REF, ref_text=ref_text) if ref_text else model.create_voice_clone_prompt(ref_audio=REF)
+        cfg_p = os.path.join(HERE, '..', 'voice', 'config.json')
+        cfg = json.load(open(cfg_p)) if os.path.exists(cfg_p) else {'mode': 'clone'}
+        if cfg.get('mode') == 'design':   # kimsenin sesi değil: tarifle üretilen anlatıcı
+            prompt, instruct = None, cfg.get('instruct', 'male, middle-aged, low pitch')
+        else:
+            instruct = None
+            ref_text = open(REF_TXT, encoding='utf8').read().strip() if os.path.exists(REF_TXT) else None
+            prompt = model.create_voice_clone_prompt(ref_audio=REF, ref_text=ref_text) if ref_text else model.create_voice_clone_prompt(ref_audio=REF)
     except Exception as e:  # ağ (huggingface.co) / kurulum sorunu
         print('VOICE_UNAVAILABLE', repr(e)[:400]); sys.exit(2)
 
@@ -69,8 +75,8 @@ def main():
     voice = np.zeros(total_n, np.float32)
     items = [(nm, t) for nm, t in vo.items() if nm in starts and t.strip()]
     steps = int(os.environ.get('VO_STEPS', '16'))   # CPU'da hız için 32 yerine 16 adım
-    audios = model.generate(text=[t for _, t in items], language=['tr'] * len(items),
-                            voice_clone_prompt=[prompt] * len(items), num_step=steps)
+    kw = dict(instruct=[instruct] * len(items)) if instruct else dict(voice_clone_prompt=[prompt] * len(items))
+    audios = model.generate(text=[t for _, t in items], language=['tr'] * len(items), num_step=steps, **kw)
     for (nm, text), audio in zip(items, audios):
         x = resample(np.asarray(audio, np.float32), 24000, SR)
         room = ends[nm] - starts[nm] - LEAD - TAIL

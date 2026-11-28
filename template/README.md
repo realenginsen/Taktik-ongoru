@@ -15,7 +15,7 @@ pip install playwright numpy scipy --break-system-packages   # playwright zaten 
    → `prev_<kod>/` altındaki kareleri MUTLAKA açıp bak (çakışan etiket, kadraj dışı oyuncu, okunmayan metin).
 3. Tam render: `MATCH=<kod> python3 render.py full` → `out_<kod>/*.mp4` + `audio_events_<kod>.json`
 4. Ses: `MATCH=<kod> python3 audio.py` → `audio_<kod>.wav` (özgün müzik + efekt, telifsiz)
-4b. Seslendirme (Demiralp'in sesi, OmniVoice klonu; referans `../voice/ref.wav`):
+4b. Seslendirme (OmniVoice; ses ayarı `../voice/config.json`: "design" = tarifle üretilen anlatıcı, "clone" = `../voice/ref.wav` klonu):
    `pip install omnivoice --break-system-packages` (ağırlıklar huggingface.co'dan iner; ilk çalışma birkaç dk sürer)
    matches/<kod>.js sonuna `M.vo = { intro, context, lineups, cards, s1.., pred }` metinlerini ekle
    (sahne süresine sığsın: ~2.3 kelime/sn; rakamları yazıyla yaz). Sonra `MATCH=<kod> python3 voice.py`
