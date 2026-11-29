@@ -1,5 +1,15 @@
 {
   "aktif": true,
   "not": "v2 analiz formati 28.11.2026da onaylandi. Her Rockets macindan sonra (Alperen oynadiysa) 09:00 TSI story.",
-  "posted": []
+  "posted": [
+    {
+      "gameId": "401910050",
+      "tarih": "2026-11-28",
+      "rakip": "PHI",
+      "skor": "HOU 131–93 PHI",
+      "dosya": "alperen/videos/2026-11-28_hou-phi_analiz.mp4",
+      "media_id": "18025420418939722",
+      "paylasim": "2026-11-29 TSİ (elle, kullanıcı isteğiyle)"
+    }
+  ]
 }
