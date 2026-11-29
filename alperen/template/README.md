@@ -14,9 +14,16 @@ Inter yoksa: `curl -sSL -o fonts/Inter.ttf https://raw.githubusercontent.com/goo
 ```
 python3 render.py mac.json ../gorseller x.mp4 preview 2.5 8 15 24 30 36.5 40 46   # prev/ karelerini AÇ BAK
 python3 render.py mac.json ../gorseller video.mp4
-python3 music.py mac.json music.wav
+python3 music.py mac.json music.wav ../muzik/<parça.mp3> <başlangıç>   # sıradaki parça (aşağıda MÜZİK)
 ffmpeg -y -i video.mp4 -i music.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 44100 -c:a aac -b:a 160k -shortest -movflags +faststart ../videos/<YYYY-MM-DD>_hou-<rakip>_analiz.mp4
 ```
+
+## MÜZİK (kullanıcının parçaları, sırayla)
+- Parçalar `alperen/muzik/`, liste ve başlangıç saniyeleri `alperen/muzik/liste.json`. Sıradaki parçanın indeksi `alperen/state.json` → `muzik_sira`.
+- Her videoda `parcalar[muzik_sira % len(parcalar)]` kullanılır: `python3 music.py mac.json music.wav ../muzik/<dosya> <baslangic>` (parça videodan kısaysa yumuşak geçişle döngüye girer; şut sesleri parçanın üstüne hafifçe eklenir).
+- Story paylaşılınca `muzik_sira` 1 artırılır ve `posted` kaydına `muzik` (dosya adı) yazılır.
+- Kullanıcı yeni parça verene kadar bu 3 parça dönerek kullanılır. Yeni parça gelince `muzik/` içine sıradaki numarayla eklenir, liste.json'a yazılır (en enerjik 48 sn'nin başı `baslangic`). Liste boşsa ya da dosya yoksa eski sentez müzik (`music.py mac.json music.wav`) kullanılır.
+- Not: Instagram'ın uygulama içi müzik kütüphanesi API ile eklenemez; parça videoya gömülür.
 
 ## VERİ (hafızadan rakam yok)
 1. Maçın ESPN gameId'si: WebFetch `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD` (ABD tarihi) → Rockets maçının `id`'si, skor, iç saha/deplasman, durum "Final".

@@ -1,0 +1,8 @@
+{
+  "not": "Kullanıcının verdiği parçalar; story'lerde sırayla kullanılır (state.json 'muzik_sira' = sıradaki parçanın indeksi). Yeni parça gelince listeye eklenir. baslangic = parçanın videoda kullanılan bölümünün başladığı saniye.",
+  "parcalar": [
+    {"dosya": "01_put-orbit-in-your-shoes.mp3", "ad": "Houston Put Orbit In Your Shoes", "baslangic": 120},
+    {"dosya": "02_this-is-houston-thats-a-problem.mp3", "ad": "This is Houston, That's a Problem", "baslangic": 27},
+    {"dosya": "03_reel-audio-21771.mp3", "ad": "Reel Audio 21771 (20 sn, döngü)", "baslangic": 0}
+  ]
+}
