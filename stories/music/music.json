@@ -1,0 +1,12 @@
+{
+  "_aciklama": "Story müzik havuzu (hesap sahibi 29.11.2026'da yükledi). Kural: her ISO haftası (Pazartesi-Pazar) 7 parçanın her biri tam 1 kez çalar. Her gün, o hafta henüz çalmamış parçalar arasından günün havasına en uygun olanı seç. Seçim stories/state.json 'music_log' listesine yazılır. Özellikler librosa analizinden (tempo, parlaklık, perküsyon oranı, dinamik aralık).",
+  "tracks": [
+    {"file": "stories/music/derbi-atesi_61203.mp3", "sure_sn": 59.0, "bpm": 172, "karakter": "en hızlı ve en parlak, yoğun perküsyon; coşkulu", "uygun_gun": "derbi (GS/FB/BJK/TS kendi aralarında), Türk takımlarının Avrupa gecesi, menünün en dolu/heyecanlı günü"},
+    {"file": "stories/music/buyuk-gece_18773.mp3", "sure_sn": 60.1, "bpm": 92, "karakter": "geniş dinamik aralık (sessizden yükselen), vurucu; epik/dramatik", "uygun_gun": "milli maç, final/eleme, iki büyük takımın dev kapışması (ör. Arsenal-City, El Clasico), kritik viraj"},
+    {"file": "stories/music/dolu-sofra_12368.mp3", "sure_sn": 45.1, "bpm": 129, "karakter": "parlak, akıcı, enerjik pop havası", "uygun_gun": "çok maçlı hafta sonu, uzun menü, keyifli/şenlikli gündem"},
+    {"file": "stories/music/kisa-vurus_2658.mp3", "sure_sn": 18.8, "bpm": 118, "karakter": "kısa, yüksek sesli ve tok; tek vuruşluk", "uygun_gun": "az maçlı ama tek önemli maçı olan gün, kısa menü"},
+    {"file": "stories/music/esnaf-groove_19111.mp3", "sure_sn": 46.4, "bpm": 108, "karakter": "orta tempolu, dengeli groove", "uygun_gun": "sıradan hafta içi / normal lig günü, orta yoğunluk"},
+    {"file": "stories/music/sakin-akis_31319.mp3", "sure_sn": 54.5, "bpm": 112, "karakter": "melodik, koyu tonlu, perküsyonu çok az; akışkan", "uygun_gun": "sakin gün, gece geç maçlar, Alperen/NBA ağırlıklı menü, hafta başı"},
+    {"file": "stories/music/demli-cay_8087.mp3", "sure_sn": 35.1, "bpm": 54, "karakter": "en yavaş ve en yumuşak; duygusal/dingin", "uygun_gun": "maç kıtlığı, Pazartesi sabahı, hüzünlü gündem (ağır yenilgi sonrası, veda), az kanallı gün"}
+  ]
+}
