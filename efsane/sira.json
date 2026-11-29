@@ -6,10 +6,11 @@
     "spor": "Futbol",
     "slug": "metin-oktay",
     "tip": "bilinen",
-    "durum": "onaylandi",
+    "durum": "paylasildi",
     "video": "efsane/videos/2026-12-06_metin-oktay.mp4",
     "trailer": "efsane/videos/2026-11-27_metin-oktay_trailer.mp4",
-    "trailer_onay": true
+    "trailer_onay": true,
+    "media_id": "18079196051480670"
   },
   {
     "tarih": "2026-12-06",
