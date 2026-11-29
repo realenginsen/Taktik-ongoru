@@ -1,0 +1,490 @@
+{
+ "slug": "2026-11-28_hou-phi",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "kirmizi",
+ "match": {
+  "date": "28 KASIM 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "PHI",
+  "hs": 131,
+  "as": 93,
+  "venue": "TOYOTA CENTER"
+ },
+ "line": {
+  "pts": 21,
+  "reb": 7,
+  "oreb": 1,
+  "ast": 4,
+  "fgm": 9,
+  "fga": 15,
+  "tpm": 0,
+  "tpa": 2,
+  "ftm": 3,
+  "fta": 3,
+  "min": 31,
+  "pm": "+16",
+  "to": 0
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 2,
+   "fg": "1/2",
+   "team": [
+    36,
+    26
+   ]
+  },
+  {
+   "q": 2,
+   "pts": 6,
+   "fg": "3/7",
+   "team": [
+    26,
+    24
+   ]
+  },
+  {
+   "q": 3,
+   "pts": 7,
+   "fg": "3/4",
+   "team": [
+    31,
+    25
+   ],
+   "ft": "1/1"
+  },
+  {
+   "q": 4,
+   "pts": 6,
+   "fg": "2/2",
+   "team": [
+    38,
+    18
+   ],
+   "ft": "2/2"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "7:57",
+   "tip": "TERS TURNİKE",
+   "ft": 3,
+   "x": 27,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "0:55",
+   "tip": "JUMPER · BLOK",
+   "ft": 10,
+   "x": 15,
+   "y": 0,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "10:48",
+   "tip": "TURNİKE",
+   "ft": 3,
+   "x": 27,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "10:26",
+   "tip": "ALLEY-OOP TURNİKE",
+   "ft": 3,
+   "x": 23,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "9:23",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 25,
+   "x": 34,
+   "y": 24,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 2,
+   "clk": "7:04",
+   "tip": "SMAÇ",
+   "ft": 2,
+   "x": 26,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "3:43",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 27,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "2:39",
+   "tip": "TAMAMLAMA",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "1:11",
+   "tip": "ÜÇLÜK · KÖŞE",
+   "ft": 23,
+   "x": 48,
+   "y": 8,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "10:53",
+   "tip": "ORTA MESAFE",
+   "ft": 20,
+   "x": 13,
+   "y": 16,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "10:15",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 23,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "9:19",
+   "tip": "PENETRE KANCA",
+   "ft": 4,
+   "x": 26,
+   "y": 4,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "1:40",
+   "tip": "TAMAMLAMA",
+   "ft": 2,
+   "x": 25,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "10:06",
+   "tip": "PENETRE TURNİKE",
+   "ft": 4,
+   "x": 22,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "7:25",
+   "tip": "İKİLİK",
+   "ft": 3,
+   "x": 22,
+   "y": 0,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "8/11",
+  "paint": "0/0",
+  "mid": "1/2",
+  "left": "0/0",
+  "right": "0/1",
+  "corner": "0/1"
+ },
+ "fts": [
+  [
+   3,
+   "1:40",
+   1
+  ],
+  [
+   4,
+   "8:06",
+   1
+  ],
+  [
+   4,
+   "8:06",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 8/11",
+   "9 İSABETİN 8'İ ASİSTLİ",
+   "2 ÜÇLÜK DENEMESİ · İKİSİ DE KAÇTI"
+  ],
+  "quarters": [
+   "İKİNCİ YARI: 5/6 SAHA İÇİ · 13 SAYI",
+   "4. ÇEYREK: ROCKETS 38–18"
+  ],
+  "ft": "Ç3'TE AND-ONE · Ç4'TE 2/2",
+  "ft_tag": "KUSURSUZ",
+  "play": [
+   "4 ASİST · 0 TOP KAYBI",
+   "7 RİBAUND (6 SAVUNMA)",
+   "ROCKETS 36 ASİST · 9 TOP KAYBI"
+  ],
+  "record": [
+   "MAÇIN EN SKORERİ",
+   "ROCKETS %59 · SEZON REKORU",
+   "SIRADAKİ: LAKERS · 30 KASIM"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "",
+ "card_line": "%60 SAHA İÇİ · %100 SERBEST ATIŞ",
+ "card_photo": "01_kukreme",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–76ERS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   25,
+   21.5,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   7,
+   22,
+   "mid",
+   "ORTA MESAFE"
+  ],
+  [
+   43.5,
+   22,
+   "right",
+   "SAĞ KANAT"
+  ],
+  [
+   40.5,
+   12.5,
+   "corner",
+   "KÖŞE"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "4",
+   "ASİST",
+   "0 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "7",
+   "RİBAUND",
+   "6 SAVUNMA · 1 HÜCUM"
+  ]
+ ],
+ "final_photo": "13_isaret",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   20,
+   "groove"
+  ],
+  [
+   20,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN play-by-play API (gameId 401910050, şut koordinatları ve tipleri)",
+  "ESPN core API oyuncu istatistiği (box score)",
+  "ESPN maç özeti (%59 sezon rekoru, 36 asist, 3 maçlık seri, sıradaki maç Lakers)",
+  "CBS Sports (9/15, %59 sezon rekoru)",
+  "Parlae / NerdSports (maçın en skoreri, sıradaki maç 30 Kasım Lakers)"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   1
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   12.0,
+   0
+  ],
+  [
+   12.5,
+   0
+  ],
+  [
+   13.0,
+   0
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   0
+  ],
+  [
+   15.5,
+   1
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   0
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   17.5,
+   1
+  ],
+  [
+   18.0,
+   1
+  ],
+  [
+   34.3,
+   1
+  ],
+  [
+   34.55,
+   1
+  ],
+  [
+   34.8,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 20.0
+}

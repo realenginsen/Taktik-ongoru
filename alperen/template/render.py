@@ -164,7 +164,7 @@ def sc_card(fr, t):
     T(d, (80, 430), 'MAÇ KARTI', F(IK, 34), GOLD, 'lm', a)
     T(d, (80, 485), f"{LN['min']} DAKİKA · ARTI/EKSİ {LN['pm']}", F(IB, 30), GREY, 'lm', a)
     fr.alpha_composite(l)
-    badge(fr, '01_kukreme', 900, 470, 170, a, .7 + .3 * ebk(lt / .4))
+    badge(fr, cfg.get('card_photo', '01_kukreme'), 900, 470, 170, a, .7 + .3 * ebk(lt / .4))
     boxes = [(f"{int(LN['pts'] * eo((lt - .2) / .6))}", 'SAYI', True, None), (f"{int(LN['reb'] * eo((lt - .45) / .6))}", 'RİBAUND', True, f"{LN['oreb']} HÜCUM"),
              (f"{int(LN['ast'] * eo((lt - .7) / .6))}", 'ASİST', True, None),
              (f"{LN['fgm']}/{LN['fga']}", 'SAHA İÇİ', False, None), (f"{LN['tpm']}/{LN['tpa']}", 'ÜÇLÜK', False, None), (f"{LN['ftm']}/{LN['fta']}", 'SERBEST ATIŞ', False, None)]
@@ -177,14 +177,14 @@ def sc_card(fr, t):
         stat_box(d, x, y, 306, 300, v, lab, ai, hl, sub)
         fr.alpha_composite(shift(l, int(50 * (1 - ai))))
     # triple-double rozeti
-    ab = cl((lt - 2.5) / .25)
+    ab = cl((lt - 2.5) / .25) if cfg.get('card_badge', 'TRIPLE-DOUBLE') else 0
     if ab > 0:
         l, d = lay(); s = ebk((lt - 2.5) / .35)
         d.rounded_rectangle([540 - 300 * s, 1290 - 62 * s, 540 + 300 * s, 1290 + 62 * s], int(20 * s), fill=fade(RED, ab))
-        if s > .6: T(d, (540, 1290), 'TRIPLE-DOUBLE', F(BEBAS, int(96 * s)), WHITE, 'mm', ab)
+        if s > .6: T(d, (540, 1290), cfg.get('card_badge', 'TRIPLE-DOUBLE'), F(BEBAS, int(96 * s)), WHITE, 'mm', ab)
         fr.alpha_composite(l)
     a4 = eo((lt - 3.6) / .4); l, d = lay()
-    T(d, (540, 1420), 'SEZONUN 3. · KARİYERİNİN 15.', F(IK, 36), GOLD, 'mm', a4)
+    T(d, (540, 1420 if cfg.get('card_badge', 'TRIPLE-DOUBLE') else 1300), cfg.get('card_line', 'SEZONUN 3. · KARİYERİNİN 15.'), F(IK, 36), GOLD, 'mm', a4)
     fr.alpha_composite(l)
 
 def draw_marker(d, x, y, made, k, blk=False):
@@ -253,15 +253,22 @@ def sc_map(fr, t):
         def tag(x, y, big, small, col, a_):
             w = 210; d.rounded_rectangle([x - w / 2, y - 52, x + w / 2, y + 52], 14, fill=(13, 15, 20, int(230 * a_)), outline=col + (int(255 * a_),), width=3)
             T(d, (x, y - 8), big, F(BEBAS, 72), col, 'mm', a_); T(d, (x, y + 34), small, F(IK, 20), GREY, 'mm', a_)
-        x, y = cp(36.5, 1); tag(x, y, Z['rim'], 'POTA DİBİ', GREEN, za)
-        x, y = cp(25, 21.5); tag(x, y, Z['paint'], 'BOYALI ALAN', GOLD, eo((t - ZT - .5) / .4))
-        x, y = cp(7, 13); tag(x, y, Z['left'], 'SOL KANAT', GREEN, eo((t - ZT - 1) / .4))
-        x, y = cp(43.5, 11); tag(x, y, Z['right'], 'SAĞ KANAT', MISS, eo((t - ZT - 1.5) / .4))
-        a5 = eo((t - ZT - 2) / .4)
-        for xx in (3, 47):
-            x, y = cp(xx, -2.6)
-            d.rounded_rectangle([x - 60 if xx < 25 else x - 70, y - 30, x + 70 if xx < 25 else x + 60, y + 30], 10, fill=(13, 15, 20, int(220 * a5)), outline=GREY + (int(200 * a5),), width=2)
-            T(d, (x + (5 if xx < 25 else -5), y), 'KÖŞE 0', F(IK, 22), GREY, 'mm', a5)
+        if cfg.get('zone_tags'):
+            def zc(v):
+                m_, a_ = (int(u) for u in v.split('/'))
+                return GREY if a_ == 0 else (GREEN if m_ / a_ >= .5 else MISS)
+            for j, (zx, zy, key, lab) in enumerate(cfg['zone_tags']):
+                x, y = cp(zx, zy); tag(x, y, Z[key], lab, zc(Z[key]), eo((t - ZT - .5 * j) / .4))
+        else:
+          x, y = cp(36.5, 1); tag(x, y, Z['rim'], 'POTA DİBİ', GREEN, za)
+          x, y = cp(25, 21.5); tag(x, y, Z['paint'], 'BOYALI ALAN', GOLD, eo((t - ZT - .5) / .4))
+          x, y = cp(7, 13); tag(x, y, Z['left'], 'SOL KANAT', GREEN, eo((t - ZT - 1) / .4))
+          x, y = cp(43.5, 11); tag(x, y, Z['right'], 'SAĞ KANAT', MISS, eo((t - ZT - 1.5) / .4))
+          a5 = eo((t - ZT - 2) / .4)
+          for xx in (3, 47):
+              x, y = cp(xx, -2.6)
+              d.rounded_rectangle([x - 60 if xx < 25 else x - 70, y - 30, x + 70 if xx < 25 else x + 60, y + 30], 10, fill=(13, 15, 20, int(220 * a5)), outline=GREY + (int(200 * a5),), width=2)
+              T(d, (x + (5 if xx < 25 else -5), y), 'KÖŞE 0', F(IK, 22), GREY, 'mm', a5)
         fr.alpha_composite(l)
     # alt bilgi paneli
     l, d = lay(); y0 = 1185
@@ -308,7 +315,7 @@ def sc_quarters(fr, t):
     Q = cfg['quarters']; mx = max(q['pts'] for q in Q)
     l, d = lay(); a = eo(lt / .3)
     T(d, (80, 430), 'ÇEYREK ÇEYREK', F(BEBAS, 84), WHITE, 'lm', a)
-    T(d, (80, 492), 'ALPEREN SAYI · SAHA İÇİ · ROCKETS–SUNS', F(IB, 26), GREY, 'lm', a)
+    T(d, (80, 492), cfg.get('quarters_sub', 'ALPEREN SAYI · SAHA İÇİ · ROCKETS–SUNS'), F(IB, 26), GREY, 'lm', a)
     base = 1150; top = 620; bw = 190
     d.line([60, base, 1020, base], fill=fade(LINE, a), width=3)
     for i, q in enumerate(Q):
@@ -351,23 +358,23 @@ def sc_ft(fr, t):
             else:
                 rr = 40 * s; d.line([cx - rr, cy - rr, cx + rr, cy + rr], fill=MISS + (255,), width=10); d.line([cx - rr, cy + rr, cx + rr, cy - rr], fill=MISS + (255,), width=10)
             T(d, (cx, cy + 135), f'Ç{q} · {clk}', F(IK, 26), GREY, 'mm', k)
-    ak = eo((lt - 2.0) / .3)
-    T(d, (80, 1330), f"{LN['ftm']}/{LN['fta']}", F(BEBAS, 200), MISS, 'lm', ak)
+    ak = eo((lt - 2.0) / .3); FC = GREEN if LN['ftm'] / LN['fta'] >= .75 else MISS
+    T(d, (80, 1330), f"{LN['ftm']}/{LN['fta']}", F(BEBAS, 200), FC, 'lm', ak)
     T(d, (380, 1300), f"%{round(100 * LN['ftm'] / LN['fta'])}", F(BEBAS, 120), WHITE, 'lm', ak)
     T(d, (380, 1375), cfg['insights'].get('ft_tag', ''), F(IK, 34), GOLD, 'lm', ak)
     aj = eo((lt - 2.6) / .4)
-    d.rounded_rectangle([60, 1470, 1020, 1538], 12, fill=fade(PANEL, aj)); d.rectangle([60, 1470, 70, 1538], fill=fade(MISS, aj))
+    d.rounded_rectangle([60, 1470, 1020, 1538], 12, fill=fade(PANEL, aj)); d.rectangle([60, 1470, 70, 1538], fill=fade(FC, aj))
     T(d, (95, 1504), cfg['insights']['ft'], F(IK, 30), WHITE, 'lm', aj)
     fr.alpha_composite(l)
-    badge(fr, '07_eller-basta', 920, 1320, 150, ak)
+    badge(fr, cfg.get('ft_photo', '07_eller-basta'), 920, 1320, 150, ak)
 
 def sc_play(fr, t):
     lt = t - ST['play']
     header(fr, 1)
     l, d = lay(); a = eo(lt / .3)
-    T(d, (80, 430), 'OYUN KURUCU PİVOT', F(BEBAS, 84), WHITE, 'lm', a)
+    T(d, (80, 430), cfg.get('play_title', 'OYUN KURUCU PİVOT'), F(BEBAS, 84), WHITE, 'lm', a)
     fr.alpha_composite(l)
-    items = [('04_pas', str(LN['ast']), 'ASİST', f"{LN['to']} TOP KAYBI"), ('05_ribaund-smac', str(LN['oreb']), 'HÜCUM RİBAUNDU', 'ROCKETS POTADA 51–38')]
+    items = [tuple(x) for x in cfg['play_items']] if cfg.get('play_items') else [('04_pas', str(LN['ast']), 'ASİST', f"{LN['to']} TOP KAYBI"), ('05_ribaund-smac', str(LN['oreb']), 'HÜCUM RİBAUNDU', 'ROCKETS POTADA 51–38')]
     for i, (ph, v, lab, sub) in enumerate(items):
         st = .3 + i * 1.0; k = eo((lt - st) / .35); y = 560 + i * 420
         l, d = lay()
@@ -386,7 +393,7 @@ def sc_final(fr, t):
     l, d = lay(); a = eo(lt / .3)
     T(d, (540, 470), cfg['insights'].get('record_title', 'TARİHE NOT'), F(IK, 34), GOLD, 'mm', a)
     fr.alpha_composite(l)
-    badge(fr, '06_uc-parmak', 540, 680, 260, a, .7 + .3 * ebk(lt / .4))
+    badge(fr, cfg.get('final_photo', '06_uc-parmak'), 540, 680, 260, a, .7 + .3 * ebk(lt / .4))
     l, d = lay()
     rec = cfg['insights']['record']
     for j, s in enumerate(rec):
