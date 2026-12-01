@@ -1,0 +1,516 @@
+{
+ "slug": "2026-11-30_hou-lal",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "kirmizi",
+ "match": {
+  "date": "30 KASIM 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "LAL",
+  "hs": 110,
+  "as": 105,
+  "venue": "TOYOTA CENTER"
+ },
+ "line": {
+  "pts": 27,
+  "reb": 3,
+  "oreb": 0,
+  "ast": 8,
+  "fgm": 10,
+  "fga": 14,
+  "tpm": 1,
+  "tpa": 3,
+  "ftm": 6,
+  "fta": 8,
+  "min": 36,
+  "pm": "+9",
+  "to": 2
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 5,
+   "fg": "2/4",
+   "team": [
+    26,
+    26
+   ],
+   "ft": "1/1"
+  },
+  {
+   "q": 2,
+   "pts": 2,
+   "fg": "1/3",
+   "team": [
+    25,
+    28
+   ]
+  },
+  {
+   "q": 3,
+   "pts": 7,
+   "fg": "3/3",
+   "team": [
+    27,
+    23
+   ]
+  },
+  {
+   "q": 4,
+   "pts": 13,
+   "fg": "4/4",
+   "team": [
+    32,
+    28
+   ],
+   "ft": "5/7"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "9:18",
+   "tip": "FADEAWAY",
+   "ft": 12,
+   "x": 24,
+   "y": 12,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "7:47",
+   "tip": "ÜÇLÜK · KÖŞE",
+   "ft": 23,
+   "x": 48,
+   "y": 2,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "7:01",
+   "tip": "ÜÇLÜK · KÖŞE",
+   "ft": 23,
+   "x": 48,
+   "y": 0,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "4:59",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "11:19",
+   "tip": "JUMPER",
+   "ft": 12,
+   "x": 25,
+   "y": 13,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "2:20",
+   "tip": "KANCA",
+   "ft": 4,
+   "x": 25,
+   "y": 5,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "0:21",
+   "tip": "KANCA",
+   "ft": 3,
+   "x": 24,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "10:24",
+   "tip": "PENETRE KANCA",
+   "ft": 1,
+   "x": 25,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "9:51",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 25,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "4:59",
+   "tip": "ÜÇLÜK · SOL KANAT",
+   "ft": 26,
+   "x": 8,
+   "y": 21,
+   "m": 1,
+   "three": 1
+  },
+  {
+   "q": 4,
+   "clk": "8:47",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 27,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "6:53",
+   "tip": "ALLEY-OOP SMAÇ",
+   "ft": 2,
+   "x": 27,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "5:38",
+   "tip": "PENETRE SMAÇ",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "0:54",
+   "tip": "PENETRE TURNİKE",
+   "ft": 4,
+   "x": 29,
+   "y": 2,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "8/8",
+  "paint": "1/3",
+  "mid": "0/0",
+  "left": "1/1",
+  "right": "0/0",
+  "corner": "0/2"
+ },
+ "fts": [
+  [
+   1,
+   "4:59",
+   1
+  ],
+  [
+   4,
+   "10:40",
+   1
+  ],
+  [
+   4,
+   "10:40",
+   1
+  ],
+  [
+   4,
+   "8:47",
+   1
+  ],
+  [
+   4,
+   "1:59",
+   0
+  ],
+  [
+   4,
+   "1:59",
+   1
+  ],
+  [
+   4,
+   "0:10",
+   0
+  ],
+  [
+   4,
+   "0:10",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 8/8",
+   "10 İSABETİN 5'İ ASİSTLİ",
+   "KÖŞE ÜÇLÜKLERİ 0/2"
+  ],
+  "quarters": [
+   "İKİNCİ YARI: 7/7 SAHA İÇİ · 20 SAYI",
+   "4. ÇEYREK: 13 SAYI · ROCKETS 32–28"
+  ],
+  "ft": "Ç1'DE AND-ONE · Ç4'TE 5/7",
+  "ft_tag": "SON 2 DK 2/4",
+  "play": [
+   "8 ASİST · 2 TOP KAYBI",
+   "2 BLOK · 1 TOP ÇALMA",
+   "3 RİBAUND (3 SAVUNMA)"
+  ],
+  "record": [
+   "ÜST ÜSTE 4. GALİBİYET",
+   "Ç3 SONU 78–77 · Ç4'TE 32–28",
+   "SIRADAKİ: RAPTORS · 1 ARALIK"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "",
+ "card_line": "%71 SAHA İÇİ · 8 ASİST",
+ "card_photo": "11_penetre",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–LAKERS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   25,
+   21.5,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   8,
+   15,
+   "left",
+   "SOL KANAT"
+  ],
+  [
+   40.5,
+   10,
+   "corner",
+   "KÖŞE"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "8",
+   "ASİST",
+   "2 TOP KAYBI"
+  ],
+  [
+   "12_blok",
+   "2",
+   "BLOK",
+   "1 TOP ÇALMA"
+  ]
+ ],
+ "final_photo": "09_havlu-gurur",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   20,
+   "groove"
+  ],
+  [
+   20,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910064, 443 play, 23 sayfa; şut koordinatları ve tipleri). Ç1 sonu yarı saha heave'i (seq 153) box score'da FGA sayılmadığı için haritaya alınmadı.",
+  "ESPN core API oyuncu istatistiği ve çeyrek skorları",
+  "Yahoo Sports (4. galibiyet üst üste, Dončić 26, sıradaki Raptors 1 Aralık)",
+  "Yardbarker/Ball Exclusives (110-105, Şengün 27, Thompson 22, 4. galibiyet, sıradaki Raptors)"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   1
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   12.0,
+   0
+  ],
+  [
+   12.5,
+   1
+  ],
+  [
+   13.0,
+   0
+  ],
+  [
+   13.5,
+   0
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   1
+  ],
+  [
+   15.5,
+   1
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   1
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   17.5,
+   1
+  ],
+  [
+   34.3,
+   1
+  ],
+  [
+   34.55,
+   1
+  ],
+  [
+   34.8,
+   1
+  ],
+  [
+   35.05,
+   1
+  ],
+  [
+   35.3,
+   0
+  ],
+  [
+   35.55,
+   1
+  ],
+  [
+   35.8,
+   0
+  ],
+  [
+   36.05,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 20.0
+}
