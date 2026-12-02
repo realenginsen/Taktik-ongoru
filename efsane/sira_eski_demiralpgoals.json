@@ -1,0 +1,127 @@
+[
+  {
+    "tarih": "2026-11-29",
+    "bolum": 1,
+    "sporcu": "Metin Oktay",
+    "spor": "Futbol",
+    "slug": "metin-oktay",
+    "tip": "bilinen",
+    "durum": "paylasildi",
+    "video": "efsane/videos/2026-12-06_metin-oktay.mp4",
+    "trailer": "efsane/videos/2026-11-27_metin-oktay_trailer.mp4",
+    "trailer_onay": true,
+    "media_id": "18079196051480670"
+  },
+  {
+    "tarih": "2026-12-13",
+    "bolum": 2,
+    "sporcu": "Naim Süleymanoğlu",
+    "spor": "Halter",
+    "slug": "naim-suleymanoglu",
+    "tip": "bilinen",
+    "durum": "onaylandi",
+    "video": "efsane/videos/2026-12-13_naim-suleymanoglu.mp4",
+    "trailer": "efsane/videos/2026-12-11_naim-suleymanoglu_trailer.mp4",
+    "trailer_onay": true
+  },
+  {
+    "tarih": "2026-12-27",
+    "spor": "Basketbol",
+    "slug": "drazen-petrovic",
+    "tip": "az-bilinen-hikaye",
+    "durum": "el-sikisildi",
+    "isim": "Dražen Petrović"
+  },
+  {
+    "tarih": "2027-01-10",
+    "bolum": 3,
+    "sporcu": "",
+    "spor": "Futbol",
+    "slug": "can-bartu",
+    "tip": "bilinen",
+    "durum": "aday",
+    "isim": "Can Bartu",
+    "not": "Alternatif: Lefter Küçükandonyadis"
+  },
+  {
+    "tarih": "2027-01-24",
+    "bolum": 4,
+    "sporcu": "Károly Takács",
+    "spor": "Atıcılık",
+    "slug": "karoly-takacs",
+    "tip": "kesif",
+    "durum": "aday"
+  },
+  {
+    "tarih": "2027-02-07",
+    "bolum": 3,
+    "sporcu": "",
+    "spor": "Futbol",
+    "slug": "",
+    "tip": "",
+    "durum": "el-sikisma-bekliyor"
+  },
+  {
+    "tarih": "2027-02-21",
+    "bolum": 6,
+    "sporcu": "Ayrton Senna",
+    "spor": "Formula 1",
+    "slug": "ayrton-senna",
+    "tip": "bilinen",
+    "durum": "aday"
+  },
+  {
+    "tarih": "2027-03-07",
+    "bolum": 3,
+    "sporcu": "",
+    "spor": "Futbol",
+    "slug": "",
+    "tip": "",
+    "durum": "el-sikisma-bekliyor"
+  },
+  {
+    "tarih": "2027-03-21",
+    "bolum": 8,
+    "sporcu": "Hamit Kaplan",
+    "spor": "Güreş",
+    "slug": "hamit-kaplan",
+    "tip": "kesif",
+    "durum": "aday"
+  },
+  {
+    "tarih": "2027-04-04",
+    "bolum": 3,
+    "sporcu": "",
+    "spor": "Futbol",
+    "slug": "",
+    "tip": "",
+    "durum": "el-sikisma-bekliyor"
+  },
+  {
+    "tarih": "2027-04-18",
+    "bolum": 10,
+    "sporcu": "Nadia Comăneci",
+    "spor": "Jimnastik",
+    "slug": "nadia-comaneci",
+    "tip": "bilinen",
+    "durum": "aday"
+  },
+  {
+    "tarih": "2027-05-02",
+    "bolum": 3,
+    "sporcu": "",
+    "spor": "Futbol",
+    "slug": "",
+    "tip": "",
+    "durum": "el-sikisma-bekliyor"
+  },
+  {
+    "tarih": "2027-05-16",
+    "bolum": 12,
+    "sporcu": "Muhammad Ali",
+    "spor": "Boks",
+    "slug": "muhammad-ali",
+    "tip": "bilinen",
+    "durum": "aday"
+  }
+]

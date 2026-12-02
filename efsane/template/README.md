@@ -94,3 +94,11 @@ Müzik vermezse audio.py'nin sentez müziği kullanılır (sabit 72 BPM, tıklam
 - Sahne tipleri: `paper` (gazete sayfası: headline, sub, photo|items, stamp) ve `paper` + `style:'dossier'` (gizli dosya); tüm sahnelerde `rumor:[t0,t1]|true` ve `src:'…'`.
 - Kullanıcı müziği: `mode:"story"` (şarkı doruktan ~14 sn önce girer, bir kez çalar, finalde kısa dönüş).
 - **Yayın takvimi (2 Aralık 2026'dan itibaren): iki haftada bir Pazar.** 13 Ara, 27 Ara, 10 Oca, 24 Oca… (sira.json tarihleri buna göre). Yayın haftası: Pazartesi el sıkışma/üretim → Perşembe onay → Cuma 10:00 story teaser → Pazar 10:00 bölüm. Ara haftada Cuma/Pazar görevleri sessizce biter; Pazartesi görevi sıradaki Pazar kaydı için erkenden hazırlığa başlayabilir.
+
+## v6 — YENİ FORMAT: "2 Dakkada Efsane" (2 Aralık 2026'dan itibaren; yukarıdaki takvim kuralını GEÇERSİZ kılar)
+- **Hesap:** seri demiralpgoals'tan ayrıldı; yeni Instagram hesabında yayınlanır. Hesap id'si `efsane/hesap.json` → `instagram_account_id`. Boşsa hiçbir görev paylaşım YAPMAZ. demiralpgoals (17841424127723501) bu seri için asla kullanılmaz.
+- **Takvim:** haftada 2 reels, **Salı ve Cuma 10:00**. Story teaser YOK.
+- **Süre:** 110–125 sn (≈2 dk). Anlatıcı metni ~230–260 kelime.
+- **Ton: MİZAHİ.** Hesap sahibinin dünyayla dalga geçen dili: iğneleyici, kuru espri, günümüzle karşılaştırma, abartılı benzetmeler, anlatıcının araya giren yorumları. Bilgiler yine doğru ve kaynaklı; espri gerçeğin üstüne kurulur, uydurma olgu yok. Kişiyi aşağılama, ölüm/hastalık/aile acısıyla dalga YOK (o anlar kısa ve saygılı geçilir); hukuki güvenlik kuralları aynen geçerli.
+- Eski 3 dk bölümler (Metin Oktay, Naim) arşivdir; ikisi de yeni hikâye, yeni anlatım ve yeni müzikle 2 dk olarak YENİDEN kurulur. Eski kayıtlar: `sira_eski_demiralpgoals.json`, `history_eski_demiralpgoals.json`.
+- Dosya adı: `efsane/videos/<yayın-tarihi>_<slug>_2dk.mp4`.
