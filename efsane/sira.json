@@ -13,19 +13,19 @@
     "media_id": "18079196051480670"
   },
   {
-    "tarih": "2026-12-06",
+    "tarih": "2026-12-13",
     "bolum": 2,
     "sporcu": "Naim Süleymanoğlu",
     "spor": "Halter",
     "slug": "naim-suleymanoglu",
     "tip": "bilinen",
     "durum": "onaylandi",
-    "video": "efsane/videos/2026-12-06_naim-suleymanoglu.mp4",
-    "trailer": "efsane/videos/2026-12-04_naim-suleymanoglu_trailer.mp4",
+    "video": "efsane/videos/2026-12-13_naim-suleymanoglu.mp4",
+    "trailer": "efsane/videos/2026-12-11_naim-suleymanoglu_trailer.mp4",
     "trailer_onay": true
   },
   {
-    "tarih": "2026-12-20",
+    "tarih": "2026-12-27",
     "spor": "Basketbol",
     "slug": "drazen-petrovic",
     "tip": "az-bilinen-hikaye",
@@ -33,7 +33,7 @@
     "isim": "Dražen Petrović"
   },
   {
-    "tarih": "2027-01-03",
+    "tarih": "2027-01-10",
     "bolum": 3,
     "sporcu": "",
     "spor": "Futbol",
@@ -44,7 +44,7 @@
     "not": "Alternatif: Lefter Küçükandonyadis"
   },
   {
-    "tarih": "2027-01-17",
+    "tarih": "2027-01-24",
     "bolum": 4,
     "sporcu": "Károly Takács",
     "spor": "Atıcılık",
@@ -53,7 +53,7 @@
     "durum": "aday"
   },
   {
-    "tarih": "2027-01-31",
+    "tarih": "2027-02-07",
     "bolum": 3,
     "sporcu": "",
     "spor": "Futbol",
@@ -62,7 +62,7 @@
     "durum": "el-sikisma-bekliyor"
   },
   {
-    "tarih": "2027-02-14",
+    "tarih": "2027-02-21",
     "bolum": 6,
     "sporcu": "Ayrton Senna",
     "spor": "Formula 1",
@@ -71,7 +71,7 @@
     "durum": "aday"
   },
   {
-    "tarih": "2027-02-28",
+    "tarih": "2027-03-07",
     "bolum": 3,
     "sporcu": "",
     "spor": "Futbol",
@@ -80,7 +80,7 @@
     "durum": "el-sikisma-bekliyor"
   },
   {
-    "tarih": "2027-03-14",
+    "tarih": "2027-03-21",
     "bolum": 8,
     "sporcu": "Hamit Kaplan",
     "spor": "Güreş",
@@ -89,7 +89,7 @@
     "durum": "aday"
   },
   {
-    "tarih": "2027-03-28",
+    "tarih": "2027-04-04",
     "bolum": 3,
     "sporcu": "",
     "spor": "Futbol",
@@ -98,7 +98,7 @@
     "durum": "el-sikisma-bekliyor"
   },
   {
-    "tarih": "2027-04-11",
+    "tarih": "2027-04-18",
     "bolum": 10,
     "sporcu": "Nadia Comăneci",
     "spor": "Jimnastik",
@@ -107,7 +107,7 @@
     "durum": "aday"
   },
   {
-    "tarih": "2027-04-25",
+    "tarih": "2027-05-02",
     "bolum": 3,
     "sporcu": "",
     "spor": "Futbol",
@@ -116,7 +116,7 @@
     "durum": "el-sikisma-bekliyor"
   },
   {
-    "tarih": "2027-05-09",
+    "tarih": "2027-05-16",
     "bolum": 12,
     "sporcu": "Muhammad Ali",
     "spor": "Boks",
