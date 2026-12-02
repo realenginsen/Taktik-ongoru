@@ -1,0 +1,529 @@
+{
+ "slug": "2026-12-01_hou-tor",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "kirmizi",
+ "match": {
+  "date": "1 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "TOR",
+  "hs": 119,
+  "as": 114,
+  "venue": "TOYOTA CENTER"
+ },
+ "line": {
+  "pts": 19,
+  "reb": 10,
+  "oreb": 2,
+  "ast": 8,
+  "fgm": 7,
+  "fga": 15,
+  "tpm": 0,
+  "tpa": 2,
+  "ftm": 5,
+  "fta": 8,
+  "min": 39,
+  "pm": "+9",
+  "to": 2
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 2,
+   "fg": "1/2",
+   "team": [
+    32,
+    33
+   ]
+  },
+  {
+   "q": 2,
+   "pts": 3,
+   "fg": "1/2",
+   "team": [
+    26,
+    27
+   ],
+   "ft": "1/2"
+  },
+  {
+   "q": 3,
+   "pts": 10,
+   "fg": "4/6",
+   "team": [
+    32,
+    23
+   ],
+   "ft": "2/2"
+  },
+  {
+   "q": 4,
+   "pts": 4,
+   "fg": "1/5",
+   "team": [
+    29,
+    31
+   ],
+   "ft": "2/4"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "10:27",
+   "tip": "ÜÇLÜK · KÖŞE",
+   "ft": 22,
+   "x": 2,
+   "y": 3,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "3:25",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 25,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "2:28",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "1:15",
+   "tip": "FLOATER · BLOK",
+   "ft": 3,
+   "x": 25,
+   "y": 3,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "6:50",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "6:06",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 28,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "4:37",
+   "tip": "PENETRE TURNİKE · BLOK",
+   "ft": 4,
+   "x": 28,
+   "y": 3,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "1:25",
+   "tip": "SMAÇ",
+   "ft": 2,
+   "x": 24,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "0:42",
+   "tip": "TURNİKE · BLOK",
+   "ft": 4,
+   "x": 22,
+   "y": 3,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "0:35",
+   "tip": "KANCA",
+   "ft": 4,
+   "x": 23,
+   "y": 4,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "10:58",
+   "tip": "İKİLİK",
+   "ft": 12,
+   "x": 27,
+   "y": 13,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "8:53",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 24,
+   "x": 44,
+   "y": 17,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 4,
+   "clk": "7:19",
+   "tip": "PENETRE SMAÇ",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "4:41",
+   "tip": "İKİLİK",
+   "ft": 7,
+   "x": 25,
+   "y": 8,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "3:13",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "7/11",
+  "paint": "0/2",
+  "mid": "0/0",
+  "left": "0/0",
+  "right": "0/1",
+  "corner": "0/1"
+ },
+ "fts": [
+  [
+   2,
+   "10:07",
+   1
+  ],
+  [
+   2,
+   "10:07",
+   0
+  ],
+  [
+   3,
+   "4:36",
+   1
+  ],
+  [
+   3,
+   "4:36",
+   1
+  ],
+  [
+   4,
+   "7:46",
+   1
+  ],
+  [
+   4,
+   "7:46",
+   1
+  ],
+  [
+   4,
+   "0:18",
+   0
+  ],
+  [
+   4,
+   "0:18",
+   0
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 7/11",
+   "3 ŞUTU BLOKLANDI",
+   "POTA DIŞINDA 0/4"
+  ],
+  "quarters": [
+   "3. ÇEYREK: 10 SAYI · 4/6 SAHA İÇİ",
+   "ROCKETS Ç3'Ü 32–23 ALDI · ÖNE GEÇTİ"
+  ],
+  "ft": "Ç3–Ç4 ORTASI 4/4 · SON 18 SN 0/2",
+  "ft_tag": "SON 18 SN 0/2",
+  "play": [
+   "8 ASİST · 2 TOP KAYBI",
+   "BLOK SONRASI 2 HÜCUM RİBAUNDU",
+   "10 RİBAUND · 1 BLOK"
+  ],
+  "record": [
+   "ÜST ÜSTE 5. GALİBİYET",
+   "Ç3 SONU 90–83 · FİNAL 119–114",
+   "TOYOTA CENTER'DA 12–1"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "DOUBLE-DOUBLE",
+ "card_line": "POTA DİBİNDE 7/11 · 8 ASİST",
+ "card_photo": "02_smac",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–RAPTORS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   25,
+   21.5,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   38,
+   26,
+   "right",
+   "SAĞ KANAT"
+  ],
+  [
+   10,
+   10,
+   "corner",
+   "KÖŞE"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "8",
+   "ASİST",
+   "2 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "10",
+   "RİBAUND",
+   "2 HÜCUM"
+  ]
+ ],
+ "final_photo": "13_isaret",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   20,
+   "groove"
+  ],
+  [
+   20,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910072, 492 play; şut koordinatları ve tipleri)",
+  "ESPN core API oyuncu istatistiği (39 dk, 19-10-8, 7/15, 0/2, 5/8, OREB 2, TO 2, +9); asistler play-by-play'den 8 olarak sayıldı",
+  "ESPN Africa / DigestSports çeyrek skorları (TOR 33-27-23-31, HOU 32-26-32-29)",
+  "SI ve NBA.com (5. galibiyet üst üste), SI ve NerdSports (Toyota Center'da 12-1)"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.5,
+   1
+  ],
+  [
+   12.0,
+   1
+  ],
+  [
+   12.5,
+   0
+  ],
+  [
+   13.0,
+   1
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   0
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   0
+  ],
+  [
+   15.5,
+   1
+  ],
+  [
+   16.0,
+   0
+  ],
+  [
+   16.5,
+   0
+  ],
+  [
+   17.0,
+   0
+  ],
+  [
+   17.5,
+   0
+  ],
+  [
+   18.0,
+   1
+  ],
+  [
+   34.3,
+   1
+  ],
+  [
+   34.55,
+   0
+  ],
+  [
+   34.8,
+   1
+  ],
+  [
+   35.05,
+   1
+  ],
+  [
+   35.3,
+   1
+  ],
+  [
+   35.55,
+   1
+  ],
+  [
+   35.8,
+   0
+  ],
+  [
+   36.05,
+   0
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 20.0
+}
