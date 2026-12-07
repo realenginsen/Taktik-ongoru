@@ -58,6 +58,12 @@
       "sure_sn": 14.3,
       "karakter": "hesap sahibinin kapalı/bulutlu hava parçası",
       "uygun_gun": "Büyükçekmece'de hava kapalı/çok bulutlu (weather.js tipi 'bulut')"
+    },
+    "firtina": {
+      "file": "stories/music/firtina_28439.mp3",
+      "sure_sn": 11.0,
+      "karakter": "hesap sahibinin fırtına parçası",
+      "uygun_gun": "Büyükçekmece'de gök gürültülü sağanak/fırtına (weather.js tipi 'firtina')"
     }
   }
 }
