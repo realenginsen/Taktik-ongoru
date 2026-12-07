@@ -230,10 +230,13 @@ function shotTable(t, dur) {
   ctx.fillStyle = '#06080C'; ctx.fillRect(0, 0, W, H);
   drawPitch(makeCam({ x: .5, y: .5, dist: 90, el: 30, yaw: -25 + t * 3, F: 1500, oy: 0 }), t, .12);
   headline(t, T2.kicker, T2.head, { y: 300, size: 92 });
-  const n = T2.slots || 10, y0 = 430, rh = 74;
-  for (let i = 1; i <= n; i++) {
-    const row = T2.rows.find(r => r.pos === i), y = y0 + (i - 1) * rh;
-    const a = eout(seg(t, BEAT + i * .06, BEAT + i * .06 + .25)); if (a <= 0) continue;
+  const list = T2.list || Array.from({ length: T2.slots || 10 }, (_, i) => i + 1), y0 = 430, rh = 74;
+  const cuts = T2.cuts || (T2.cut ? [T2.cut] : []);
+  let yy = y0;
+  list.forEach((i, li) => {
+    if (li > 0 && i - list[li - 1] > 1) { const ag = eout(seg(t, BEAT + li * .06, BEAT + li * .06 + .25)); ctx.save(); ctx.globalAlpha = ag * .6; [0, 1, 2].forEach(d => { ctx.fillStyle = COL.white; ctx.beginPath(); ctx.arc(110, yy + 8 + d * 12, 4, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); yy += 44; }
+    const row = T2.rows.find(r => r.pos === i), y = yy; yy += rh;
+    const a = eout(seg(t, BEAT + li * .06, BEAT + li * .06 + .25)); if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
     if (!row) {
       ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(64, y, 952, rh - 10);
@@ -250,13 +253,13 @@ function shotTable(t, dur) {
       }
     }
     ctx.restore();
-    if (T2.cut && i === T2.cut.after) {
-      const a2 = eout(seg(t, BEAT * 2, BEAT * 2 + .3));
-      ctx.save(); ctx.globalAlpha = a2; ctx.setLineDash([18, 10]); ctx.strokeStyle = ACC; ctx.lineWidth = 5;
+    cuts.forEach(cu => { if (i !== cu.after) return;
+      const a2 = eout(seg(t, BEAT * 2, BEAT * 2 + .3)), col = cu.c ? tcol3(cu.c) : ACC;
+      ctx.save(); ctx.globalAlpha = a2; ctx.setLineDash([18, 10]); ctx.strokeStyle = col; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(64, y + rh - 3); ctx.lineTo(1016, y + rh - 3); ctx.stroke(); ctx.restore();
-      ctx.save(); ctx.globalAlpha = a2; markText(T2.cut.lab, 760, y + rh + 34, 46, ACC, -.03); ctx.restore();
-    }
-  }
+      ctx.save(); ctx.globalAlpha = a2; markText(cu.lab, 990, y + rh - 34, 42, col, -.02, 'right'); ctx.restore();
+    });
+  });
   factLine(t, T2.note, beats(7), 1330);
   matchTag(t);
 }
@@ -274,7 +277,7 @@ function shotStat(i) {
     ctx.fillStyle = th.col; ctx.fill(); ctx.restore();
     text(trU(S.kick), W / 2, 470, `800 44px ${DISP}`, th.textCol, 'center', '8px', 'middle');
     const k = eexp(seg(t, .05, .2)), sc = (1.4 - .4 * k) * (1 + .03 * t);
-    const font = fitFont(S.big, '900', 400, 980, '0px');
+    const font = fitFont(S.big, '900', 400, 820, '0px');
     ctx.save(); ctx.translate(W / 2, 880); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 1.4, 0, 1);
     ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '0px';
     ctx.lineWidth = 6; ctx.strokeStyle = rgba(th.glow, .7); ctx.strokeText(S.big, 10, 10);
@@ -409,6 +412,12 @@ function shotVerdict(t, dur) {
   ctx.fillStyle = TH.a.col; ctx.fillRect(270, -120, 200, 150); text(TH.a.code, 370, 2, `900 84px ${DISP}`, TH.a.ink, 'center');
   text(R.main.score.replace(/\s/g, ''), 0, 40, `900 250px ${DISP}`, COL.white, 'center');
   ctx.restore();
+  if (!R.probs && R.consensus) {
+    const a = eout(seg(t, beats(6), beats(6) + .3)); ctx.save(); ctx.globalAlpha = a;
+    text(R.consensusLabel || 'BASIN TAHMİNİ', 64, 940, `700 28px ${DISP}`, 'rgba(242,245,248,.7)', 'left', '3px');
+    text(R.consensus, 64, 1000, fitFont(R.consensus, '800', 48, 952, '2px'), COL.white, 'left', '2px');
+    ctx.restore();
+  }
   if (R.probs) {
     const a = eout(seg(t, beats(6), beats(6) + .3)); ctx.save(); ctx.globalAlpha = a;
     text(R.probLabel, 64, 930, `700 28px ${DISP}`, 'rgba(242,245,248,.7)', 'left', '3px');
