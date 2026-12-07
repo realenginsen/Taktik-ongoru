@@ -110,3 +110,13 @@ Müzik vermezse audio.py'nin sentez müziği kullanılır (sabit 72 BPM, tıklam
 - **Eski dramatik kadro** (Metin Oktay, Naim, Petrović, Can Bartu, Takács, Senna, Hamit Kaplan, Comăneci, Muhammad Ali): `efsane/sira_arsiv_dramatik.json`'a taşındı; araştırmaları klasörlerinde arşiv. Metin Oktay v6 taslağı: `metin-oktay/metin_2dk_taslak_ARSIV.md` (kullanılmaz).
 - **Yeni sıra** (rotasyon futbol / diğer): Carlos Kaiser, Eddie the Eagle, Ali Dia, 1904 maratonu, Jorge Campos, Eric Moussambani, René Higuita, José Luis Chilavert. `futbol_havuzu.json` eski formatın havuzudur; yeni öneriler bu kadro kuralına göre yapılır.
 - Doğruluk ve hukuki güvenlik kuralları aynen geçerli: absürtlük gerçek olaylardan gelir, uydurma olgu yok; rivayet RİVAYET diye işaretlenir; yaşayan kişiler (Kaiser, Eddie, Dia, Campos, Higuita, Chilavert, Moussambani) için suç isnadı yok, kaynakta yazan aktarılır.
+
+### v7 — ANLATIM FORMÜLÜ ("kaydırtmayan" 2 dk)
+Örnek: `efsane/carlos-kaiser/metin_2dk_ornek.md`.
+1. **0–3 sn kanca:** başlık kartıyla AÇILMAZ. İlk cümle hikâyenin en absürt iddiası, tek cümle ("Bu adam on yıl futbolcu oldu. Tek sorun: futbol oynamadı."). İsim kartı kancadan SONRA, ≤1 sn.
+2. **Her 8–12 sn yeni "olamaz" anı:** olaylar giderek büyüyen bir merdiven (yöntem → alet → daha büyük rezalet → doruk). Ölü an, tarih listesi, istatistik yığını yok; bölüm başına en fazla 3 rakam.
+3. **Açık döngü:** ortalarda "Ama en iyisi X'te oldu, ona geliyorum." Doruk en sona saklanır.
+4. **Dil:** arkadaşa anlatır gibi; kısa cümle; "Ciddiyim." gibi araya girmeler; abartıyı anlatıcı değil olayın kendisi yapar, anlatıcı kuru kalır (understatement). Espri cümlenin SONUNDA patlar.
+5. **Komik zamanlama:** her vurucu cümleden sonra 0,3–0,5 sn sessizlik + ses efekti (plak cızırtısı, kalabalık "ooo", tek davul). Dorukta müzik 1–2 sn tamamen durur.
+6. **Kapanış:** girişe bağlanan bir callback; son cümle kısa ve döngüye (Reels tekrar oynatma) uygun.
+7. **Ekran:** her an büyük altyazı; kişinin kendi anlatımı olan hikâyelere "KENDİ ANLATIMI", doğrulanmamışlara "RİVAYET" rozeti.
