@@ -1,4 +1,17 @@
-# Alperen maç analizi — Instagram story şablonu (v2, onaylı)
+# Alperen maç analizi — Instagram story şablonu
+
+## >>> v3 (GÜNCEL, 07.12.2026'da kullanıcı onayladı) — aşağıdaki v2 kurallarından ÖNCE gelir <<<
+- Render: `python3 render_v3.py mac.json ../gorseller video.mp4` (önizleme: `... x.mp4 preview 2.5 8.5 16 24.5 32.5 37.5 41.5 46.5` → kareler `prev3/`, AÇ BAK, sonra `prev3/` klasörünü sil). Eski `render.py` (v2) yalnız yedek.
+- mac.json şeması v2 ile AYNI (alanlar aşağıda). Onaylı v3 örnek: `../maclar/2026-12-06_hou-phx_analiz.json` → `../videos/ornek_v3_2026-12-06_hou-phx.mp4`.
+- Tasarım: Barlow Condensed (başlık/rakam) + IBM Plex Mono (etiket/veri), `fonts/` içinde. İnce çizgi + 12 kolon grid, sahne numarası "02 / 07", üstte isim + skor ve sahne ilerleme çubuğu, altta @demiralpgoals + kaynak satırı, kırmızı şerit geçişleri, yavaş kamera itişi.
+- KÖŞE FİGÜRÜ (kullanıcı isteği): Alperen topla, sağ alt köşede alt çizginin üstünde, video boyunca sürekli durur ve vuruşa göre hafifçe sektirir. Dosya `../gorseller/kesik/<kirmizi|siyah>_11_penetre.png` (arka planı rembg ile temizlenmiş). İç saha `jersey: "kirmizi"`; deplasmanda `"beyaz"` ya da `"siyah"` yazılabilir, figür deplasmanda siyah formayı kullanır. Sahne rozetleri (card/ft/final foto) v3'te ÇİZİLMEZ; yalnız play sahnesindeki iki küçük rozet kalır. `card_photo`, `ft_photo`, `final_photo` alanları yazılabilir ama kullanılmaz.
+- Sağ alt köşe (x > ~800, y 1410–1606) figürün alanı: metin oraya taşmamalı. İçgörü satırları figüre çarpmayacak şekilde kendiliğinden küçülür; yine de önizlemede kontrol et.
+- `zones` anahtarları: rim, paint, mid, left, top (üçlük orta), right, corner. `top` yeni: üçlük orta (17≤x≤33) şutları buraya yaz; deneme olan bölgeler tabloda satır olur.
+- Şut sayısı 24+ ise `shot_dt` 0,25; map sahnesi 16 sn (shot_t0 = sahne başı + 1, zone_t = sahne başı + 8).
+- PAYLAŞIM ETİKETLERİ (kullanıcı isteği): story'de Alperen ve Houston Rockets etiketlenir. `create_story` params: `{"video_url": <adres>, "user_tags": [{"username": "alperen.sengun", "x": 0.87, "y": 0.79}, {"username": "houstonrockets", "x": 0.85, "y": 0.145}]}`. Etiketli paylaşım hata verirse bir kez etiketsiz dene ve kullanıcıya etiketin neden eklenemediğini yaz.
+
+---
+# (v2 — eski kurallar; v3'le çelişmeyen her şey geçerli: VERİ, KONTROL, MÜZİK, KALICI KURALLAR)
 
 Her Houston Rockets maçından sonra Alperen Şengün'ün maç analizi: dikey 1080x1920, 30 fps, ~44–52 sn. Yayın grafiği tarzı (koyu antrasit zemin, Rockets kırmızısı, Bebas Neue + Inter). Ses yok: özgün sentez müzik (120 BPM) + vuruşa kilitli grafikler + şut sesleri.
 Onaylı örnek: `videos/2026-11-25_hou-phx_analiz.mp4` ← `template/mac_2026-11-25_hou-phx.json` (kullanıcı 28.11.2026'da onayladı). Fotoğraflar SADECE küçük yuvarlak rozet (≤260 px); büyük/tam ekran foto YASAK.

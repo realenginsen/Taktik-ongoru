@@ -94,7 +94,7 @@ BGI = make_bg()
 GRAIN = [Image.fromarray(np.random.default_rng(i).normal(128, 16, (H // 2, W // 2)).clip(0, 255).astype(np.uint8), 'L').resize((W, H)) for i in range(6)]
 
 # ---------- saha ----------
-S = 17.6; CX0 = L + (CWID - 50 * S) / 2; CY0 = 590; YMAX = 27
+S = 16.6; CX0 = L + (CWID - 50 * S) / 2; CY0 = 590; YMAX = 27
 def cp(x, y): return (CX0 + x * S, CY0 + (y + 5.25) * S)
 CW, CHt = int(50 * S), int((YMAX + 5.25) * S)
 def zone_of(x, y, three=None):
@@ -140,6 +140,38 @@ def zone_layer():
     return Image.fromarray(a, 'RGBA')
 ZL = zone_layer()
 ZNAME = {'rim': 'POTA DİBİ', 'paint': 'BOYALI ALAN', 'mid': 'ORTA MESAFE', 'left': 'ÜÇLÜK · SOL', 'top': 'ÜÇLÜK · ORTA', 'right': 'ÜÇLÜK · SAĞ', 'corner': 'ÜÇLÜK · KÖŞE'}
+
+# ---------- köşedeki Alperen figürü (topla, sürekli) ----------
+FIGH = 190; FIGB = 1604; FIGR = R + 6          # yükseklik, taban (alt çizgi), sağ kenar
+def _fig():
+    j = 'kirmizi' if JER == 'kirmizi' else 'siyah'
+    p = os.path.join(GDIR, 'kesik', f'{j}_11_penetre.png')
+    if not os.path.exists(p): return None
+    im = Image.open(p).convert('RGBA'); w = int(im.width * FIGH / im.height)
+    return im.resize((w, FIGH), Image.LANCZOS)
+FIG = _fig()
+def figure(fr, t):
+    if FIG is None: return
+    a = eo((t - .7) / .5)
+    if a <= 0: return
+    ph = (t / BEAT) % 1                                    # her vuruşta bir top sektirme ritmi
+    bob = 7 * abs(math.sin(math.pi * ph)); sq = 1 - .02 * (1 - abs(math.sin(math.pi * ph)))
+    im = FIG if sq > .999 else FIG.resize((FIG.width, int(FIGH * sq)), Image.BILINEAR)
+    if a < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+    y = int(FIGB - im.height - bob + 40 * (1 - a))
+    # zemin gölgesi
+    l, d = lay(); cx = FIGR - FIG.width * .5
+    d.ellipse([cx - 80 + bob * 2, FIGB - 6, cx + 80 - bob * 2, FIGB + 6], fill=(0, 0, 0, int(110 * a)))
+    fr.alpha_composite(l)
+    top = Image.new('RGBA', (W, H), (0, 0, 0, 0)); top.alpha_composite(im, (int(FIGR - im.width), y))
+    # alt çizginin altında kalan kısım kesilir
+    top = top.crop((0, 0, W, FIGB)); fr.alpha_composite(top, (0, 0))
+FIGL = (FIGR - FIG.width) if FIG else R               # figürün sol kenarı; alt sağ köşede metin buraya kadar
+def TF(d, x, y, s, size, fill, a):
+    """içgörü satırı: figürün soluna sığacak şekilde küçülür"""
+    mx = FIGL - 30 - x; f = F('MS', size)
+    while size > 18 and tw(s, f, 1) > mx: size -= 1; f = F('MS', size)
+    TT(d, x, y, s, f, fill, a, 1)
 
 # ---------- sahne çerçevesi ----------
 SC = cfg['scenes']; NS = len(SC); ST = {n: a for a, b, n in SC}; EN = {n: b for a, b, n in SC}
@@ -228,7 +260,6 @@ def sc_intro(c, t):
     d.rectangle([L, 1430, L + wv * a3, 1500], fill=A(RED, 1 if a3 > 0 else 0))
     if a3 > .6: TT(d, L + 28, 1465, 'MAÇ ANALİZİ', F('MB', 34), INK, (a3 - .6) / .4, 6)
     c.alpha_composite(l)
-    badge(c, '08_odak', R - 90, 1465, 170, eo((lt - 1.8) / .3), .85 + .15 * ebk((lt - 1.8) / .4))
 
 def sc_card(c, t):
     t0 = ST['card']; lt = t - t0
@@ -254,13 +285,12 @@ def sc_card(c, t):
     d.line([L, 1150, R, 1150], fill=A(HAIR, eo((lt - 1.0) / .4)), width=2)
     rows = [('SAHA İÇİ', f"{LN['fgm']}/{LN['fga']}"), ('ÜÇLÜK', f"{LN['tpm']}/{LN['tpa']}"), ('SERBEST ATIŞ', f"{LN['ftm']}/{LN['fta']}")]
     for j, (lab, v) in enumerate(rows):
-        bar_row(d, 1220 + j * 92, lab, v, eo((lt - 1.1 - j * .25) / .4), lw=290)
+        bar_row(d, 1205 + j * 90, lab, v, eo((lt - 1.1 - j * .25) / .4), lw=290)
     k5 = eo((lt - 3.2) / .4)
     if cfg.get('card_line'):
         d.rectangle([L, 1478, L + 6, 1530], fill=A(AMBER, k5))
-        TT(d, L + 26, 1504, cfg['card_line'], F('MS', 28), AMBER, k5, 1)
+        TF(d, L + 26, 1504, cfg['card_line'], 28, AMBER, k5)
     c.alpha_composite(l)
-    badge(c, cfg.get('card_photo', '01_kukreme'), R - 70, 1480, 120, eo((lt - 3.3) / .3))
 
 def sc_map(c, t):
     t0 = ST['map']; lt = t - t0; shots = cfg['shots']
@@ -312,15 +342,15 @@ def sc_map(c, t):
         d.ellipse([L + 190, yb + 190, L + 212, yb + 212], outline=A(MISS, kl), width=4); TT(d, L + 224, yb + 201, 'KAÇAN', F('MS', 22), SUB, kl, 2)
     else:
         Z = cfg['zones']; keys = [k_ for k_ in ['rim', 'paint', 'mid', 'left', 'top', 'right', 'corner'] if k_ in Z and pct(Z[k_])[1] > 0]
-        rh = 58 if len(keys) <= 5 else 50
+        rh = 52 if len(keys) <= 5 else 44
         for j, k_ in enumerate(keys):
-            bar_row(d, yb + 12 + j * rh, ZNAME[k_], Z[k_], eo((t - ZT - .2 - j * .18) / .35), lw=300, big=46)
+            bar_row(d, yb + 12 + j * rh, ZNAME[k_], Z[k_], eo((t - ZT - .2 - j * .18) / .35), lw=300, big=42)
         yi = yb + 12 + len(keys) * rh + 10
         ins = INS['map'][-1:] if len(keys) > 4 else INS['map']
         for j, s in enumerate(ins):
             kj = eo((t - ZT - 2.2 - j * .5) / .4)
             d.rectangle([L, yi + j * 56, L + 6, yi + j * 56 + 40], fill=A(AMBER, kj))
-            TT(d, L + 26, yi + j * 56 + 20, s, F('MS', 26), AMBER, kj, 1)
+            TF(d, L + 26, yi + j * 56 + 20, s, 26, AMBER, kj)
     c.alpha_composite(l)
 
 def sc_quarters(c, t):
@@ -356,7 +386,7 @@ def sc_quarters(c, t):
     for j, s in enumerate(INS['quarters']):
         kj = eo((lt - 3.0 - j * 1.0) / .4); y = 1395 + j * 64
         d.rectangle([L, y, L + 6, y + 42], fill=A(AMBER, kj))
-        TT(d, L + 26, y + 21, s, F('MS', 27), AMBER if j == 0 else INK, kj, 1)
+        TF(d, L + 26, y + 21, s, 27, AMBER if j == 0 else INK, kj)
     c.alpha_composite(l)
 
 def sc_ft(c, t):
@@ -377,9 +407,8 @@ def sc_ft(c, t):
     TT(d, L - 6, yb + 330, f"{LN['ftm']}/{LN['fta']}", F('D', 300), INK, ak, 0, 'l', 's')
     TT(d, R, yb + 120, f"%{round(100 * LN['ftm'] / max(1, LN['fta']))}", F('D', 150), FC, ak, 0, 'r')
     kj = eo((lt - 2.2) / .4); y = yb + 400
-    d.rectangle([L, y, L + 6, y + 42], fill=A(AMBER, kj)); TT(d, L + 26, y + 21, INS['ft'], F('MS', 27), AMBER, kj, 1)
+    d.rectangle([L, y, L + 6, y + 42], fill=A(AMBER, kj)); TF(d, L + 26, y + 21, INS['ft'], 27, AMBER, kj)
     c.alpha_composite(l)
-    badge(c, cfg.get('ft_photo', '08_odak'), R - 70, yb + 270, 120, ak)
 
 def sc_play(c, t):
     t0 = ST['play']; lt = t - t0
@@ -418,7 +447,6 @@ def sc_final(c, t):
     TT(d, L, 1420, '@demiralpgoals', F('DX', 64), INK, k5)
     TT(d, L, 1480, 'HER ALPEREN MAÇINDAN SONRA ANALİZ', F('M', 22), SUB, k5, 2)
     c.alpha_composite(l)
-    badge(c, cfg.get('final_photo', '13_isaret'), R - 90, 1440, 160, k5)
 
 FN = {'intro': sc_intro, 'card': sc_card, 'map': sc_map, 'quarters': sc_quarters, 'ft': sc_ft, 'play': sc_play, 'final': sc_final}
 
@@ -438,13 +466,14 @@ def frame(t):
         cw_, ch_ = W / s, H / s; c = c.resize((W, H), Image.BILINEAR, box=((W - cw_) / 2, (H - ch_) * .42, (W + cw_) / 2, (H - ch_) * .42 + ch_))
     fr.alpha_composite(c)
     chrome(fr, t)
-    # sahne geçişi: kırmızı dikey şerit süpürmesi
+    # sahne geçişi (figür şeridin üstünde kalır): kırmızı dikey şerit süpürmesi
     for a_, b_, n_ in SC[1:]:
         dt = t - a_ + .18
         if 0 <= dt < .36:
             x = -200 + (W + 400) * eio(dt / .36); l, d = lay()
             d.rectangle([x - 70, 0, x + 70, H], fill=RED + (235,)); d.rectangle([x - 110, 0, x - 72, H], fill=RED + (90,))
             fr.alpha_composite(l)
+    figure(fr, t)
     fo = cl((t - (cfg['dur'] - .8)) / .8)
     if fo > 0: fr.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(235 * fo))))
     rgb = fr.convert('RGB'); g = GRAIN[int(t * FPS) % 6]
