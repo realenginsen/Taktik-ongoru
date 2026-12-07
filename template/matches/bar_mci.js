@@ -121,7 +121,7 @@ M.scen.push({
   hls: [[0.3, 2.0, 'dok'], [0.7, 2.0, 'kou'], [1.0, 2.2, 'haa'], [1.9, 9, 'enz']],
   goldAfter: 1.9,
   flashes: [[2.0, 2.9, 'GERİ PAS', 'danger', 'DOKU ÇİZGİYE İNİYOR'], [3.1, 5.0, 'İKİNCİ DALGA', 'danger', 'HAALAND ÇEKER, ENZO GELİR']],
-  cam: [[0, { x: .72, y: .60, dist: 68, el: 56, yaw: 4 }], [1.6, { x: .68, y: .76, dist: 62, el: 54, yaw: 4 }], [2.6, { x: .56, y: .82, dist: 60, el: 52, yaw: 0 }], [8.5, { x: .54, y: .86, dist: 64, el: 52, yaw: 0 }]],
+  cam: [[0, { x: .66, y: .76, dist: 70, el: 56, yaw: 4 }], [1.6, { x: .64, y: .84, dist: 64, el: 54, yaw: 4 }], [2.6, { x: .56, y: .88, dist: 62, el: 52, yaw: 0 }], [8.5, { x: .54, y: .90, dist: 64, el: 52, yaw: 0 }]],
   kicker: 'SENARYO 3 · KANAT BİRE BİR', title: 'DOKU İNER, ENZO GELİR',
   cap: "RotoWire'a göre Doku'nun hedefi Koundé. Doku ŞL'de 107 dakikada 15 çalım yaptı (UEFA); Enzo Fernández son 3 maçında 2 gol attı (SI)."
 });
@@ -138,3 +138,64 @@ M.vo = {
   s3: "Üçüncü senaryo sol kanat. Doku, Koundé'yi{Kundeyi} bire birde geçer, çizgiye iner ve Enzo'ya geri pas verir.",
   pred: "Benim tahminim 3-1{üç bir} Barça. Ama Haaland{Haland} çizginin arkasını bulursa 2-2{iki iki} biter. Sen ne diyorsun? Skorunu yorumlara yaz!"
 };
+
+// ================= v3 reels kurgusu (engine3.js) =================
+M.reel = {
+  tag: 'ŞL · 8 ARALIK · 23:00',
+  handle: '@demiralpgoals',
+  // ani açılış: Senaryo 2 oynarken iddia, vuruşta donar, Barça çizgisinin arkası ölçülür
+  hook: {
+    scen: 2, t0: 0, freezeAt: (4 * 60 / 124), beats: 8,
+    lines: ["HAALAND'IN", 'BEKLEDİĞİ', 'ALAN BURASI'],
+    cam: [[0, { x: .52, y: .56, dist: 60, el: 44, yaw: -14 }], [(4 * 60 / 124), { x: .48, y: .78, dist: 54, el: 44, yaw: -6 }], [(8 * 60 / 124), { x: .48, y: .82, dist: 52, el: 46, yaw: 0 }]],
+    focus: ['haa', 'cub', 'eri'],
+    draw: [
+      { k: 'arrow', a: 'enz', b: [.46, .80], c: 'w', bend: -.12, at: 0, d: .35, dash: true },
+      { k: 'circle', a: [.47, .80], r: 8, c: 'danger', at: .4, d: .35, lab: 'STOPERLERİN ARKASI', ly: 90 },
+      { k: 'arrow', a: 'haa', b: [.46, .86], c: 'danger', bend: .1, at: .8, d: .35 }
+    ]
+  },
+  stats: [
+    { big: '0/3', kick: "MAN CITY · CAMP NOU'DA", line: "City, Barça deplasmanında oynadığı 3 maçın hiçbirini kazanamadı.", src: 'Kaynak: Sports Mole, Opta', side: 'a' },
+    { big: '7/8', kick: 'BARCELONA · SON 8 MAÇ', line: "8 maçın hepsini kazandı ama 7'sinde gol yedi.", src: 'Kaynak: RotoWire', side: 'h' }
+  ],
+  shape: {
+    kicker: "MUHTEMEL 11'LER", head: 'İKİ TAKIM DA 4-2-3-1',
+    missing: [{ pid: 'ade', lab: 'YAMAL YOK', ly: -78, lx: -10 }, { pid: 'gav', lab: 'PEDRİ YOK', ly: 78, lx: -40 }],
+    note: "Belirsiz: Barça'da sol bek G. Martín/Balde, 10 numara Fermín/Olmo; City'de stoper Khusanov/Gvardiol, sağ kanat Semenyo/Ndiaye."
+  },
+  duel: {
+    kicker: 'GOL YARIŞI', head: 'İKİ GOLCÜ, TEK GECE', beats: 6,
+    h: { name: 'Raphinha', big: '25', line: 'Bu sezon attığı gol', fig: M.cards[0].fig },
+    a: { name: 'Haaland', big: '17', line: 'Bu sezon attığı gol', fig: M.cards[2].fig },
+    src: 'Kaynak: Sports Mole'
+  },
+  verdictHead: 'BARÇA KAZANIR',
+  altShort: "City'nin son 4 Avrupa maçında en az 4 gol çıktı. Haaland çizginin arkasını iki kez bulursa 2-2."
+};
+// senaryo başına donma + telestratör + sonuç damgası
+Object.assign(M.scen[0], { side: 'h', kicker2: 'BARÇA', head: 'RAPHINHA DÜŞER, ARKA BOŞALIR', result: 'GOL',
+  freeze: { at: 1.2, lead: 0, beats: 5, focus: ['rap', 'gue', 'ade'],
+    note: "RotoWire: Guéhi ya da Khusanov, orta sahaya düşen Raphinha'yı takip ederse City savunmasının arkası açılıyor.",
+    draw: [
+      { k: 'arrow', a: [.60, .16], b: 'gue', c: 'w', at: 0, d: .35, lab: 'TAKİP EDİYOR', lx: 190, ly: 30 },
+      { k: 'circle', a: [.62, .19], r: 6, c: 'acc', at: .45, d: .35, lab: 'BOŞ ALAN', ly: -60 },
+      { k: 'arrow', a: 'ade', b: [.64, .13], c: 'acc', bend: .18, at: .95, d: .4 }
+    ] } });
+Object.assign(M.scen[1], { side: 'a', kicker2: 'CITY', head: 'TOP KAYBI, TEK PAS, HAALAND', result: 'GOL',
+  freeze: { at: 1.1, lead: 0, beats: 5, focus: ['enz', 'haa'],
+    note: "Flick: \"City çok hızlı, geçişlere dikkat etmeliyiz.\" Barça, Flick'le ŞL'deki 31 maçın yalnızca 5'inde gol yemedi (Opta).",
+    draw: [
+      { k: 'circle', a: [.47, .76], r: 8, c: 'danger', at: 0, d: .35, lab: 'BOŞ ALAN', ly: 95 },
+      { k: 'arrow', a: 'enz', b: [.46, .80], c: 'w', bend: -.12, at: .4, d: .4, dash: true },
+      { k: 'arrow', a: 'haa', b: [.46, .80], c: 'danger', bend: .1, at: .8, d: .4, lab: 'HAALAND', lx: 120, ly: 10 }
+    ] } });
+Object.assign(M.scen[2], { side: 'a', kicker2: 'CITY', head: 'DOKU – KOUNDÉ BİRE BİR', result: 'GOL',
+  freeze: { at: .45, lead: 0, beats: 5, focus: ['dok', 'kou', 'haa', 'enz'],
+    note: "Doku ŞL'de 107 dakikada 15 çalım yaptı (UEFA). RotoWire'a göre hedefi Koundé'nin kanadı.",
+    draw: [
+      { k: 'circle', a: 'dok', r: 4, c: 'danger', at: 0, d: .3, lab: '1E1', ly: -64 },
+      { k: 'arrow', a: 'dok', b: [.80, .89], c: 'danger', bend: .06, at: .35, d: .35 },
+      { k: 'zone', pts: [[.42, .80], [.60, .80], [.60, .88], [.42, .88]], c: 'danger', at: .75, d: .3, lab: 'GERİ PAS ALANI', ly: -80 },
+      { k: 'arrow', a: 'haa', b: [.58, .90], c: 'w', bend: -.15, at: 1.1, d: .35, lab: 'STOPERLERİ ÇEKER', lx: -40, ly: 60 }
+    ] } });

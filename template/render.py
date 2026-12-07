@@ -9,7 +9,7 @@ def open_page(p):
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome",
                           args=["--allow-file-access-from-files", "--disable-web-security"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
-    pg.goto("file://" + os.path.join(HERE, "index.html") + "?m=" + MATCH)
+    pg.goto("file://" + os.path.join(HERE, os.environ.get("PAGE", "index.html")) + "?m=" + MATCH)
     pg.on("pageerror", lambda e: print("PAGEERR", e))
     pg.evaluate("fontsReady()")
     return b, pg
