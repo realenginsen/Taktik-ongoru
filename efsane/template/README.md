@@ -102,3 +102,11 @@ Müzik vermezse audio.py'nin sentez müziği kullanılır (sabit 72 BPM, tıklam
 - **Ton: MİZAHİ.** Hesap sahibinin dünyayla dalga geçen dili: iğneleyici, kuru espri, günümüzle karşılaştırma, abartılı benzetmeler, anlatıcının araya giren yorumları. Bilgiler yine doğru ve kaynaklı; espri gerçeğin üstüne kurulur, uydurma olgu yok. Kişiyi aşağılama, ölüm/hastalık/aile acısıyla dalga YOK (o anlar kısa ve saygılı geçilir); hukuki güvenlik kuralları aynen geçerli.
 - Eski 3 dk bölümler (Metin Oktay, Naim) arşivdir; ikisi de yeni hikâye, yeni anlatım ve yeni müzikle 2 dk olarak YENİDEN kurulur. Eski kayıtlar: `sira_eski_demiralpgoals.json`, `history_eski_demiralpgoals.json`.
 - Dosya adı: `efsane/videos/<yayın-tarihi>_<slug>_2dk.mp4`.
+
+## v7 — ABSÜRT KOMEDİ (7 Aralık 2026; v6'nın ton ve kadro kurallarının ÖNÜNE geçer)
+- **Durum: seri BEKLEMEDE.** Pazartesi/Perşembe hazırlık görevi kullanıcı kararıyla durduruldu; kullanıcı açana kadar yayın tarihi verilmez (sira.json'da `tarih` boş).
+- **Ton:** v6'nın "iğneleyici mizah"ı yetmedi. Hedef: **eğlenceli, absürt, güldüren** anlatım. Hikâyenin kendisi komik olmalı; espriyi dramatik bir hayatın üstüne yapıştırmak YOK.
+- **Kadro kuralı:** hayatı/kariyeri baştan sona tuhaf, komik, absürt olaylarla dolu kişiler (ya da olaylar: ör. 1904 maratonu). Trajik ölüm, ağır hastalık, savaş/sürgün, büyük kişisel dram hikâyenin merkezindeyse o isim bu seriye ALINMAZ. "Dramatize edilmiş efsane" değil, "buna inanamayacaksın" hikâyesi.
+- **Eski dramatik kadro** (Metin Oktay, Naim, Petrović, Can Bartu, Takács, Senna, Hamit Kaplan, Comăneci, Muhammad Ali): `efsane/sira_arsiv_dramatik.json`'a taşındı; araştırmaları klasörlerinde arşiv. Metin Oktay v6 taslağı: `metin-oktay/metin_2dk_taslak_ARSIV.md` (kullanılmaz).
+- **Yeni sıra** (rotasyon futbol / diğer): Carlos Kaiser, Eddie the Eagle, Ali Dia, 1904 maratonu, Jorge Campos, Eric Moussambani, René Higuita, José Luis Chilavert. `futbol_havuzu.json` eski formatın havuzudur; yeni öneriler bu kadro kuralına göre yapılır.
+- Doğruluk ve hukuki güvenlik kuralları aynen geçerli: absürtlük gerçek olaylardan gelir, uydurma olgu yok; rivayet RİVAYET diye işaretlenir; yaşayan kişiler (Kaiser, Eddie, Dia, Campos, Higuita, Chilavert, Moussambani) için suç isnadı yok, kaynakta yazan aktarılır.

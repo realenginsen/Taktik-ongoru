@@ -1,118 +1,66 @@
 [
   {
-    "tarih": "2026-12-15",
+    "tarih": "",
     "bolum": 1,
-    "sporcu": "Metin Oktay",
+    "sporcu": "Carlos Kaiser",
     "spor": "Futbol",
-    "slug": "metin-oktay",
-    "durum": "yeniden-kurgu",
-    "not": "Eski 3 dk bölüm arşivde; mizahi 2 dk yeni anlatım + yeni müzik"
+    "slug": "carlos-kaiser",
+    "durum": "aday"
   },
   {
-    "tarih": "2026-12-18",
+    "tarih": "",
     "bolum": 2,
-    "sporcu": "Naim Süleymanoğlu",
-    "spor": "Halter",
-    "slug": "naim-suleymanoglu",
-    "durum": "yeniden-kurgu",
-    "not": "Eski 3 dk bölüm arşivde; mizahi 2 dk yeni anlatım + yeni müzik"
+    "sporcu": "Eddie \"The Eagle\" Edwards",
+    "spor": "Kayak atlama",
+    "slug": "eddie-the-eagle",
+    "durum": "aday"
   },
   {
-    "tarih": "2026-12-22",
+    "tarih": "",
     "bolum": 3,
-    "sporcu": "Can Bartu",
+    "sporcu": "Ali Dia",
     "spor": "Futbol",
-    "slug": "can-bartu",
-    "durum": "aday",
-    "not": "Alternatif: Lefter Küçükandonyadis"
+    "slug": "ali-dia",
+    "durum": "aday"
   },
   {
-    "tarih": "2026-12-25",
+    "tarih": "",
     "bolum": 4,
-    "sporcu": "Dražen Petrović",
-    "spor": "Basketbol",
-    "slug": "drazen-petrovic",
-    "durum": "el-sikisildi",
-    "not": "Eski formatta el sıkışıldı; mizahi 2 dk'ya uyarlanacak"
+    "sporcu": "1904 Olimpiyat Maratonu",
+    "spor": "Atletizm",
+    "slug": "1904-maratonu",
+    "durum": "aday"
   },
   {
-    "tarih": "2026-12-29",
+    "tarih": "",
     "bolum": 5,
-    "sporcu": "",
+    "sporcu": "Jorge Campos",
     "spor": "Futbol",
-    "slug": "",
-    "durum": "el-sikisma-bekliyor"
+    "slug": "jorge-campos",
+    "durum": "aday"
   },
   {
-    "tarih": "2027-01-01",
+    "tarih": "",
     "bolum": 6,
-    "sporcu": "Károly Takács",
-    "spor": "Atıcılık",
-    "slug": "karoly-takacs",
+    "sporcu": "Eric Moussambani",
+    "spor": "Yüzme",
+    "slug": "eric-moussambani",
     "durum": "aday"
   },
   {
-    "tarih": "2027-01-05",
+    "tarih": "",
     "bolum": 7,
-    "sporcu": "",
+    "sporcu": "René Higuita",
     "spor": "Futbol",
-    "slug": "",
-    "durum": "el-sikisma-bekliyor"
+    "slug": "rene-higuita",
+    "durum": "aday"
   },
   {
-    "tarih": "2027-01-08",
+    "tarih": "",
     "bolum": 8,
-    "sporcu": "Ayrton Senna",
-    "spor": "Formula 1",
-    "slug": "ayrton-senna",
-    "durum": "aday"
-  },
-  {
-    "tarih": "2027-01-12",
-    "bolum": 9,
-    "sporcu": "",
+    "sporcu": "José Luis Chilavert",
     "spor": "Futbol",
-    "slug": "",
-    "durum": "el-sikisma-bekliyor"
-  },
-  {
-    "tarih": "2027-01-15",
-    "bolum": 10,
-    "sporcu": "Hamit Kaplan",
-    "spor": "Güreş",
-    "slug": "hamit-kaplan",
-    "durum": "aday"
-  },
-  {
-    "tarih": "2027-01-19",
-    "bolum": 11,
-    "sporcu": "",
-    "spor": "Futbol",
-    "slug": "",
-    "durum": "el-sikisma-bekliyor"
-  },
-  {
-    "tarih": "2027-01-22",
-    "bolum": 12,
-    "sporcu": "Nadia Comăneci",
-    "spor": "Jimnastik",
-    "slug": "nadia-comaneci",
-    "durum": "aday"
-  },
-  {
-    "tarih": "2027-01-26",
-    "bolum": 13,
-    "sporcu": "",
-    "spor": "Futbol",
-    "slug": "",
-    "durum": "el-sikisma-bekliyor"
-  },
-  {
-    "tarih": "2027-01-29",
-    "bolum": 14,
-    "sporcu": "Muhammad Ali",
-    "spor": "Boks",
-    "slug": "muhammad-ali",
+    "slug": "jose-luis-chilavert",
     "durum": "aday"
   }
 ]
