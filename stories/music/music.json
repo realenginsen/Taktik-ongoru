@@ -64,6 +64,18 @@
       "sure_sn": 11.0,
       "karakter": "hesap sahibinin fırtına parçası",
       "uygun_gun": "Büyükçekmece'de gök gürültülü sağanak/fırtına (weather.js tipi 'firtina')"
+    },
+    "gunes": {
+      "file": "stories/music/gunesli_22975.mp3",
+      "sure_sn": 15.1,
+      "karakter": "hesap sahibinin güneşli/parçalı bulutlu hava parçası",
+      "uygun_gun": "Büyükçekmece'de hava açık/güneşli (weather.js tipi 'gunes')"
+    },
+    "parcali": {
+      "file": "stories/music/gunesli_22975.mp3",
+      "sure_sn": 15.1,
+      "karakter": "hesap sahibinin güneşli/parçalı bulutlu hava parçası",
+      "uygun_gun": "Büyükçekmece'de hava parçalı/az bulutlu (weather.js tipi 'parcali')"
     }
   }
 }
