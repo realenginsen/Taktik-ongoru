@@ -18,3 +18,5 @@ alperen/template/music.wav
 alperen/template/video.mp4
 alperen/template/x.mp4
 alperen/template/prev/
+template/vo_*/
+template/vo_*.js

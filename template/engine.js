@@ -7,6 +7,9 @@ let MINTAG = 15;
 const TH = M.theme;                       // TH.h / TH.a team themes
 const ACC = TH.acc, DANGER = TH.danger;
 const COL = { bg: '#05080F', white: '#F2F5F8', grey: '#8C9AB0', ink: '#0A0F1A' };
+const VOS = (window.VO && window.VO.scenes) || null, VO_LEAD = (window.VO && window.VO.lead) || .3;
+const hasVO = name => !!(VOS && VOS[name]);
+const trU = s => s.toLocaleUpperCase('tr-TR');
 const tcol = c => c === 'acc' ? ACC : c === 'danger' ? DANGER : c;
 
 // ---------- math ----------
@@ -387,7 +390,9 @@ function hudTop(t, chapter, kicker, title) {
   wrapLines(title, `900 italic 66px ${DISP}`, 800).slice(0, 2).forEach((l, i) => text(l, 234, 268 + i * 66, `900 italic 66px ${DISP}`, COL.white, 'left', '1px'));
   ctx.restore();
 }
+let CUR = '';   // current scene name
 function hudCaption(t, s, dur, y0 = 1560) {
+  if (hasVO(CUR)) { bottomShade(1380); return; }
   const g = ctx.createLinearGradient(0, y0 - 140, 0, H); g.addColorStop(0, 'rgba(3,6,12,0)'); g.addColorStop(.35, 'rgba(3,6,12,.85)'); g.addColorStop(1, 'rgba(3,6,12,.97)');
   ctx.fillStyle = g; ctx.fillRect(0, y0 - 140, W, H - y0 + 140);
   const a = eout(seg(t, .5, 1.0));
@@ -401,6 +406,53 @@ function hudCaption(t, s, dur, y0 = 1560) {
     l.split(' ').forEach(w => { const k = clamp(reveal - wi, 0, 1); wi++; ctx.font = font; ctx.letterSpacing = '0px'; ctx.fillStyle = `rgba(242,245,248,${.15 + .85 * k})`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(w, x, y + (1 - k) * 6); x += ctx.measureText(w + ' ').width; });
   });
   ctx.restore();
+}
+function bottomShade(y0) {
+  const g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, 'rgba(3,6,12,0)'); g.addColorStop(.45, 'rgba(3,6,12,.7)'); g.addColorStop(1, 'rgba(3,6,12,.92)');
+  ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0);
+}
+// ---------- karaoke subtitles (voice-over word timings) ----------
+function chunksOf(words) {
+  const out = []; let cur = [];
+  words.forEach((w, i) => {
+    cur.push(w);
+    const len = cur.map(x => x[0]).join(' ').length, punct = /[.,!?;:…]$/.test(w[0]);
+    if (cur.length >= 4 || len >= 20 || punct) { out.push(cur); cur = []; }
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+const CHUNKS = {};
+function drawSubs(t, name, yc = 1560) {
+  if (!hasVO(name)) return;
+  const v = VOS[name], tv = t - VO_LEAD;
+  const ch = CHUNKS[name] || (CHUNKS[name] = chunksOf(v.words));
+  let ci = -1;
+  for (let i = 0; i < ch.length; i++) { const s0 = ch[i][0][1], e0 = i + 1 < ch.length ? ch[i + 1][0][1] : ch[i][ch[i].length - 1][2] + .5; if (tv >= s0 - .05 && tv < e0) { ci = i; break; } }
+  if (ci < 0) return;
+  const c = ch[ci], cs = c[0][1];
+  const pop = eback(seg(tv, cs - .05, cs + .18));
+  const font = `900 italic 74px ${DISP}`;
+  ctx.save(); ctx.font = font; ctx.letterSpacing = '1px';
+  const ws = c.map(w => trU(w[0].replace(/[,;:]$/, ''))), sp = 20;
+  const wd = ws.map(w => ctx.measureText(w).width), tw = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+  const scale = Math.min(1, 960 / tw);
+  ctx.translate(W / 2, yc); ctx.scale(scale * (.9 + .1 * pop), scale * (.9 + .1 * pop));
+  ctx.globalAlpha = clamp(pop * 1.4, 0, 1);
+  let x = -tw / 2;
+  ws.forEach((w, i) => {
+    const on = tv >= c[i][1] - .03, act = on && (i + 1 >= c.length || tv < c[i + 1][1] - .03);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(3,6,12,.92)'; ctx.strokeText(w, x, 0);
+    if (act) { ctx.save(); ctx.shadowColor = ACC; ctx.shadowBlur = 26; ctx.fillStyle = ACC; ctx.fillText(w, x, 0); ctx.restore(); }
+    else { ctx.fillStyle = on ? COL.white : 'rgba(242,245,248,.55)'; ctx.fillText(w, x, 0); }
+    x += wd[i] + sp;
+  });
+  ctx.restore();
+}
+function progressBar(gt, total) {
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, 0, W, 8);
+  ctx.save(); ctx.fillStyle = ACC; ctx.shadowColor = ACC; ctx.shadowBlur = 12; ctx.fillRect(0, 0, W * clamp(gt / total, 0, 1), 8); ctx.restore();
 }
 function flashCallout(t, f) {
   const [t0, t1, s, c, sub] = f; const col = tcol(c);
@@ -435,7 +487,7 @@ function slabs(p, dir = 1) {
     ctx.beginPath(); ctx.moveTo(x0 + sk, 0); ctx.lineTo(x1 + sk, 0); ctx.lineTo(x1, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fillStyle = c; ctx.fill();
   });
 }
-function transitions(t, dur, first, last) { if (!first) slabs(1 - seg(t, 0, .5), -1); if (!last) slabs(seg(t, dur - .5, dur), 1); }
+function transitions(t, dur, first, last) { if (!first) slabs(1 - seg(t, 0, .32), -1); if (!last) slabs(seg(t, dur - .32, dur), 1); }
 
 // ---------- scenes ----------
 function sceneIntro(t, dur) {
@@ -448,7 +500,7 @@ function sceneIntro(t, dur) {
     ctx.fillStyle = g; ctx.save(); ctx.translate(x, 0); ctx.transform(1, 0, -.35, 1, 0, 0); ctx.fillRect(0, 0, 120, H); ctx.restore();
   }
   ctx.restore();
-  const a1 = eexp(seg(t, .15, .9)), a2 = eexp(seg(t, .35, 1.1));
+  const a1 = eexp(seg(t, 0, .45)), a2 = eexp(seg(t, .1, .55));
   ctx.save(); ctx.translate((1 - a1) * -W, 0);
   let g = ctx.createLinearGradient(0, 420, 0, 960); g.addColorStop(0, TH.h.intro[0]); g.addColorStop(1, TH.h.intro[1]);
   ctx.beginPath(); ctx.moveTo(0, 470); ctx.lineTo(W, 380); ctx.lineTo(W, 900); ctx.lineTo(0, 990); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore();
@@ -457,12 +509,22 @@ function sceneIntro(t, dur) {
   ctx.beginPath(); ctx.moveTo(0, 1030); ctx.lineTo(W, 940); ctx.lineTo(W, 1460); ctx.lineTo(0, 1550); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
   ctx.fillStyle = TH.a.stripe; ctx.beginPath(); ctx.moveTo(0, 1550); ctx.lineTo(W, 1460); ctx.lineTo(W, 1478); ctx.lineTo(0, 1568); ctx.closePath(); ctx.fill();
   ctx.restore();
-  const k0 = eout(seg(t, .1, .6));
+  const k0 = eout(seg(t, 0, .3));
   ctx.save(); ctx.globalAlpha = k0;
-  text('MAÇ ÖNGÖRÜSÜ', W / 2, 250, `800 44px ${DISP}`, ACC, 'center', '14px');
-  text('TAKTİK SİMÜLASYON', W / 2, 310, `600 34px ${DISP}`, COL.grey, 'center', '10px');
+  if (M.hook) {
+    text('TAKTİK ÖNGÖRÜ', W / 2, 150, `800 38px ${DISP}`, ACC, 'center', '12px');
+    const hk = eback(seg(t, .05, .4)), hf = fitFont(M.hook.top, '900 italic', 124, 980, '2px');
+    ctx.save(); ctx.translate(W / 2, 268); ctx.scale(hk, hk);
+    ctx.font = hf; ctx.letterSpacing = '2px'; const hw = ctx.measureText(M.hook.top).width;
+    skewRect(-hw / 2 - 34, -80, hw + 68, 132, 22, ACC);
+    text(M.hook.top, 11, 30, hf, COL.ink, 'center', '2px'); ctx.restore();
+    if (M.hook.sub) { const sf = fitFont(M.hook.sub, '700 italic', 40, 960, '3px'); text(M.hook.sub, W / 2, 370, sf, COL.white, 'center', '3px'); }
+  } else {
+    text('MAÇ ÖNGÖRÜSÜ', W / 2, 250, `800 44px ${DISP}`, ACC, 'center', '14px');
+    text('TAKTİK SİMÜLASYON', W / 2, 310, `600 34px ${DISP}`, COL.grey, 'center', '10px');
+  }
   ctx.restore();
-  const k1 = eexp(seg(t, .45, 1.1)), k2 = eexp(seg(t, .65, 1.3));
+  const k1 = eexp(seg(t, .15, .6)), k2 = eexp(seg(t, .25, .7));
   ctx.save(); ctx.translate((1 - k1) * -200, 0); ctx.globalAlpha = k1;
   ctx.save(); ctx.translate(W / 2, 700); ctx.rotate(-0.083);
   if (I.hSmall) text(I.hSmall, 0, -40, `800 italic 104px ${DISP}`, rgba(TH.h.introText, .92), 'center', '6px');
@@ -473,12 +535,12 @@ function sceneIntro(t, dur) {
   if (I.aSmall) text(I.aSmall, 0, -150, `800 italic 92px ${DISP}`, rgba(TH.a.introText, .92), 'center', '6px');
   text(I.aBig, 0, 60, fitFont(I.aBig, '900 italic', 230, 940, '8px'), TH.a.introText, 'center', '8px');
   ctx.restore(); ctx.restore();
-  const kv = eback(seg(t, 1.0, 1.45));
+  const kv = eback(seg(t, .45, .8));
   ctx.save(); ctx.translate(W / 2, 965); ctx.scale(kv, kv);
   ctx.shadowColor = ACC; ctx.shadowBlur = 40; ctx.fillStyle = COL.ink; ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2); ctx.fill();
   ctx.shadowBlur = 0; ctx.lineWidth = 6; ctx.strokeStyle = ACC; ctx.stroke();
   text('VS', 0, 26, `900 italic 80px ${DISP}`, ACC, 'center', '2px'); ctx.restore();
-  const k3 = eout(seg(t, 1.3, 1.9));
+  const k3 = eout(seg(t, .7, 1.2));
   ctx.save(); ctx.globalAlpha = k3; ctx.translate(0, (1 - k3) * 30);
   text(I.strip, W / 2, 1680, `700 38px ${DISP}`, COL.white, 'center', '4px');
   skewRect(W / 2 - 330, 1712, 660, 66, 14, ACC);
@@ -486,10 +548,9 @@ function sceneIntro(t, dur) {
   text(I.venue, W / 2, 1830, `600 30px ${DISP}`, COL.grey, 'center', '6px');
   ctx.restore();
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const sx = lerp(-400, W + 400, seg(t, 1.6, 2.6));
+  const sx = lerp(-400, W + 400, seg(t, 1.0, 2.0));
   const sg = ctx.createLinearGradient(sx - 160, 0, sx + 160, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.16)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H); ctx.restore();
-  const fb = 1 - seg(t, 0, .35); if (fb > 0) { ctx.fillStyle = `rgba(0,0,0,${fb})`; ctx.fillRect(0, 0, W, H); }
 }
 function backdropPitch(t, dim) { drawPitch(makeCam({ x: .5, y: .5 + t * .01, dist: 120, el: 40, yaw: -10 + t * 2, F: 1500, oy: 0 }), t, dim); }
 function statRow(y, r, t, t0) {
@@ -534,6 +595,7 @@ function sceneContext(t, dur) {
   text(C.footer, W / 2 + 7, 1514, ff, ACC, 'center', '3px');
   ctx.restore();
   hudCaption(t, C.caption, dur, 1600);
+  drawSubs(t, 'context', 1640);
 }
 function sceneLineups(t, dur) {
   const L = M.lineup;
@@ -552,7 +614,13 @@ function sceneLineups(t, dur) {
   skewRect(690, 312, 330, 56, 12, TH.h.col); text(L.formH, 861, 352, fitFont(L.formH, '800 italic', 38, 300, '2px'), TH.h.ink, 'center', '2px');
   ctx.restore();
   hudTop(t, '02', "MUHTEMEL 11'LER · KAYNAK TEYİTLİ", L.title || 'İKİ FARKLI PLAN');
-  hudCaption(t, L.caption, dur, 1600);
+  if (hasVO('lineups')) {   // şüpheli pozisyon notu küçük, altyazı üstte
+    bottomShade(1440);
+    ctx.save(); ctx.globalAlpha = eout(seg(t, .5, 1));
+    wrapLines(L.caption, `500 27px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 70, 1700 + i * 36, `500 27px ${BODY}`, 'rgba(242,245,248,.85)'));
+    ctx.restore();
+    drawSubs(t, 'lineups', 1600);
+  } else hudCaption(t, L.caption, dur, 1600);
 }
 function backFigure(cx, top, o) {
   const hx = cx, hy = top + 92, hr = 54, hry = 64;
@@ -641,6 +709,7 @@ function sceneCards(t, dur) {
     ctx.restore();
   });
   hudCaption(t, M.cardsCaption, dur, 1640);
+  drawSubs(t, 'cards', 1660);
 }
 const SIMS = {};
 function sceneSim(key, spec) {
@@ -653,6 +722,7 @@ function sceneSim(key, spec) {
     (spec.flashes || []).forEach(f => flashCallout(t, f));
     hudTop(t, spec.chapter, spec.kicker, spec.title);
     hudCaption(t, spec.cap, dur, 1600);
+    drawSubs(t, key, 1580);
   };
 }
 function scenePred(t, dur) {
@@ -702,15 +772,34 @@ function scenePred(t, dur) {
   }
   text(R.breakLabel, W / 2, y - 22, fitFont(R.breakLabel, '900 italic', 50, 940, '3px'), ACC, 'center', '3px');
   ctx.restore();
-  const kd = eout(seg(t, 4.0, 4.6));
+  const kd = hasVO('pred') ? 0 : eout(seg(t, 4.0, 4.6));
   ctx.save(); ctx.globalAlpha = kd;
   text('Bu bir tahmindir, bahis tavsiyesi değildir.', W / 2, 1740, `500 28px ${BODY}`, COL.grey, 'center');
   text('TAKİPTE KAL · HER MAÇTAN ÖNCE TAKTİK ÖNGÖRÜ', W / 2, 1815, `800 italic 34px ${DISP}`, COL.white, 'center', '3px');
   ctx.restore();
-  const fo = seg(t, dur - .8, dur); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+  if (hasVO('pred')) {
+    // son 2.8 sn: yorum çağrısı kartı
+    const c0 = dur - 2.8, kc = eexp(seg(t, c0, c0 + .35));
+    if (kc > 0) {
+      ctx.fillStyle = `rgba(5,8,15,${kc})`; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.globalAlpha = kc; ctx.translate(0, (1 - kc) * 60);
+      text('SENİN SKORUN?', W / 2, 760, fitFont('SENİN SKORUN?', '900 italic', 150, 960, '3px'), COL.white, 'center', '3px');
+      skewRect(W / 2 - 330, 820, 660, 110, 22, ACC);
+      text('YORUMA YAZ', W / 2 + 11, 905, `900 italic 92px ${DISP}`, COL.ink, 'center', '3px');
+      const bob = Math.sin(t * 7) * 10;
+      ctx.fillStyle = ACC; ctx.beginPath(); ctx.moveTo(W / 2 - 40, 990 + bob); ctx.lineTo(W / 2 + 40, 990 + bob); ctx.lineTo(W / 2, 1040 + bob); ctx.closePath(); ctx.fill();
+      skewRect(110, 1110, 380, 90, 16, TH.h.col); text(TH.h.code + ' ' + M.pred.main.score.replace(/\s/g, '') , 307, 1172, `900 italic 56px ${DISP}`, TH.h.ink, 'center', '2px');
+      skewRect(590, 1110, 380, 90, 16, 'rgba(255,255,255,.1)'); text('YA SEN?', 787, 1172, `900 italic 56px ${DISP}`, COL.white, 'center', '2px');
+      text('TAKİP ET · HER MAÇTAN ÖNCE TAKTİK ÖNGÖRÜ', W / 2, 1330, `800 italic 38px ${DISP}`, ACC, 'center', '3px');
+      text('Bu bir tahmindir, bahis tavsiyesi değildir.', W / 2, 1400, `500 28px ${BODY}`, COL.grey, 'center');
+      ctx.restore();
+    }
+    drawSubs(t, 'pred', 1660);
+  }
+  const fo = seg(t, dur - .5, dur); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo * .8})`; ctx.fillRect(0, 0, W, H); }
 }
 
-const SCENES = [
+const SCENES0 = [
   { name: 'intro', dur: 4.5, draw: sceneIntro },
   { name: 'context', dur: 7.0, draw: sceneContext },
   { name: 'lineups', dur: 6.5, draw: sceneLineups },
@@ -718,13 +807,22 @@ const SCENES = [
   ...M.scen.map((sp, i) => { sp.chapter = sp.chapter || String(4 + i).padStart(2, '0'); return { name: 's' + (i + 1), dur: sp.dur || 8.5, draw: sceneSim('s' + (i + 1), sp), spec: sp }; }),
   { name: 'pred', dur: 8.5, draw: scenePred },
 ];
+const SCENES = SCENES0.map(s => {
+  if (!hasVO(s.name)) return s;
+  const need = VO_LEAD + VOS[s.name].dur + (s.name === 'pred' ? 3.3 : s.name === 'intro' ? .45 : .6);
+  const minD = s.name === 'intro' ? 3.0 : s.spec ? Math.max(5.5, (s.spec.ball || []).reduce((m, b) => Math.max(m, b[0]), 0) + 2.2) : 4.5;
+  return Object.assign({}, s, { dur: Math.round(Math.max(minD, need) * 30) / 30 });
+});
+const STARTS = []; { let a = 0; SCENES.forEach(s => { STARTS.push(a); a += s.dur; }); }
+const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0);
 window.renderScene = (name, t, frame) => {
   FRAME = frame || 0;
-  const i = SCENES.findIndex(s => s.name === name), sc = SCENES[i];
+  const i = SCENES.findIndex(s => s.name === name), sc = SCENES[i]; CUR = name;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0; ctx.setLineDash([]);
   sc.draw(t, sc.dur); ctx.restore();
   ctx.save(); postFX(); ctx.restore();
   ctx.save(); transitions(t, sc.dur, i === 0, i === SCENES.length - 1); ctx.restore();
+  if (VOS) progressBar(STARTS[i] + t, TOTAL);
   return cv.toDataURL('image/jpeg', 0.92);
 };
 window.sceneList = () => SCENES.map(s => ({ name: s.name, dur: s.dur }));
