@@ -52,7 +52,7 @@
     }
   ],
   "hava_ozel": {
-    "_aciklama": "Hesap sahibinin isteği (7.12.2026): hava durumu tipi buradaki anahtarla eşleşirse o günün müziği bu parçadır; haftalık 7'li rotasyona dahil değildir ve rotasyon parçası o gün çalınmamış sayılır.",
+    "_aciklama": "Hesap sahibinin isteği (7.12.2026): hava tipi buradaki anahtarla eşleşirse o günün müziği bu parçadır (rotasyondan bağımsız; o hafta çalmış olsa bile). Rotasyon yalnızca hava_ozel'de olmayan tiplerde (kar, sis) ve hava doğrulanamadığında işler. Yağmur parçası rotasyondaki sakin-akis ile aynıdır: yağmurlu gün çalarsa o hafta rotasyonda çalmış sayılır.",
     "bulut": {
       "file": "stories/music/kapali-hava_99439.mp3",
       "sure_sn": 14.3,
@@ -76,6 +76,12 @@
       "sure_sn": 15.1,
       "karakter": "hesap sahibinin güneşli/parçalı bulutlu hava parçası",
       "uygun_gun": "Büyükçekmece'de hava parçalı/az bulutlu (weather.js tipi 'parcali')"
+    },
+    "yagmur": {
+      "file": "stories/music/sakin-akis_31319.mp3",
+      "sure_sn": 54.5,
+      "karakter": "hesap sahibinin yağmur parçası (rotasyondaki sakin-akis ile aynı dosya)",
+      "uygun_gun": "Büyükçekmece'de yağmur/sağanak/çisenti (weather.js tipi 'yagmur')"
     }
   }
 }

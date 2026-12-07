@@ -7,7 +7,7 @@
 
 ## Müzikli story (30.11.2026'dan itibaren)
 - Müzik havuzu: `stories/music/` (7 parça) + `stories/music/music.json` (karakter ve uygun gün notları).
-- HAVA MÜZİĞİ İSTİSNASI (7.12.2026): hava tipi music.json → `hava_ozel` içinde varsa o günün müziği oradaki parçadır (bulut → kapali-hava_99439.mp3, firtina → firtina_28439.mp3, gunes/parcali → gunesli_22975.mp3). Bu parçalar haftalık rotasyona dahil değil; rotasyon yalnızca kar/yağmur/sis günlerinde (ve hava doğrulanamazsa) işler.
+- HAVA MÜZİĞİ İSTİSNASI (7.12.2026): hava tipi music.json → `hava_ozel` içinde varsa o günün müziği oradaki parçadır (bulut → kapali-hava_99439.mp3, firtina → firtina_28439.mp3, gunes/parcali → gunesli_22975.mp3, yagmur → sakin-akis_31319.mp3). Hava parçası rotasyondan bağımsızdır; rotasyon yalnızca kar/sis günlerinde (ve hava doğrulanamazsa) işler. Yağmur parçası rotasyondaki sakin-akis ile aynı: yağmurlu günde çalarsa o hafta rotasyonda çalmış sayılır.
 - Kural: her ISO haftası (Pzt–Paz) 7 parçanın her biri tam 1 kez çalar; her gün o hafta çalmamışlar arasından günün havasına en uygun olan seçilir. Seçim `stories/state.json` → `music_log` ([{"date","week","file","neden"}]).
 - Video: `stories/template/make_video.sh <jpg> <mp3> <mp4>` (1080x1920, H.264+AAC, ≤20 sn, ses yumuşak giriş/çıkış). Çıktı `stories/YYYY-MM-DD_08.mp4`.
 - Paylaşım: `create_story` → `{"video_url": ...}`. Video başarısız olursa aynı gün JPEG ile `image_url` olarak paylaş.
