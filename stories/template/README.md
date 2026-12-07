@@ -10,3 +10,15 @@
 - Kural: her ISO haftası (Pzt–Paz) 7 parçanın her biri tam 1 kez çalar; her gün o hafta çalmamışlar arasından günün havasına en uygun olan seçilir. Seçim `stories/state.json` → `music_log` ([{"date","week","file","neden"}]).
 - Video: `stories/template/make_video.sh <jpg> <mp3> <mp4>` (1080x1920, H.264+AAC, ≤20 sn, ses yumuşak giriş/çıkış). Çıktı `stories/YYYY-MM-DD_08.mp4`.
 - Paylaşım: `create_story` → `{"video_url": ...}`. Video başarısız olursa aynı gün JPEG ile `image_url` olarak paylaş.
+
+## Hava durumu katmanı (8.12.2026'dan itibaren)
+- Büyükçekmece'nin o günkü havası story'ye animasyonlu efekt olarak eklenir: `stories/template/weather.js`.
+- Story HTML'inde `</body>` öncesine:
+  `<script src="../template/weather.js" data-weather="kar" data-temp="0°C" data-label="KARLI" data-wind="0"></script>`
+- `data-weather`: `gunes` (güneş gözlüklü güneş) · `parcali` (güneş + bulut) · `bulut` (kapalı, somurtan bulut) ·
+  `yagmur` (yağmur + dönen şemsiye) · `firtina` (yağmur + şimşek flaşı + ters dönen şemsiye) ·
+  `kar` (kar taneleri + örtüde kar birikintisi + kardan adam) · `sis` (kayan sis bantları).
+  `data-wind="1"`: rüzgâr ≥ 40 km/sa ise örtülerde uçuşan peçeteler. Üstte "BÜYÜKÇEKMECE · sıcaklık · etiket" rozeti çıkar.
+- Efektler yalnızca dekor/kenar alanlarını işgal eder (maskot alt örtüde, rozet üst örtü altında); menü metni okunur kalır.
+- Video: `python3 stories/template/make_weather_video.py <html> <mp3> <mp4> --jpg <jpg>`
+  (8 sn kusursuz döngü, 25 fps, ≤20 sn, H.264+AAC; `--jpg` yedek/statik görseli de üretir). `make_video.sh` yalnızca efektsiz yedek.
