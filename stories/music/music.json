@@ -52,7 +52,7 @@
     }
   ],
   "hava_ozel": {
-    "_aciklama": "Hesap sahibinin isteği (7.12.2026): hava tipi buradaki anahtarla eşleşirse o günün müziği bu parçadır (rotasyondan bağımsız; o hafta çalmış olsa bile). Öncelik: firtina > ruzgar (rüzgâr ≥ 40 km/sa) > gunes/parcali/bulut/yagmur. Rotasyon yalnızca hava_ozel'de olmayan tiplerde (rüzgârsız kar, sis) ve hava doğrulanamadığında işler. Yağmur (sakin-akis) ve rüzgâr (buyuk-gece) parçaları rotasyondaki dosyalarla aynıdır: hava yüzünden çalarsa o hafta rotasyonda çalmış sayılır.",
+    "_aciklama": "Hesap sahibinin isteği (7.12.2026): hava tipi buradaki anahtarla eşleşirse o günün müziği bu parçadır (rotasyondan bağımsız; o hafta çalmış olsa bile). Öncelik: firtina > ruzgar (rüzgâr ≥ 40 km/sa) > gunes/parcali/bulut/yagmur/sis. Rotasyon yalnızca hava_ozel'de olmayan tiplerde (rüzgârsız kar) ve hava doğrulanamadığında işler. Yağmur (sakin-akis), rüzgâr (buyuk-gece) ve sis (esnaf-groove) parçaları rotasyondaki dosyalarla aynıdır: hava yüzünden çalarsa o hafta rotasyonda çalmış sayılır.",
     "bulut": {
       "file": "stories/music/kapali-hava_99439.mp3",
       "sure_sn": 14.3,
@@ -88,6 +88,12 @@
       "sure_sn": 60.1,
       "karakter": "hesap sahibinin rüzgâr parçası (rotasyondaki buyuk-gece ile aynı dosya)",
       "uygun_gun": "Büyükçekmece'de rüzgâr ≥ 40 km/sa (data-wind=1). Öncelik: fırtına > rüzgâr > diğer hava tipleri."
+    },
+    "sis": {
+      "file": "stories/music/esnaf-groove_19111.mp3",
+      "sure_sn": 46.4,
+      "karakter": "hesap sahibinin sis parçası (rotasyondaki esnaf-groove ile aynı dosya)",
+      "uygun_gun": "Büyükçekmece'de sis/pus (weather.js tipi 'sis')"
     }
   }
 }
