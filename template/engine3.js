@@ -10,6 +10,7 @@ const MARK = '"Caveat Brush"';
 const SAFE_B = 1440;                       // Instagram alt arayüzü: önemli içerik bu çizginin üstünde
 const tcol3 = c => c === 'w' || !c ? '#FFFFFF' : tcol(c);
 const beats = n => Math.round(n) * BEAT;
+const SP = RL.speed || .7, TS = RL.teleSlow || 1.6;   // oyun ağır çekim katsayısı, çizim yavaşlatma
 const snap = s => Math.max(1, Math.ceil(s / BEAT - 1e-6)) * BEAT;
 
 // ---------- ortak görsel dil ----------
@@ -192,9 +193,9 @@ function pausedBadge(t, F, FE, by = 560) {
 function shotHook(t, dur) {
   const H0 = RL.hook, spec = M.scen[H0.scen - 1], sim = simFor('s' + H0.scen, spec);
   const F = H0.freezeAt, frozen = t >= F;
-  const simT = (H0.t0 || 0) + Math.min(t, F);
+  const simT = (H0.t0 || 0) + Math.min(t, F) * SP;
   const cam = makeCam({ ...camAt(H0.cam, Math.min(t, F)), F: 1500, oy: 80 });
-  if (frozen) frozenPlay('hook', sim, cam, simT, eout(seg(t, F, F + .2)), H0.focus, 1 + .12 * eio(seg(t, F, dur)), () => (H0.draw || []).forEach(it => drawTele(cam, sim, simT, it, t - F)));
+  if (frozen) frozenPlay('hook', sim, cam, simT, eout(seg(t, F, F + .2)), H0.focus, 1 + .12 * eio(seg(t, F, dur)), () => (H0.draw || []).forEach(it => drawTele(cam, sim, simT, it, (t - F) / TS)));
   else drawPlay(sim, cam, simT, 0, null);
   topShade(640, .9); lowShade(1250, .75);
   freezeFlash(t, F);
@@ -216,6 +217,48 @@ function shotHook(t, dur) {
   text(`${M.intro.strip.split('·')[0].trim()} · ${M.intro.date}`, 128, y + 96, `700 34px ${DISP}`, 'rgba(242,245,248,.8)', 'left', '3px', 'middle');
   ctx.restore();
   pausedBadge(t, F, dur, 1220);
+}
+
+// 0) KAPAK: turnuva + hafta + takımlar (Instagram kapak karesi de burası)
+function shotCover(t, dur) {
+  const hk = M.hook; M.hook = { top: RL.cover.top, sub: RL.cover.sub };
+  sceneIntro(t, dur); M.hook = hk;
+}
+// 2b) PUAN DURUMU
+function shotTable(t, dur) {
+  const T2 = RL.table;
+  ctx.fillStyle = '#06080C'; ctx.fillRect(0, 0, W, H);
+  drawPitch(makeCam({ x: .5, y: .5, dist: 90, el: 30, yaw: -25 + t * 3, F: 1500, oy: 0 }), t, .12);
+  headline(t, T2.kicker, T2.head, { y: 300, size: 92 });
+  const n = T2.slots || 10, y0 = 430, rh = 74;
+  for (let i = 1; i <= n; i++) {
+    const row = T2.rows.find(r => r.pos === i), y = y0 + (i - 1) * rh;
+    const a = eout(seg(t, BEAT + i * .06, BEAT + i * .06 + .25)); if (a <= 0) continue;
+    ctx.save(); ctx.globalAlpha = a;
+    if (!row) {
+      ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(64, y, 952, rh - 10);
+      text(String(i), 110, y + rh / 2 - 4, `800 40px ${DISP}`, 'rgba(242,245,248,.35)', 'center', '0px', 'middle');
+    } else {
+      const th = TH[row.side], k = eexp(seg(t, beats(3 + T2.rows.indexOf(row) * 2), beats(3 + T2.rows.indexOf(row) * 2) + .2));
+      ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(64, y, 952, rh - 10);
+      ctx.save(); ctx.translate(64, y); ctx.scale(1, 1);
+      ctx.fillStyle = th.col; ctx.fillRect(0, 0, 952 * k, rh - 10); ctx.restore();
+      text(String(i), 110, y + rh / 2 - 4, `900 46px ${DISP}`, k > .5 ? th.ink : COL.white, 'center', '0px', 'middle');
+      if (k > .3) {
+        text(trU(row.name), 170, y + rh / 2 - 4, `900 46px ${DISP}`, th.ink, 'left', '2px', 'middle');
+        text(`${row.pts} PUAN`, 990, y + rh / 2 - 4, `900 46px ${DISP}`, th.ink, 'right', '2px', 'middle');
+      }
+    }
+    ctx.restore();
+    if (T2.cut && i === T2.cut.after) {
+      const a2 = eout(seg(t, BEAT * 2, BEAT * 2 + .3));
+      ctx.save(); ctx.globalAlpha = a2; ctx.setLineDash([18, 10]); ctx.strokeStyle = ACC; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(64, y + rh - 3); ctx.lineTo(1016, y + rh - 3); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = a2; markText(T2.cut.lab, 760, y + rh + 34, 46, ACC, -.03); ctx.restore();
+    }
+  }
+  factLine(t, T2.note, beats(7), 1330);
+  matchTag(t);
 }
 
 // 2) BÜYÜK RAKAM KARTI
@@ -252,48 +295,48 @@ function shotShape(t, dur) {
   drawPitch(cam, t);
   const sim = simFor('_shape', { base: L.kickoff, moves: [], ball: [[0, [.5, .5]]] });
   const ids = Object.keys(L.kickoff);
-  const appear = pid => { const own = ids.filter(p => side(p) === side(pid)); return (side(pid) === 'a' ? 0 : BEAT) + own.indexOf(pid) * .045; };
+  const appear = pid => { const own = ids.filter(p => side(p) === side(pid)); return (side(pid) === 'a' ? BEAT : beats(3)) + own.indexOf(pid) * .07; };
   MINTAG = 20;
   drawSimFrame(sim, cam, 0, { noBall: true, big: 1.6, alphaOf: pid => seg(t, appear(pid), appear(pid) + .12),
     dropZ: pid => { const k = seg(t, appear(pid), appear(pid) + .25); return (1 - eback(k)) * 8 + (k <= 0 ? 40 : 0); } });
   MINTAG = 15;
   // eksikler: kırmızı kesikli halka + el yazısı
   (S.missing || []).forEach((m, i) => {
-    const t0 = beats(2) + i * BEAT * .5; if (t < t0) return;
+    const t0 = beats(6) + i * BEAT; if (t < t0) return;
     const p = sim.pos(m.pid, 0);
-    drawTele(cam, sim, 0, { k: 'circle', a: p, r: 5.5, c: 'danger', d: .3 }, t - t0);
+    drawTele(cam, sim, 0, { k: 'circle', a: p, r: 5.5, c: 'danger', d: .4 }, t - t0);
     const q = cam.pn(p[0], p[1], 0), a = seg(t, t0 + .2, t0 + .35);
     if (a > 0) { ctx.save(); ctx.globalAlpha = a; markText(m.lab, q.x + (m.lx || 0), q.y + (m.ly ?? 92), 54, DANGER, m.rot ?? -.06); ctx.restore(); }
   });
   topShade(560, .92);
   headline(t, S.kicker || "MUHTEMEL 11'LER", S.head || `${L.formH.split('·')[1].trim()} – ${L.formA.split('·')[1].trim()}`, { y: 300, size: 96 });
   lowShade(1380, .9);
-  if (S.note) { const a = eout(seg(t, beats(3), beats(3) + .3)); ctx.save(); ctx.globalAlpha = a; wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, 1450 + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.82)')); ctx.restore(); }
+  if (S.note) { const a = eout(seg(t, beats(8), beats(8) + .3)); ctx.save(); ctx.globalAlpha = a; wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, 1450 + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.82)')); ctx.restore(); }
   matchTag(t);
 }
 
 // 4) SENARYO: oynat → DONDUR (çizim) → devam → sonuç damgası
 function scenTiming(spec) {
   const Z = spec.freeze, end = (spec.ball || []).reduce((m, b) => Math.max(m, b[0]), 0);
-  const FD = beats(Z.beats || 4), lead = Z.lead || 0;
-  const raw = (Z.at - lead) + FD + (end - Z.at) + .9;
-  return { FD, end, lead, dur: snap(raw) };
+  const FD = beats(Z.beats || 8), lead = Z.lead || 0, F = (Z.at - lead) / SP, FE = F + FD;
+  const goalT = FE + (end - Z.at) / SP;
+  return { FD, end, lead, F, FE, goalT, dur: snap(goalT + 1.6) };
 }
 function shotScen(i) {
   const spec = M.scen[i], key = 's' + (i + 1);
   return (t, dur) => {
     const sim = simFor(key, spec), Z = spec.freeze, T = scenTiming(spec);
-    const F = Z.at - T.lead, FE = F + T.FD;              // çekim zamanında donma aralığı
-    const sT = t < F ? t + T.lead : t < FE ? Z.at : t - T.FD + T.lead;
+    const F = T.F, FE = T.FE;              // çekim zamanında donma aralığı
+    const sT = t < F ? T.lead + t * SP : t < FE ? Z.at : Z.at + (t - FE) * SP;
     const frozen = t >= F && t < FE;
     const c = camAt(spec.cam, Math.min(sT, Z.at + 99));
     const push = t >= FE ? .1 * (1 - eio(seg(t, FE, FE + .4))) : 0;
-    let shake = 0; const goalT = T.end + T.FD - T.lead;
+    let shake = 0; const goalT = T.goalT;
     if (spec.result && t > goalT && t < goalT + .3) shake = (1 - seg(t, goalT, goalT + .3)) * 14;
     ctx.save(); if (shake) ctx.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake);
     const cam = makeCam({ ...c, dist: c.dist * (1 - push) * 1.05, F: 1500, oy: -110 });
     const fk = frozen ? eout(seg(t, F, F + .2)) * (1 - seg(t, FE - .15, FE)) : 0;
-    if (frozen) frozenPlay(key, sim, cam, sT, fk, Z.focus, 1 / (1 - .1 * eio(seg(t, F, FE))), () => { ctx.save(); ctx.globalAlpha = 1 - seg(t, FE - .15, FE); (Z.draw || []).forEach(it => drawTele(cam, sim, Z.at, it, t - F)); ctx.restore(); });
+    if (frozen) frozenPlay(key, sim, cam, sT, fk, Z.focus, 1 / (1 - .1 * eio(seg(t, F, FE))), () => { ctx.save(); ctx.globalAlpha = 1 - seg(t, FE - .15, FE); (Z.draw || []).forEach(it => drawTele(cam, sim, Z.at, it, (t - F) / TS)); ctx.restore(); });
     else drawPlay(sim, cam, sT, 0, null);
     ctx.restore();
     freezeFlash(t, F);
@@ -359,24 +402,24 @@ function shotVerdict(t, dur) {
   ctx.fillStyle = '#06080C'; ctx.fillRect(0, 0, W, H);
   drawPitch(makeCam({ x: .5, y: .5, dist: 90, el: 25, yaw: 30 - t * 4, F: 1500, oy: 0 }), t, .14);
   headline(t, 'TAHMİNİMİZ', RL.verdictHead || 'SKOR', { y: 300, size: 96 });
-  const k = eexp(seg(t, BEAT, BEAT + .15)), sc = 1.6 - .6 * k;
-  let shake = 0; if (t > BEAT && t < BEAT + .3) shake = (1 - seg(t, BEAT, BEAT + .3)) * 16;
+  const VB = beats(2), k = eexp(seg(t, VB, VB + .15)), sc = 1.6 - .6 * k;
+  let shake = 0; if (t > VB && t < VB + .3) shake = (1 - seg(t, VB, VB + .3)) * 16;
   ctx.save(); ctx.translate(W / 2 + Math.sin(t * 90) * shake, 720); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 1.4, 0, 1);
   ctx.fillStyle = TH.h.col; ctx.fillRect(-470, -120, 200, 150); text(TH.h.code, -370, 2, `900 84px ${DISP}`, TH.h.ink, 'center');
   ctx.fillStyle = TH.a.col; ctx.fillRect(270, -120, 200, 150); text(TH.a.code, 370, 2, `900 84px ${DISP}`, TH.a.ink, 'center');
   text(R.main.score.replace(/\s/g, ''), 0, 40, `900 250px ${DISP}`, COL.white, 'center');
   ctx.restore();
   if (R.probs) {
-    const a = eout(seg(t, beats(2), beats(2) + .3)); ctx.save(); ctx.globalAlpha = a;
+    const a = eout(seg(t, beats(6), beats(6) + .3)); ctx.save(); ctx.globalAlpha = a;
     text(R.probLabel, 64, 930, `700 28px ${DISP}`, 'rgba(242,245,248,.7)', 'left', '3px');
     let x = 64; R.probs.forEach((p, i) => {
-      const w = 952 * p.v / 100 * eout(seg(t, beats(2), beats(2) + .5)); ctx.fillStyle = p.side ? TH[p.side].col : '#4A5568'; ctx.fillRect(x, 950, Math.max(0, w - 6), 26);
+      const w = 952 * p.v / 100 * eout(seg(t, beats(6), beats(6) + .6)); ctx.fillStyle = p.side ? TH[p.side].col : '#4A5568'; ctx.fillRect(x, 950, Math.max(0, w - 6), 26);
       text(`${p.label} %${String(p.v).replace('.', ',')}`, i === 0 ? x : i === 2 ? x + w - 6 : x + w / 2, 1016, `800 32px ${DISP}`, p.side ? TH[p.side].textCol : COL.grey, i === 0 ? 'left' : i === 2 ? 'right' : 'center', '2px');
       x += w;
     });
     ctx.restore();
   }
-  const a2 = eexp(seg(t, beats(4), beats(4) + .2));
+  const a2 = eexp(seg(t, beats(10), beats(10) + .25));
   ctx.save(); ctx.globalAlpha = a2; ctx.translate((1 - a2) * -60, 0);
   ctx.fillStyle = DANGER; ctx.fillRect(64, 1090, 300, 60); text('ALTERNATİF', 214, 1132, `900 40px ${DISP}`, COL.ink, 'center', '3px');
   text(R.alt.score.replace(/\s/g, ''), 400, 1146, `900 96px ${DISP}`, COL.white, 'left');
@@ -406,13 +449,15 @@ function shotCTA(t, dur) {
 
 // ---------- kurgu listesi ----------
 const SC3 = [];
-SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 8), draw: shotHook });
-(RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(s.beats || 4), draw: shotStat(i) }));
-SC3.push({ name: 'shape', dur: beats((RL.shape && RL.shape.beats) || 7), draw: shotShape });
+SC3.push({ name: 'cover', dur: beats(8), draw: shotCover });
+SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 12), draw: shotHook });
+if (RL.table) SC3.push({ name: 'table', dur: beats(RL.table.beats || 11), draw: shotTable });
+(RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(s.beats || 7), draw: shotStat(i) }));
+SC3.push({ name: 'shape', dur: beats((RL.shape && RL.shape.beats) || 13), draw: shotShape });
 M.scen.forEach((sp, i) => { if (!sp.freeze) return; SC3.push({ name: 's' + (i + 1), dur: scenTiming(sp).dur, draw: shotScen(i), spec: sp, i }); });
-if (RL.duel) SC3.push({ name: 'duel', dur: beats(RL.duel.beats || 6), draw: shotDuel });
-SC3.push({ name: 'verdict', dur: beats(8), draw: shotVerdict });
-SC3.push({ name: 'cta', dur: beats(5), draw: shotCTA });
+if (RL.duel) SC3.push({ name: 'duel', dur: beats(RL.duel.beats || 9), draw: shotDuel });
+SC3.push({ name: 'verdict', dur: beats(15), draw: shotVerdict });
+SC3.push({ name: 'cta', dur: beats(7), draw: shotCTA });
 const ST3 = []; { let a = 0; SC3.forEach(s => { ST3.push(a); a += s.dur; }); }
 const TOT3 = SC3.reduce((a, s) => a + s.dur, 0);
 
@@ -437,23 +482,25 @@ window.audioEvents = () => {
     const t0 = ST3[i]; drops.push({ name: s.name, t: t0 });
     if (i > 0) ev.push({ t: t0, type: 'whoosh', g: .55 });
     if (s.name === 'hook') {
-      RL.hook.lines.forEach((l, j) => ev.push({ t: j * BEAT * (RL.hook.every || 1), type: 'impact', g: .7 }));
-      ev.push({ t: RL.hook.freezeAt, type: 'freeze', g: 1, d: s.dur - RL.hook.freezeAt });
+      RL.hook.lines.forEach((l, j) => ev.push({ t: t0 + j * BEAT * (RL.hook.every || 1), type: 'impact', g: .7 }));
+      ev.push({ t: t0 + RL.hook.freezeAt, type: 'freeze', g: 1, d: s.dur - RL.hook.freezeAt });
       const sim = simFor('s' + RL.hook.scen, M.scen[RL.hook.scen - 1]);
-      sim.passes.forEach(p => { const tt = p.t0 - (RL.hook.t0 || 0); if (tt >= 0 && tt < RL.hook.freezeAt) ev.push({ t: tt, type: 'kick', g: .7 }); });
+      sim.passes.forEach(p => { const tt = (p.t0 - (RL.hook.t0 || 0)) / SP; if (tt >= 0 && tt < RL.hook.freezeAt) ev.push({ t: t0 + tt, type: 'kick', g: .7 }); });
     }
     if (/^stat/.test(s.name)) ev.push({ t: t0 + .05, type: 'impact', g: .9 });
     if (s.name === 'shape') Object.keys(M.lineup.kickoff).forEach((pid, j) => { if (j % 2 === 0) ev.push({ t: t0 + (side(pid) === 'a' ? 0 : BEAT) + (j % 11) * .045, type: 'tick', g: .6 }); });
     if (s.spec) {
-      const sp = s.spec, T = scenTiming(sp), F = sp.freeze.at - T.lead, sim = simFor(s.name, sp);
-      const map = st => st < sp.freeze.at ? st - T.lead : st + T.FD - T.lead;
+      const sp = s.spec, T = scenTiming(sp), F = T.F, sim = simFor(s.name, sp);
+      const map = st => st < sp.freeze.at ? (st - T.lead) / SP : T.FE + (st - sp.freeze.at) / SP;
       sim.passes.forEach(p => { const tt = map(p.t0); if (tt >= 0) ev.push({ t: t0 + tt, type: p.shot ? 'shot' : 'kick', g: p.shot ? 1 : .75 }); });
       ev.push({ t: t0 + F, type: 'freeze', g: 1, d: T.FD });
-      (sp.freeze.draw || []).forEach(it => ev.push({ t: t0 + F + (it.at || 0), type: 'tick', g: .5 }));
-      if (sp.result) { const gt = T.end + T.FD - T.lead; ev.push({ t: t0 + gt, type: 'impact', g: 1 }); ev.push({ t: t0 + gt - .1, type: 'roar', g: 1, d: 2.2 }); }
+      (sp.freeze.draw || []).forEach(it => ev.push({ t: t0 + F + (it.at || 0) * TS, type: 'tick', g: .5 }));
+      if (sp.result) { const gt = T.goalT; ev.push({ t: t0 + gt, type: 'impact', g: 1 }); ev.push({ t: t0 + gt - .1, type: 'roar', g: 1, d: 2.2 }); }
     }
     if (s.name === 'duel') ev.push({ t: t0 + .25, type: 'impact', g: .9 });
-    if (s.name === 'verdict') { ev.push({ t: t0 + BEAT, type: 'impact', g: 1 }); ev.push({ t: t0 + beats(4), type: 'impact', g: .6 }); }
+    if (s.name === 'verdict') { ev.push({ t: t0 + beats(2), type: 'impact', g: 1 }); ev.push({ t: t0 + beats(10), type: 'impact', g: .6 }); }
+    if (s.name === 'cover') { ev.push({ t: t0 + .3, type: 'whistle', g: .9, d: .6 }); [.5, .7, 1.0].forEach(x => ev.push({ t: t0 + x, type: 'impact', g: .7 })); }
+    if (s.name === 'table') [0, 1].forEach(j => ev.push({ t: t0 + beats(3 + j * 2), type: 'impact', g: .7 }));
     if (s.name === 'cta') ev.push({ t: t0, type: 'whistle', g: .8, d: .5 });
   });
   return { total: TOT3, ev, bounds: ST3, drops, bpm: BPM };
