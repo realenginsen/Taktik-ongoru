@@ -1,31 +1,33 @@
-"""Seslendirme (OmniVoice; ../voice/config.json: mode "design" = tarifle anlatıcı, "clone" = ref.wav klonu) — audio_<kod>.wav üstüne sahne sahne anlatım ekler.
+"""Seslendirme (OmniVoice) — iki adım:
 
-Kullanım:  MATCH=<kod> python3 voice.py   (önce render.py full + audio.py çalışmış olmalı)
-Çıktı:     audio_<kod>_vo.wav   (müzik anlatım sırasında kısılır)
-Çıkış kodu 2: OmniVoice/model erişilemedi -> videoyu anlatımsız (audio_<kod>.wav) birleştir.
+  1) MATCH=<kod> python3 voice.py gen   (render'dan ÖNCE)
+     matches/<kod>.js içindeki M.vo metinlerinden sahne sahne anlatım üretir:
+       vo_<kod>/<sahne>.wav  +  vo_<kod>.js (window.VO: sahne süreleri + kelime zamanları)
+     engine.js bu dosyayı okur: sahne süresi anlatıma göre uzar, altyazı kelime kelime yanar.
+  2) MATCH=<kod> python3 voice.py mix   (render.py full + audio.py'den SONRA)
+     audio_<kod>.wav üstüne anlatımı bindirir (müzik anlatım sırasında kısılır) -> audio_<kod>_vo.wav
 
-Metin: matches/<kod>.js içinde  M.vo = { intro: '...', context: '...', lineups: '...', cards: '...', s1: '...', ..., pred: '...' }
-Sahne süresine sığmalı: kabaca saniye başına 2.3 kelime (intro 4.5 sn, context 7, lineups 6.5, cards 7, senaryo 8.5, pred 8.5).
-Rakamları yazıyla yaz ("üç-sıfır", "yüzde elli dört").
-Referans ses: ../voice/ref.wav (+ varsa ../voice/ref.txt transkript).
+Ses: ../voice/config.json  mode "clone" = ../voice/ref.wav (+ ref.txt) klonu, "design" = tarifle anlatıcı, "off" = kapalı.
+Çıkış kodu 2: anlatım kapalı ya da model erişilemedi -> vo_<kod>.js üretilmez, video anlatımsız yapılır.
+
+Metin: M.vo = { intro, context, lineups, cards, s1, s2, .., pred } — ekranda görünen{okunan} yazımı: "2-0{iki sıfır}", "Savić{Saviç}".
 """
-import json, os, subprocess, sys, wave
+import json, os, re, subprocess, sys, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MATCH = os.environ.get('MATCH')
-REF = os.path.join(HERE, '..', 'voice', 'ref.wav')
-REF_TXT = os.path.join(HERE, '..', 'voice', 'ref.txt')
+VDIR = os.path.join(HERE, '..', 'voice')
 SR = 44100
-LEAD = 0.45          # sahne başından sonra anlatımın başladığı an (sn)
-TAIL = 0.55          # sahne sonundan önce bırakılan pay (sn)
-DUCK_DB = -10.0      # anlatım sırasında müzik kısma
+LEAD = 0.30          # sahne başından anlatıma kadar (engine.js VO_LEAD ile aynı)
+GAP = 0.16           # cümleler arası boşluk
+SPEED = float(os.environ.get('VO_SPEED', '1.0'))   # >1 hızlandırır (1.08 üstü anlaşılırlığı düşürüyor)
+DUCK_DB = -11.0
 
-def load_vo():
+def load_match():
     js = ("global.window=global;const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8'));"
-          "console.log(JSON.stringify({vo:M.vo||{},dur:Object.fromEntries((M.scen||[]).map((s,i)=>['s'+(i+1),s.dur||8.5]))}))")
-    out = subprocess.check_output(['node', '-e', js, os.path.join(HERE, 'matches', MATCH + '.js')])
-    return json.loads(out)
+          "console.log(JSON.stringify({vo:M.vo||{}}))")
+    return json.loads(subprocess.check_output(['node', '-e', js, os.path.join(HERE, 'matches', MATCH + '.js')]))
 
 def read_wav(p):
     with wave.open(p) as w:
@@ -33,77 +35,154 @@ def read_wav(p):
         x = np.frombuffer(w.readframes(n), np.int16).astype(np.float32) / 32768
     return x.reshape(-1, ch), sr
 
-def resample(x, sr_in, sr_out):
-    n = int(round(len(x) * sr_out / sr_in))
-    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+def write_wav(p, x, sr=SR, ch=1):
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    with wave.open(p, 'wb') as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
-def tempo(x, sr, f):
-    """ffmpeg atempo ile perdeyi koruyarak hızlandır."""
-    tmp_in, tmp_out = os.path.join(HERE, '_vo_in.wav'), os.path.join(HERE, '_vo_out.wav')
-    with wave.open(tmp_in, 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp_in, '-filter:a', f'atempo={f:.3f}', tmp_out], check=True)
-    y, _ = read_wav(tmp_out); os.remove(tmp_in); os.remove(tmp_out)
+def resample(x, sr_in, sr_out):
+    from scipy.signal import resample_poly
+    from math import gcd
+    g = gcd(sr_in, sr_out)
+    return resample_poly(x, sr_out // g, sr_in // g).astype(np.float32)
+
+def atempo(x, f):
+    if abs(f - 1) < 1e-3: return x
+    a, b = os.path.join(HERE, '_t_in.wav'), os.path.join(HERE, '_t_out.wav')
+    write_wav(a, x)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-filter:a', f'atempo={f:.3f}', b], check=True)
+    y, _ = read_wav(b); os.remove(a); os.remove(b)
     return y[:, 0]
 
-def main():
-    if not MATCH: sys.exit('MATCH=<kod> gerekli')
-    data = load_vo(); vo = data['vo']
-    if not vo: sys.exit('matches/%s.js içinde M.vo yok' % MATCH)
-    ev = json.load(open(os.path.join(HERE, f'audio_events_{MATCH}.json')))
-    starts = {d['name']: d['t'] for d in ev['drops']}
-    names = [d['name'] for d in ev['drops']]
-    ends = {nm: (starts[names[i + 1]] if i + 1 < len(names) else ev['total']) for i, nm in enumerate(names)}
+def trim(x, thr=0.02, pad=0.04):
+    env = np.convolve(np.abs(x), np.ones(441) / 441, 'same')
+    idx = np.where(env > thr * env.max())[0]
+    if not len(idx): return x
+    i0, i1 = max(0, idx[0] - int(pad * SR)), min(len(x), idx[-1] + int(pad * SR))
+    return x[i0:i1]
 
-    cfg_p0 = os.path.join(HERE, '..', 'voice', 'config.json')
-    if os.path.exists(cfg_p0) and json.load(open(cfg_p0)).get('mode') == 'off':
+def sentences(s):
+    parts = re.split(r'(?<=[.!?…])\s+', s.strip())
+    return [p for p in parts if p.strip()]
+
+BR = re.compile(r'(\S+?)\{([^}]*)\}')
+def disp(s): return BR.sub(r'\1', s)      # ekranda: "Savić{Saviç}" -> Savić
+def spk(s): return BR.sub(r'\2', s)       # okunan:  "Savić{Saviç}" -> Saviç
+
+def syll(w):
+    return max(1, len(re.findall(r'[aeıioöuüâîûAEIİOÖUÜ]', w)))
+
+def align(words, clip, wmodel):
+    """Senaryo kelimelerine (doğru yazım) Whisper zamanlarını karakter oranıyla eşle; yoksa hece oranı."""
+    dur = len(clip) / SR
+    if wmodel is not None:
+        try:
+            x16 = resample(clip, SR, 16000)
+            segs, _ = wmodel.transcribe(x16, language='tr', word_timestamps=True, beam_size=1)
+            ww = [(re.sub(r'\W', '', w.word), w.start, w.end) for s in segs for w in s.words]
+            ww = [w for w in ww if w[0]]
+            if ww:
+                cum, c = [], 0
+                for t, s0, e0 in ww: cum.append(c); c += len(t)
+                tot_w = c
+                sw = [re.sub(r'\W', '', w) or w for w in words]
+                tot_s = sum(len(w) for w in sw); pos = 0; out = []
+                for w, s in zip(words, sw):
+                    p = pos / tot_s * tot_w
+                    k = max(i for i in range(len(ww)) if cum[i] <= p) if p >= 0 else 0
+                    t0 = ww[k][1] + (p - cum[k]) / max(1, len(ww[k][0])) * (ww[k][2] - ww[k][1])
+                    out.append([w, round(float(t0), 3)]); pos += len(s)
+                for i in range(len(out)):
+                    out[i].append(out[i + 1][1] if i + 1 < len(out) else round(min(dur, ww[-1][2]), 3))
+                return out
+        except Exception as e:
+            print('align fallback', repr(e)[:120])
+    sy = [syll(w) for w in words]; tot = sum(sy); t = 0.0; out = []
+    for w, s in zip(words, sy):
+        d = dur * s / tot; out.append([w, round(t, 3), round(t + d, 3)]); t += d
+    return out
+
+def gen():
+    vo = load_match()['vo']
+    if not vo: sys.exit('matches/%s.js içinde M.vo yok' % MATCH)
+    cfg_p = os.path.join(VDIR, 'config.json')
+    cfg = json.load(open(cfg_p)) if os.path.exists(cfg_p) else {'mode': 'clone'}
+    if cfg.get('mode') == 'off':
         print('VOICE_UNAVAILABLE anlatım kapalı (voice/config.json mode=off)'); sys.exit(2)
     try:
         import torch
         from omnivoice import OmniVoice
+        torch.set_num_threads(os.cpu_count() or 2)
         model = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
-        cfg_p = os.path.join(HERE, '..', 'voice', 'config.json')
-        cfg = json.load(open(cfg_p)) if os.path.exists(cfg_p) else {'mode': 'clone'}
-        if cfg.get('mode') == 'design':   # kimsenin sesi değil: tarifle üretilen anlatıcı
-            prompt, instruct = None, cfg.get('instruct', 'male, middle-aged, low pitch')
+        if cfg.get('mode') == 'design':
+            kw1 = dict(instruct=cfg.get('instruct', 'male, middle-aged, low pitch'))
         else:
-            instruct = None
-            ref_text = open(REF_TXT, encoding='utf8').read().strip() if os.path.exists(REF_TXT) else None
-            prompt = model.create_voice_clone_prompt(ref_audio=REF, ref_text=ref_text) if ref_text else model.create_voice_clone_prompt(ref_audio=REF)
-    except Exception as e:  # ağ (huggingface.co) / kurulum sorunu
+            ref, ref_txt = os.path.join(VDIR, 'ref.wav'), os.path.join(VDIR, 'ref.txt')
+            rt = open(ref_txt, encoding='utf8').read().strip() if os.path.exists(ref_txt) else None
+            kw1 = dict(voice_clone_prompt=model.create_voice_clone_prompt(ref_audio=ref, ref_text=rt) if rt else model.create_voice_clone_prompt(ref_audio=ref))
+    except Exception as e:
         print('VOICE_UNAVAILABLE', repr(e)[:400]); sys.exit(2)
+    try:
+        from faster_whisper import WhisperModel
+        wmodel = WhisperModel('small', device='cpu', compute_type='int8')
+    except Exception as e:
+        print('whisper yok, hece oranıyla hizalanacak', repr(e)[:120]); wmodel = None
 
-    mix, sr = read_wav(os.path.join(HERE, f'audio_{MATCH}.wav'))
-    total_n = len(mix)
-    voice = np.zeros(total_n, np.float32)
-    items = [(nm, t) for nm, t in vo.items() if nm in starts and t.strip()]
-    steps = int(os.environ.get('VO_STEPS', '16'))   # CPU'da hız için 32 yerine 16 adım
-    kw = dict(instruct=[instruct] * len(items)) if instruct else dict(voice_clone_prompt=[prompt] * len(items))
-    audios = model.generate(text=[t for _, t in items], language=['tr'] * len(items), num_step=steps, **kw)
-    for (nm, text), audio in zip(items, audios):
-        x = resample(np.asarray(audio, np.float32), 24000, SR)
-        room = ends[nm] - starts[nm] - LEAD - TAIL
-        dur = len(x) / SR
-        if dur > room:
-            f = min(dur / room, 1.25)
-            x = tempo(x, SR, f)
-            if len(x) / SR > room: print(f'UYARI {nm}: anlatım {len(x)/SR:.1f}s > {room:.1f}s, kısalt'); x = x[:int(room * SR)]
-        x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
-        i0 = int((starts[nm] + LEAD) * SR)
-        voice[i0:i0 + len(x)] += x[:max(0, total_n - i0)]
-        print(f'vo {nm}: {len(x)/SR:.1f}s / {room:.1f}s', flush=True)
+    items = [(nm, s) for nm, txt in vo.items() if txt and txt.strip() for s in sentences(txt)]
+    steps = int(os.environ.get('VO_STEPS', '16'))
+    batch = int(os.environ.get('VO_BATCH', '6'))
+    audios = []
+    for i in range(0, len(items), batch):
+        part = items[i:i + batch]
+        k = {key: [val] * len(part) for key, val in kw1.items()}
+        audios += model.generate(text=[spk(s) for _, s in part], language=['tr'] * len(part), num_step=steps, **k)
+        print(f'vo {min(i + batch, len(items))}/{len(items)} cümle', flush=True)
 
-    # müzik kısma zarfı (yumuşak)
+    os.makedirs(os.path.join(HERE, 'vo_' + MATCH), exist_ok=True)
+    out = {}
+    for nm in vo:
+        segs = [(s, a) for (n2, s), a in zip(items, audios) if n2 == nm]
+        if not segs: continue
+        clip, words, t = [], [], 0.0
+        for s, a in segs:
+            x = trim(resample(np.asarray(a, np.float32).ravel(), 24000, SR))
+            x = atempo(x, SPEED)
+            ws = align(disp(s).split(), x, wmodel)
+            words += [[w, round(t0 + t, 3), round(t1 + t, 3)] for w, t0, t1 in ws]
+            clip.append(x); clip.append(np.zeros(int(GAP * SR), np.float32)); t += len(x) / SR + GAP
+        y = np.concatenate(clip[:-1])
+        y = np.tanh(y / (np.max(np.abs(y)) + 1e-9) * 1.4) / np.tanh(1.4) * 0.92   # hafif kompresyon
+        write_wav(os.path.join(HERE, 'vo_' + MATCH, nm + '.wav'), y)
+        out[nm] = {'dur': round(len(y) / SR, 3), 'words': words}
+        print(f'{nm}: {len(y)/SR:.1f}s', flush=True)
+    with open(os.path.join(HERE, f'vo_{MATCH}.js'), 'w', encoding='utf8') as f:
+        f.write('window.VO = ' + json.dumps({'lead': LEAD, 'scenes': out}, ensure_ascii=False) + ';\n')
+    print('voice gen ok')
+
+def mix():
+    vjs = os.path.join(HERE, f'vo_{MATCH}.js')
+    if not os.path.exists(vjs): print('VOICE_UNAVAILABLE vo dosyası yok'); sys.exit(2)
+    ev = json.load(open(os.path.join(HERE, f'audio_events_{MATCH}.json')))
+    starts = {d['name']: d['t'] for d in ev['drops']}
+    m, sr = read_wav(os.path.join(HERE, f'audio_{MATCH}.wav'))
+    n = len(m); voice = np.zeros(n, np.float32)
+    for nm, t0 in starts.items():
+        p = os.path.join(HERE, 'vo_' + MATCH, nm + '.wav')
+        if not os.path.exists(p): continue
+        x, _ = read_wav(p); x = x[:, 0]
+        i0 = int((t0 + LEAD) * SR); k = min(len(x), n - i0)
+        if k > 0: voice[i0:i0 + k] += x[:k]
     act = (np.abs(voice) > 1e-3).astype(np.float32)
-    k = int(0.25 * SR); act = np.convolve(act, np.ones(k) / k, 'same'); act = np.clip(act * 4, 0, 1)
-    k2 = int(0.35 * SR); act = np.convolve(act, np.ones(k2) / k2, 'same')
+    k = int(0.3 * SR); act = np.clip(np.convolve(act, np.ones(k) / k, 'same') * 4, 0, 1)
+    k2 = int(0.4 * SR); act = np.convolve(act, np.ones(k2) / k2, 'same')
     g = 10 ** (DUCK_DB * act / 20)
-    out = mix * g[:, None] + voice[:, None] * 0.95
-    out = np.tanh(out * 1.05) * 0.95
+    out = m * g[:, None] + voice[:, None] * 1.0
+    out = np.tanh(out * 1.1) * 0.95
     pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
     with wave.open(os.path.join(HERE, f'audio_{MATCH}_vo.wav'), 'wb') as w:
-        w.setnchannels(mix.shape[1]); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
-    print('voice ok')
+        w.setnchannels(m.shape[1]); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+    print('voice mix ok')
 
 if __name__ == '__main__':
-    main()
+    if not MATCH: sys.exit('MATCH=<kod> gerekli')
+    {'gen': gen, 'mix': mix}[sys.argv[1] if len(sys.argv) > 1 else 'gen']()

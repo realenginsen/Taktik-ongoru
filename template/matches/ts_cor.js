@@ -123,3 +123,16 @@ M.scen.push({
   kicker: 'SENARYO 3 · PRES KIRILMASI', title: 'ÇORUM GERİDEN KURARKEN',
   cap: "Çorum geriden kısa pasla kuruyor: Kocaelispor maçında 572 pas, %65 top. Söyüncü'ye yön veren pres, Ramadani'ye giden pası kesilebilir kılıyor."
 });
+
+// ---- Seslendirme (görünen{okunan}) + kanca
+M.hook = { top: 'SERİ 9 OLUR MU?', sub: 'REİS’İN TRABZONSPOR’U ÇORUM’A KARŞI' };
+M.vo = {
+  intro: "Trabzonspor dokuzuncu galibiyetini kovalıyor. Peki Çorum bu seriyi bozabilir mi?",
+  context: "Reis'le{Raysla} ligde 8'de{sekizde} 8{sekiz}, iç sahada altı maçta tek gol. Çorum ise son üç maçta on gol yedi, ama deplasmanda gol atmayı biliyor.",
+  lineups: "Trabzonspor 4-2-3-1{dört iki üç bir}, Çorum 4-4-2{dört dört iki}. Savić{Saviç} cezalı, yerine Özkaçar bekleniyor.",
+  cards: "Gözler dört isimde. Salah ve Onuachu{Onuaçu} bir yanda, Ramírez{Ramirez} ve Kyziridis{Kiziridis} diğer yanda.",
+  s1: "İlk senaryo sağ kanat. Salah, Borza'yı bire birde geçer. Onuachu{Onuaçu} stoperleri ön direğe çeker ve Muçi'nin önü bomboş kalır.",
+  s2: "Ama Çorum'un da silahı var. Mahmić{Mahmiç} duvar pası verir, Ramírez{Ramirez} yeni stoper ikilisinin arkasına sızar.",
+  s3: "Üçüncü senaryo pres. Çorum geriden kurarken Onuachu{Onuaçu} yön verir, Ozan topu kapar ve Muçi, Saviolo'yu golle buluşturur.",
+  pred: "Benim tahminim 2-0{iki sıfır} Trabzonspor. Ama Çorum ikinci yarıda gol bulursa 2-1{iki bir} biter. Sen ne diyorsun? Skorunu yorumlara yaz!"
+};

@@ -14,5 +14,6 @@
 </head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 const _m = new URLSearchParams(location.search).get('m') || 'ars_bvb';
-document.write('<script src="matches/' + _m + '.js"><\/script><script src="engine.js"><\/script>');
+window.VO = null;
+document.write('<script src="matches/' + _m + '.js"><\/script><script src="vo_' + _m + '.js" onerror="void 0"><\/script><script src="engine.js"><\/script>');
 </script></body></html>
