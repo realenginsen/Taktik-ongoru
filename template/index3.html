@@ -17,5 +17,5 @@
 <script>
 const _m = new URLSearchParams(location.search).get('m') || 'ars_bvb';
 window.VO = null;
-document.write('<script src="matches/' + _m + '.js"><\/script><script src="engine.js"><\/script><script src="engine3.js"><\/script>');
+document.write('<script src="matches/' + _m + '.js"><\/script><script src="vo_' + _m + '.js" onerror="void 0"><\/script><script src="engine.js"><\/script><script src="engine3.js"><\/script>');
 </script></body></html>

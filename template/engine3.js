@@ -321,8 +321,12 @@ function shotShape(t, dur) {
 // 4) SENARYO: oynat → DONDUR (çizim) → devam → sonuç damgası
 function scenTiming(spec) {
   const Z = spec.freeze, end = (spec.ball || []).reduce((m, b) => Math.max(m, b[0]), 0);
-  const FD = beats(Z.beats || 8), lead = Z.lead || 0, F = (Z.at - lead) / SP, FE = F + FD;
-  const goalT = FE + (end - Z.at) / SP;
+  let FD = beats(Z.beats || 8); const lead = Z.lead || 0, F = (Z.at - lead) / SP;
+  if (spec._key && hasVO(spec._key)) {      // anlatım sahneden uzunsa donma uzar
+    const need = VO_LEAD + VOS[spec._key].dur + .5, base = F + FD + (end - Z.at) / SP + 1.6;
+    if (need > base) FD += snap(need - base);
+  }
+  const FE = F + FD, goalT = FE + (end - Z.at) / SP;
   return { FD, end, lead, F, FE, goalT, dur: snap(goalT + 1.6) };
 }
 function shotScen(i) {
@@ -463,10 +467,11 @@ SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 12), draw: shotHook });
 if (RL.table) SC3.push({ name: 'table', dur: beats(RL.table.beats || 11), draw: shotTable });
 (RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(s.beats || 7), draw: shotStat(i) }));
 SC3.push({ name: 'shape', dur: beats((RL.shape && RL.shape.beats) || 13), draw: shotShape });
-M.scen.forEach((sp, i) => { if (!sp.freeze) return; SC3.push({ name: 's' + (i + 1), dur: scenTiming(sp).dur, draw: shotScen(i), spec: sp, i }); });
+M.scen.forEach((sp, i) => { if (!sp.freeze) return; sp._key = 's' + (i + 1); SC3.push({ name: 's' + (i + 1), dur: scenTiming(sp).dur, draw: shotScen(i), spec: sp, i }); });
 if (RL.duel) SC3.push({ name: 'duel', dur: beats(RL.duel.beats || 9), draw: shotDuel });
 SC3.push({ name: 'verdict', dur: beats(15), draw: shotVerdict });
 SC3.push({ name: 'cta', dur: beats(7), draw: shotCTA });
+SC3.forEach(s => { if (!s.spec && hasVO(s.name)) s.dur = Math.max(s.dur, snap(VO_LEAD + VOS[s.name].dur + (s.name === 'cta' ? 1.2 : .6))); });
 const ST3 = []; { let a = 0; SC3.forEach(s => { ST3.push(a); a += s.dur; }); }
 const TOT3 = SC3.reduce((a, s) => a + s.dur, 0);
 
@@ -479,6 +484,7 @@ window.renderScene = (name, t, frame) => {
   ctx.translate(W / 2, H / 2); ctx.scale(zp, zp); ctx.translate(-W / 2, -H / 2);
   sc.draw(t, sc.dur); ctx.restore();
   ctx.save(); vignette(.5); grainy(.06); ctx.restore();
+  if (hasVO(name)) { ctx.save(); drawSubs(t, name, 1490); ctx.restore(); }
   if (i > 0) { const f = 1 - seg(t, 0, .1); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${.35 * f})`; ctx.fillRect(0, 0, W, H); } }
   ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(0, 0, W, 6);
   ctx.fillStyle = name === 'cta' ? COL.ink : ACC; ctx.fillRect(0, 0, W * clamp((ST3[i] + t) / TOT3, 0, 1), 6);

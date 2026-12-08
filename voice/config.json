@@ -1,1 +1,1 @@
-{"mode": "clone"}
+{"mode": "clone", "per_scene": true, "num_step": 32, "guidance_scale": 1.5, "class_temperature": 0.4, "seed": 7, "voice": "Demiralp Taktik Anlatıcı (ElevenLabs ses tasarımı FWbW8Rd7eH8HXVz5dAik, Ses 3 örneğinin ilk 9 sn)"}

@@ -128,14 +128,19 @@ def gen():
     except Exception as e:
         print('whisper yok, hece oranıyla hizalanacak', repr(e)[:120]); wmodel = None
 
-    items = [(nm, s) for nm, txt in vo.items() if txt and txt.strip() for s in sentences(txt)]
-    steps = int(os.environ.get('VO_STEPS', '16'))
+    if cfg.get('per_scene'):   # sahne metni tek parça okunur: cümleler arası tonlama akar (daha doğal)
+        items = [(nm, txt.strip()) for nm, txt in vo.items() if txt and txt.strip()]
+    else:
+        items = [(nm, s) for nm, txt in vo.items() if txt and txt.strip() for s in sentences(txt)]
+    steps = int(os.environ.get('VO_STEPS', str(cfg.get('num_step', 16))))
+    gk = {k: cfg[k] for k in ('guidance_scale', 'class_temperature', 'position_temperature') if k in cfg}
+    if 'seed' in cfg: torch.manual_seed(int(cfg['seed']))
     batch = int(os.environ.get('VO_BATCH', '6'))
     audios = []
     for i in range(0, len(items), batch):
         part = items[i:i + batch]
         k = {key: [val] * len(part) for key, val in kw1.items()}
-        audios += model.generate(text=[spk(s) for _, s in part], language=['tr'] * len(part), num_step=steps, **k)
+        audios += model.generate(text=[spk(s) for _, s in part], language=['tr'] * len(part), num_step=steps, **gk, **k)
         print(f'vo {min(i + batch, len(items))}/{len(items)} cümle', flush=True)
 
     os.makedirs(os.path.join(HERE, 'vo_' + MATCH), exist_ok=True)
