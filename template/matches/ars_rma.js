@@ -178,15 +178,15 @@ Object.assign(M.scen[2], { side: 'h', kicker2: 'ARSENAL', head: 'VALVERDE İÇER
 // ---- Seslendirme (sahne adları v3: cover, hook, table, stat1.., shape, s1.., duel, verdict, cta) — görünen{okunan}; yabancı isimler voice/lexicon.json'dan
 M.vo = {
   cover: "Arsenal, Real Madrid'i ağırlıyor. Dev maçın şifresi burada!",
-  hook: "Mourinho'nun Real'i topu bırakıp geçişte vuruyor. Arsenal'in korkusu tam olarak bu alan.",
-  table: "Real on beş puanla zirvede. Arsenal on bir puanla yedinci, ilk sekizin sınırında.",
+  hook: "Mourinho'nun Real'i topu bırakır, geçişte vurur. Asıl tehlike tam olarak bu alan.",
+  table: "Real on beş puanla zirvede. Arsenal ise on bir puanla yedinci sırada.",
   stat1: "Real Madrid, Arsenal'i resmî maçta hiç yenemedi.",
   stat2: "Arsenal ise son beş maçını berabere bitirdi.",
   stat3: "Real maç başına iki hızlı hücum şutu çekiyor. Son yirmi yılın en yükseği.",
   shape: "Saka ve Zubimendi yok. Mbappé şüpheli, oynamazsa Vinícius forvete geçer.",
   s1: "Arsenal'in kozu duran top. Rice ortalar, Gabriel ön direğe koşar. Real son maçında da kornerden gol yedi.",
   s2: "Real'in silahı geçiş. Top kaybı, Bellingham, tek pas ve Vinícius Timber'ın arkasında.",
-  s3: "Üçüncü senaryo sol kanat. Valverde sağ bekte. Tzolis{Tsolis} içeri girer, Hincapié bindirir, geri pas Ødegaard'a.",
+  s3: "Üçüncü senaryo sol kanat. Real'de sağ bekte Valverde oynuyor. Tzolis{Tsolis} içeri girer, Hincapié bindirir, geri pas Ødegaard'a.",
   duel: "Bir yanda frikik ustası Rice, diğer yanda Messi'nin rekoruna bir gol uzaktaki Mbappé.",
   verdict: "Benim tahminim 2-1{iki bir} Arsenal. Real bu sezon Avrupa'da her maçta gol yedi. Ama Arsenal yine berabere kalırsa skor 1-1{bir bir}.",
   cta: "Sen ne diyorsun? Skorunu yorumlara yaz!"

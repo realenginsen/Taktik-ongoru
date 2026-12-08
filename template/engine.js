@@ -13,10 +13,35 @@ const trU = s => s.toLocaleUpperCase('tr-TR');
 // ---------- armalar (template/logos/<kod>.png; theme.h.logo / theme.a.logo, M.compLogo) ----------
 const LOGO = {};
 [['h', TH.h.logo], ['a', TH.a.logo], ['comp', M.compLogo]].forEach(([k, f]) => { if (!f) return; const im = new Image(); im.src = 'logos/' + f + '.png'; LOGO[k] = im; });
-const logoOK = k => !!(LOGO[k] && LOGO[k].complete && LOGO[k].naturalWidth > 0);
+const fileOK = k => !!(LOGO[k] && LOGO[k].complete && LOGO[k].naturalWidth > 0);
+// takım için her zaman bir arma var: dosya yoksa takım renklerinde özgün kalkan rozeti çizilir (M.noBadge: true ile kapatılır)
+const logoOK = k => fileOK(k) || ((k === 'h' || k === 'a') && !M.noBadge);
 const bothLogos = () => logoOK('h') && logoOK('a');
+function shieldPath(w, h) {
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + h * .06);
+  ctx.quadraticCurveTo(-w / 4, -h / 2 - h * .02, 0, -h / 2 + h * .03); ctx.quadraticCurveTo(w / 4, -h / 2 - h * .02, w / 2, -h / 2 + h * .06);
+  ctx.lineTo(w / 2, h * .08); ctx.quadraticCurveTo(w / 2, h * .32, 0, h / 2); ctx.quadraticCurveTo(-w / 2, h * .32, -w / 2, h * .08); ctx.closePath();
+}
+function badge(k, cx, cy, size, opt) {
+  const th = TH[k], w = size * .82, h = size;
+  ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha *= (opt.alpha ?? 1);
+  if (opt.glow !== false) { ctx.shadowColor = opt.glowCol || 'rgba(0,0,0,.65)'; ctx.shadowBlur = opt.blur ?? size * .12; ctx.shadowOffsetY = size * .03; }
+  shieldPath(w, h); ctx.fillStyle = th.stripe || '#FFFFFF'; ctx.fill(); ctx.shadowColor = 'transparent';
+  const w2 = w * .86, h2 = h * .86;
+  ctx.save(); ctx.translate(0, -h * .01); shieldPath(w2, h2); ctx.clip();
+  const g = ctx.createLinearGradient(0, -h2 / 2, 0, h2 / 2); g.addColorStop(0, th.col); g.addColorStop(1, th.colD || th.col);
+  ctx.fillStyle = g; ctx.fillRect(-w, -h, w * 2, h * 2);
+  ctx.fillStyle = rgba(th.stripe && th.stripe !== th.col ? th.stripe : '#FFFFFF', .9); ctx.fillRect(-w, h2 * .14, w * 2, h2 * .07);   // yatay bant
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(w * .1, -h); ctx.lineTo(-w * .4, h); ctx.lineTo(-w, h); ctx.closePath(); ctx.fill(); // parlama
+  ctx.restore();
+  const code = th.code, fs = Math.min(h2 * .36, w2 * .95 / Math.max(2.2, code.length * .52));
+  ctx.font = `900 ${fs}px ${DISP}`; ctx.letterSpacing = '0px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = th.ink; ctx.fillText(code, 0, -h2 * .1);
+  ctx.restore();
+  return true;
+}
 function crest(k, cx, cy, size, opt = {}) {
-  if (!logoOK(k)) return false;
+  if (!fileOK(k)) return (k === 'h' || k === 'a') && !M.noBadge ? badge(k, cx, cy, size, opt) : false;
   const im = LOGO[k], r = Math.min(size / im.naturalWidth, size / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r;
   ctx.save(); ctx.globalAlpha *= (opt.alpha ?? 1);
   if (opt.glow !== false) { ctx.shadowColor = opt.glowCol || 'rgba(0,0,0,.65)'; ctx.shadowBlur = opt.blur ?? size * .12; ctx.shadowOffsetY = opt.blur === 0 ? 0 : size * .03; }

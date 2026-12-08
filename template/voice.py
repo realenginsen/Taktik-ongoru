@@ -8,6 +8,7 @@
      audio_<kod>.wav üstüne anlatımı bindirir (müzik anlatım sırasında kısılır) -> audio_<kod>_vo.wav
 
 Ses: ../voice/config.json  mode "clone" = ../voice/ref.wav (+ ref.txt) klonu, "design" = tarifle anlatıcı, "off" = kapalı.
+Tek sahneyi düzeltmek: VO_ONLY=hook,s3 MATCH=<kod> python3 voice.py gen (diğer sahneler korunur).
 Çıkış kodu 2: anlatım kapalı ya da model erişilemedi -> vo_<kod>.js üretilmez, video anlatımsız yapılır.
 
 Metin: M.vo = { intro, context, lineups, cards, s1, s2, .., pred } — ekranda görünen{okunan} yazımı: "2-0{iki sıfır}", "Savić{Saviç}".
@@ -120,7 +121,16 @@ def lexicon(s):
     for pat, r in (L.get('regex') or []): s = re.sub(pat, r, s)
     return s
 
+_BIR = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz']
+_ON = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan']
+def tr_num(n):
+    n = int(n)
+    if n == 0: return 'sıfır'
+    if n >= 1000: return str(n)
+    y, r = divmod(n, 100)
+    return (('' if y == 1 else _BIR[y]) + 'yüz' if y else '') + _ON[r // 10] + _BIR[r % 10]
 def norm(s):
+    s = re.sub(r'\d+', lambda m: tr_num(m.group()), s)
     s = s.replace('İ', 'i').replace('I', 'ı').lower()
     return re.sub(r'[^a-zçğıöşüâîû0-9]', '', s)
 
@@ -174,6 +184,8 @@ def gen():
     except Exception as e:
         print('whisper yok, hece oranıyla hizalanacak', repr(e)[:120]); wmodel = None
 
+    only = [x for x in os.environ.get('VO_ONLY', '').split(',') if x]   # yalnız bu sahneleri yeniden üret (diğerleri korunur)
+    if only: vo = {k: v for k, v in vo.items() if k in only}
     items = [(nm, s) for nm, txt in vo.items() if txt and txt.strip() for s in sentences(txt)]
     moods = [mood_of(nm, cfg, over) if cfg.get('mode') != 'design' else 'default' for nm, _ in items]
     spoken = [lexicon(spk(s)) for _, s in items]
@@ -216,7 +228,11 @@ def gen():
         write_wav(os.path.join(HERE, 'vo_' + MATCH, nm + '.wav'), y)
         out[nm] = {'dur': round(len(y) / SR, 3), 'words': words}
         print(f'{nm}: {len(y)/SR:.1f}s', flush=True)
-    with open(os.path.join(HERE, f'vo_{MATCH}.js'), 'w', encoding='utf8') as f:
+    vjs = os.path.join(HERE, f'vo_{MATCH}.js')
+    if only and os.path.exists(vjs):
+        old = json.loads(open(vjs, encoding='utf8').read().split('=', 1)[1].strip().rstrip(';'))['scenes']
+        old.update(out); out = old
+    with open(vjs, 'w', encoding='utf8') as f:
         f.write('window.VO = ' + json.dumps({'lead': LEAD, 'scenes': out}, ensure_ascii=False) + ';\n')
     print('voice gen ok')
 
