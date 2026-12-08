@@ -69,8 +69,13 @@ function factLine(t, s, t0, y = 1330) {
 function matchTag(t) {
   const a = eout(seg(t, 0, .2)) * .95;
   ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = TH.h.col; ctx.fillRect(64, 70, 14, 34); ctx.fillStyle = TH.a.col; ctx.fillRect(82, 70, 14, 34);
-  text(`${TH.h.code} – ${TH.a.code}`, 110, 88, `800 34px ${DISP}`, COL.white, 'left', '3px', 'middle');
+  if (bothLogos()) {
+    crest('h', 88, 88, 50, { blur: 8 }); crest('a', 146, 88, 50, { blur: 8 });
+    text(`${TH.h.code} – ${TH.a.code}`, 184, 88, `800 34px ${DISP}`, COL.white, 'left', '3px', 'middle');
+  } else {
+    ctx.fillStyle = TH.h.col; ctx.fillRect(64, 70, 14, 34); ctx.fillStyle = TH.a.col; ctx.fillRect(82, 70, 14, 34);
+    text(`${TH.h.code} – ${TH.a.code}`, 110, 88, `800 34px ${DISP}`, COL.white, 'left', '3px', 'middle');
+  }
   text(RL.tag, W - 64, 88, `700 30px ${DISP}`, 'rgba(242,245,248,.78)', 'right', '3px', 'middle');
   ctx.restore();
 }
@@ -212,9 +217,12 @@ function shotHook(t, dur) {
   const ks = eexp(seg(t, .35, .6));
   ctx.save(); ctx.globalAlpha = ks; ctx.translate((1 - ks) * -80, 0);
   const y = 1310;
-  ctx.fillStyle = TH.h.col; ctx.fillRect(64, y, 18, 116); ctx.fillStyle = TH.a.col; ctx.fillRect(86, y, 18, 116);
-  text(`${M.intro.hBig} – ${M.intro.aSmall ? M.intro.aSmall + ' ' : ''}${M.intro.aBig}`, 128, y + 44, fitFont(`${M.intro.hBig} – ${M.intro.aBig}`, '800', 58, 880, '1px'), COL.white, 'left', '1px', 'middle');
-  text(`${M.intro.strip.split('·')[0].trim()} · ${M.intro.date}`, 128, y + 96, `700 34px ${DISP}`, 'rgba(242,245,248,.8)', 'left', '3px', 'middle');
+  const LX = bothLogos() ? 196 : 128;
+  if (bothLogos()) crest('h', 98, y + 58, 96);
+  else { ctx.fillStyle = TH.h.col; ctx.fillRect(64, y, 18, 116); ctx.fillStyle = TH.a.col; ctx.fillRect(86, y, 18, 116); }
+  text(`${M.intro.hBig} – ${M.intro.aSmall ? M.intro.aSmall + ' ' : ''}${M.intro.aBig}`, LX, y + 44, fitFont(`${M.intro.hBig} – ${M.intro.aBig}`, '800', 58, bothLogos() ? 700 : 880, '1px'), COL.white, 'left', '1px', 'middle');
+  if (bothLogos()) crest('a', 1016 - 50, y + 58, 96);
+  text(`${M.intro.strip.split('·')[0].trim()} · ${M.intro.date}`, LX, y + 96, `700 34px ${DISP}`, 'rgba(242,245,248,.8)', 'left', '3px', 'middle');
   ctx.restore();
   pausedBadge(t, F, dur, 1220);
 }
@@ -248,7 +256,8 @@ function shotTable(t, dur) {
       ctx.fillStyle = th.col; ctx.fillRect(0, 0, 952 * k, rh - 10); ctx.restore();
       text(String(i), 110, y + rh / 2 - 4, `900 46px ${DISP}`, k > .5 ? th.ink : COL.white, 'center', '0px', 'middle');
       if (k > .3) {
-        text(trU(row.name), 170, y + rh / 2 - 4, `900 46px ${DISP}`, th.ink, 'left', '2px', 'middle');
+        const nx = logoOK(row.side) ? 236 : 170; if (nx > 170) crest(row.side, 196, y + rh / 2 - 5, 52, { blur: 6 });
+        text(trU(row.name), nx, y + rh / 2 - 4, `900 46px ${DISP}`, th.ink, 'left', '2px', 'middle');
         text(`${row.pts} PUAN`, 990, y + rh / 2 - 4, `900 46px ${DISP}`, th.ink, 'right', '2px', 'middle');
       }
     }
@@ -275,6 +284,7 @@ function shotStat(i) {
     ctx.save(); ctx.globalAlpha = .9;
     ctx.beginPath(); ctx.moveTo(-200, 1150 - 300 * kk); ctx.lineTo(W + 200, 760 - 300 * kk); ctx.lineTo(W + 200, 820 - 300 * kk); ctx.lineTo(-200, 1210 - 300 * kk); ctx.closePath();
     ctx.fillStyle = th.col; ctx.fill(); ctx.restore();
+    if (logoOK(S.side)) { const kc = eback(seg(t, 0, .3)); ctx.save(); ctx.translate(W / 2, 330); ctx.scale(kc, kc); crest(S.side, 0, 0, 150); ctx.restore(); }
     text(trU(S.kick), W / 2, 470, `800 44px ${DISP}`, th.textCol, 'center', '8px', 'middle');
     const k = eexp(seg(t, .05, .2)), sc = (1.4 - .4 * k) * (1 + .03 * t);
     const font = fitFont(S.big, '900', 400, 820, '0px');
@@ -408,8 +418,11 @@ function shotVerdict(t, dur) {
   const VB = beats(2), k = eexp(seg(t, VB, VB + .15)), sc = 1.6 - .6 * k;
   let shake = 0; if (t > VB && t < VB + .3) shake = (1 - seg(t, VB, VB + .3)) * 16;
   ctx.save(); ctx.translate(W / 2 + Math.sin(t * 90) * shake, 720); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 1.4, 0, 1);
-  ctx.fillStyle = TH.h.col; ctx.fillRect(-470, -120, 200, 150); text(TH.h.code, -370, 2, `900 84px ${DISP}`, TH.h.ink, 'center');
-  ctx.fillStyle = TH.a.col; ctx.fillRect(270, -120, 200, 150); text(TH.a.code, 370, 2, `900 84px ${DISP}`, TH.a.ink, 'center');
+  if (bothLogos()) { crest('h', -370, -50, 200); crest('a', 370, -50, 200); }
+  else {
+    ctx.fillStyle = TH.h.col; ctx.fillRect(-470, -120, 200, 150); text(TH.h.code, -370, 2, `900 84px ${DISP}`, TH.h.ink, 'center');
+    ctx.fillStyle = TH.a.col; ctx.fillRect(270, -120, 200, 150); text(TH.a.code, 370, 2, `900 84px ${DISP}`, TH.a.ink, 'center');
+  }
   text(R.main.score.replace(/\s/g, ''), 0, 40, `900 250px ${DISP}`, COL.white, 'center');
   ctx.restore();
   if (!R.probs && R.consensus) {
@@ -446,6 +459,7 @@ function shotCTA(t, dur) {
   const k = eexp(seg(t, 0, .15));
   ctx.save(); ctx.translate(W / 2, 700); ctx.scale(1.3 - .3 * k, 1.3 - .3 * k);
   text('SENİN SKORUN?', 0, 0, fitFont('SENİN SKORUN?', '900', 190, 980, '0px'), COL.ink, 'center'); ctx.restore();
+  if (bothLogos()) { const kc = eback(seg(t, .1, .4)); [['h', -1], ['a', 1]].forEach(([k, d]) => { ctx.save(); ctx.translate(W / 2 + d * 130, 450); ctx.scale(kc, kc); crest(k, 0, 0, 180, { glowCol: 'rgba(10,15,26,.35)', blur: 18 }); ctx.restore(); }); }
   const a = eout(seg(t, .3, .5));
   ctx.save(); ctx.globalAlpha = a;
   text('YORUMLARA YAZ', W / 2, 840, `800 80px ${DISP}`, COL.ink, 'center', '4px');
@@ -456,17 +470,26 @@ function shotCTA(t, dur) {
   ctx.restore();
 }
 
+// ---------- seslendirme: sahne süresini anlatıma göre uzat (vuruşa oturarak) ----------
+const voNeed = nm => hasVO(nm) ? VO_LEAD + VOS[nm].dur + .55 : 0;
+const vbeats = (nm, base) => Math.max(base, Math.ceil(voNeed(nm) / BEAT - 1e-6));
+if (VOS) {
+  if (voNeed('hook') > beats(RL.hook.beats || 12)) RL.hook.beats = vbeats('hook', RL.hook.beats || 12);
+  M.scen.forEach((sp, i) => { if (!sp.freeze) return; const nm = 's' + (i + 1), T = scenTiming(sp);
+    if (voNeed(nm) > T.dur) sp.freeze.beats = (sp.freeze.beats || 8) + Math.ceil((voNeed(nm) - T.dur) / BEAT - 1e-6); });
+}
+const SUBY = { cover: 1590, hook: 1520, verdict: 1520 };
 // ---------- kurgu listesi ----------
 const SC3 = [];
-SC3.push({ name: 'cover', dur: beats(8), draw: shotCover });
+SC3.push({ name: 'cover', dur: beats(vbeats('cover', 8)), draw: shotCover });
 SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 12), draw: shotHook });
-if (RL.table) SC3.push({ name: 'table', dur: beats(RL.table.beats || 11), draw: shotTable });
-(RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(s.beats || 7), draw: shotStat(i) }));
-SC3.push({ name: 'shape', dur: beats((RL.shape && RL.shape.beats) || 13), draw: shotShape });
+if (RL.table) SC3.push({ name: 'table', dur: beats(vbeats('table', RL.table.beats || 11)), draw: shotTable });
+(RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(vbeats('stat' + (i + 1), s.beats || 7)), draw: shotStat(i) }));
+SC3.push({ name: 'shape', dur: beats(vbeats('shape', (RL.shape && RL.shape.beats) || 13)), draw: shotShape });
 M.scen.forEach((sp, i) => { if (!sp.freeze) return; SC3.push({ name: 's' + (i + 1), dur: scenTiming(sp).dur, draw: shotScen(i), spec: sp, i }); });
-if (RL.duel) SC3.push({ name: 'duel', dur: beats(RL.duel.beats || 9), draw: shotDuel });
-SC3.push({ name: 'verdict', dur: beats(15), draw: shotVerdict });
-SC3.push({ name: 'cta', dur: beats(7), draw: shotCTA });
+if (RL.duel) SC3.push({ name: 'duel', dur: beats(vbeats('duel', RL.duel.beats || 9)), draw: shotDuel });
+SC3.push({ name: 'verdict', dur: beats(vbeats('verdict', 15)), draw: shotVerdict });
+SC3.push({ name: 'cta', dur: beats(vbeats('cta', 7)), draw: shotCTA });
 const ST3 = []; { let a = 0; SC3.forEach(s => { ST3.push(a); a += s.dur; }); }
 const TOT3 = SC3.reduce((a, s) => a + s.dur, 0);
 
@@ -479,6 +502,7 @@ window.renderScene = (name, t, frame) => {
   ctx.translate(W / 2, H / 2); ctx.scale(zp, zp); ctx.translate(-W / 2, -H / 2);
   sc.draw(t, sc.dur); ctx.restore();
   ctx.save(); vignette(.5); grainy(.06); ctx.restore();
+  if (name !== 'cta') { ctx.save(); drawSubs(t, name, SUBY[name] || 1520); ctx.restore(); }
   if (i > 0) { const f = 1 - seg(t, 0, .1); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${.35 * f})`; ctx.fillRect(0, 0, W, H); } }
   ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(0, 0, W, 6);
   ctx.fillStyle = name === 'cta' ? COL.ink : ACC; ctx.fillRect(0, 0, W * clamp((ST3[i] + t) / TOT3, 0, 1), 6);

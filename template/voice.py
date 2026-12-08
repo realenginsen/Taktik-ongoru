@@ -26,7 +26,7 @@ DUCK_DB = -11.0
 
 def load_match():
     js = ("global.window=global;const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8'));"
-          "console.log(JSON.stringify({vo:M.vo||{}}))")
+          "console.log(JSON.stringify({vo:M.vo||{},mood:M.voMood||{}}))")
     return json.loads(subprocess.check_output(['node', '-e', js, os.path.join(HERE, 'matches', MATCH + '.js')]))
 
 def read_wav(p):
@@ -102,8 +102,49 @@ def align(words, clip, wmodel):
         d = dur * s / tot; out.append([w, round(t, 3), round(t + d, 3)]); t += d
     return out
 
+MOOD_DEFAULT = {   # sahne -> referans ses (voice/config.json "refs" içindeki ad); yoksa "default"
+    'cover': 'enerjik', 'hook': 'enerjik', 'intro': 'enerjik',
+    'table': 'analiz', 'context': 'analiz', 'shape': 'analiz', 'lineups': 'analiz', 'cards': 'analiz',
+    'duel': 'merak', 'verdict': 'tahmin', 'pred': 'tahmin', 'cta': 'kapanis'}
+def mood_of(nm, cfg, over):
+    m = over.get(nm) or (cfg.get('scene_mood') or {}).get(nm) or MOOD_DEFAULT.get(nm) or \
+        ('analiz' if nm.startswith(('stat', 's')) else 'default')
+    return m if m in (cfg.get('refs') or {}) else 'default'
+
+def lexicon(s):
+    """voice/lexicon.json: {"words": {"Haaland": "Haland"}, "regex": [["desen", "yerine"]]} — okunuşa uygulanır."""
+    p = os.path.join(VDIR, 'lexicon.json')
+    if not os.path.exists(p): return s
+    L = json.load(open(p, encoding='utf8'))
+    for w, r in (L.get('words') or {}).items(): s = re.sub(r'(?<![\wçğıöşüÇĞİÖŞÜ])' + re.escape(w), r, s)
+    for pat, r in (L.get('regex') or []): s = re.sub(pat, r, s)
+    return s
+
+def norm(s):
+    s = s.replace('İ', 'i').replace('I', 'ı').lower()
+    return re.sub(r'[^a-zçğıöşüâîû0-9]', '', s)
+
+def qc(text, clip, wmodel):
+    """Okunuş metniyle Whisper dökümünü karşılaştır + uzayan/yutulan kelime kontrolü. Puan 0..1 (yüksek iyi)."""
+    if wmodel is None: return 1.0, ''
+    from difflib import SequenceMatcher
+    segs, _ = wmodel.transcribe(resample(clip, SR, 16000), language='tr', word_timestamps=True, beam_size=1)
+    ws = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words if w.word.strip()]
+    hyp = ''.join(w for w, _, _ in ws)
+    sim = SequenceMatcher(None, norm(text), norm(hyp)).ratio()
+    rates = [(e - st) / syll(w) for w, st, e in ws if e > st]
+    bad = ''
+    if rates:
+        med = float(np.median(rates))
+        long_ = [w for w, st, e in ws if (e - st) / syll(w) > max(3.0 * med, .55)]
+        if long_: bad = 'uzayan: ' + ','.join(long_)
+        sps = sum(syll(w) for w, _, _ in ws) / max(.5, ws[-1][2] - ws[0][1])
+        if sps > 8.5: bad += ' çok hızlı %.1f hece/sn' % sps
+        if sps < 3.0: bad += ' çok yavaş %.1f hece/sn' % sps
+    return sim - (.15 if bad else 0), bad + (' | ' + hyp if sim < .8 or bad else '')
+
 def gen():
-    vo = load_match()['vo']
+    data = load_match(); vo = data['vo']; over = data.get('mood') or {}
     if not vo: sys.exit('matches/%s.js içinde M.vo yok' % MATCH)
     cfg_p = os.path.join(VDIR, 'config.json')
     cfg = json.load(open(cfg_p)) if os.path.exists(cfg_p) else {'mode': 'clone'}
@@ -114,12 +155,17 @@ def gen():
         from omnivoice import OmniVoice
         torch.set_num_threads(os.cpu_count() or 2)
         model = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
+        prompts = {}
         if cfg.get('mode') == 'design':
-            kw1 = dict(instruct=cfg.get('instruct', 'male, middle-aged, low pitch'))
+            prompts['default'] = dict(instruct=cfg.get('instruct', 'male, middle-aged, low pitch'))
         else:
-            ref, ref_txt = os.path.join(VDIR, 'ref.wav'), os.path.join(VDIR, 'ref.txt')
-            rt = open(ref_txt, encoding='utf8').read().strip() if os.path.exists(ref_txt) else None
-            kw1 = dict(voice_clone_prompt=model.create_voice_clone_prompt(ref_audio=ref, ref_text=rt) if rt else model.create_voice_clone_prompt(ref_audio=ref))
+            refs = dict(cfg.get('refs') or {}); refs.setdefault('default', {'wav': 'ref.wav', 'txt': 'ref.txt'})
+            for name, r in refs.items():
+                wav, txt = os.path.join(VDIR, r['wav']), os.path.join(VDIR, r.get('txt', ''))
+                if not os.path.exists(wav): continue
+                rt = open(txt, encoding='utf8').read().strip() if r.get('txt') and os.path.exists(txt) else None
+                prompts[name] = dict(voice_clone_prompt=model.create_voice_clone_prompt(ref_audio=wav, ref_text=rt) if rt else model.create_voice_clone_prompt(ref_audio=wav))
+            cfg['refs'] = {k: v for k, v in refs.items() if k in prompts}
     except Exception as e:
         print('VOICE_UNAVAILABLE', repr(e)[:400]); sys.exit(2)
     try:
@@ -129,23 +175,38 @@ def gen():
         print('whisper yok, hece oranıyla hizalanacak', repr(e)[:120]); wmodel = None
 
     items = [(nm, s) for nm, txt in vo.items() if txt and txt.strip() for s in sentences(txt)]
-    steps = int(os.environ.get('VO_STEPS', '16'))
-    batch = int(os.environ.get('VO_BATCH', '6'))
-    audios = []
-    for i in range(0, len(items), batch):
-        part = items[i:i + batch]
-        k = {key: [val] * len(part) for key, val in kw1.items()}
-        audios += model.generate(text=[spk(s) for _, s in part], language=['tr'] * len(part), num_step=steps, **k)
-        print(f'vo {min(i + batch, len(items))}/{len(items)} cümle', flush=True)
+    moods = [mood_of(nm, cfg, over) if cfg.get('mode') != 'design' else 'default' for nm, _ in items]
+    spoken = [lexicon(spk(s)) for _, s in items]
+    steps = int(os.environ.get('VO_STEPS', '32'))
+    batch = int(os.environ.get('VO_BATCH', '4'))
+    tries = int(os.environ.get('VO_TRIES', '3'))
+    best = [None] * len(items)          # (puan, ses, not)
+    todo = list(range(len(items)))
+    for attempt in range(tries):
+        if not todo: break
+        torch.manual_seed(1234 + attempt * 97)
+        for mood in sorted(set(moods[i] for i in todo)):
+            idx = [i for i in todo if moods[i] == mood]
+            for j in range(0, len(idx), batch):
+                part = idx[j:j + batch]
+                kw = {key: [val] * len(part) for key, val in prompts[mood].items()}
+                outs = model.generate(text=[spoken[i] for i in part], language=['tr'] * len(part), num_step=steps, **kw)
+                for i, a in zip(part, outs):
+                    x = trim(resample(np.asarray(a, np.float32).ravel(), 24000, SR))
+                    sc, note = qc(spoken[i], x, wmodel)
+                    if best[i] is None or sc > best[i][0]: best[i] = (sc, x, note)
+                print(f'deneme {attempt + 1}: {mood} {min(j + batch, len(idx))}/{len(idx)}', flush=True)
+        todo = [i for i in range(len(items)) if best[i][0] < .82]
+        for i in todo: print(f'  tekrar üretilecek ({best[i][0]:.2f}): {spoken[i]} -> {best[i][2]}', flush=True)
+    for i in todo: print(f'UYARI zayıf cümle ({best[i][0]:.2f}): {spoken[i]} -> {best[i][2]}', flush=True)
 
     os.makedirs(os.path.join(HERE, 'vo_' + MATCH), exist_ok=True)
     out = {}
     for nm in vo:
-        segs = [(s, a) for (n2, s), a in zip(items, audios) if n2 == nm]
+        segs = [(s, best[k][1]) for k, (n2, s) in enumerate(items) if n2 == nm]
         if not segs: continue
         clip, words, t = [], [], 0.0
-        for s, a in segs:
-            x = trim(resample(np.asarray(a, np.float32).ravel(), 24000, SR))
+        for s, x in segs:
             x = atempo(x, SPEED)
             ws = align(disp(s).split(), x, wmodel)
             words += [[w, round(t0 + t, 3), round(t1 + t, 3)] for w, t0, t1 in ws]

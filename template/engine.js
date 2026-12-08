@@ -10,6 +10,19 @@ const COL = { bg: '#05080F', white: '#F2F5F8', grey: '#8C9AB0', ink: '#0A0F1A' }
 const VOS = (window.VO && window.VO.scenes) || null, VO_LEAD = (window.VO && window.VO.lead) || .3;
 const hasVO = name => !!(VOS && VOS[name]);
 const trU = s => s.toLocaleUpperCase('tr-TR');
+// ---------- armalar (template/logos/<kod>.png; theme.h.logo / theme.a.logo, M.compLogo) ----------
+const LOGO = {};
+[['h', TH.h.logo], ['a', TH.a.logo], ['comp', M.compLogo]].forEach(([k, f]) => { if (!f) return; const im = new Image(); im.src = 'logos/' + f + '.png'; LOGO[k] = im; });
+const logoOK = k => !!(LOGO[k] && LOGO[k].complete && LOGO[k].naturalWidth > 0);
+const bothLogos = () => logoOK('h') && logoOK('a');
+function crest(k, cx, cy, size, opt = {}) {
+  if (!logoOK(k)) return false;
+  const im = LOGO[k], r = Math.min(size / im.naturalWidth, size / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r;
+  ctx.save(); ctx.globalAlpha *= (opt.alpha ?? 1);
+  if (opt.glow !== false) { ctx.shadowColor = opt.glowCol || 'rgba(0,0,0,.65)'; ctx.shadowBlur = opt.blur ?? size * .12; ctx.shadowOffsetY = opt.blur === 0 ? 0 : size * .03; }
+  ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); ctx.restore();
+  return true;
+}
 const tcol = c => c === 'acc' ? ACC : c === 'danger' ? DANGER : c;
 
 // ---------- math ----------
@@ -535,6 +548,10 @@ function sceneIntro(t, dur) {
   if (I.aSmall) text(I.aSmall, 0, -150, `800 italic 92px ${DISP}`, rgba(TH.a.introText, .92), 'center', '6px');
   text(I.aBig, 0, 60, fitFont(I.aBig, '900 italic', 230, 940, '8px'), TH.a.introText, 'center', '8px');
   ctx.restore(); ctx.restore();
+  if (bothLogos()) {
+    const kc = eback(seg(t, .3, .7));
+    [['h', -1], ['a', 1]].forEach(([k, d]) => { ctx.save(); ctx.translate(W / 2 + d * 290, 965); ctx.scale(kc, kc); crest(k, 0, 0, 230, { glowCol: 'rgba(0,0,0,.8)', blur: 30 }); ctx.restore(); });
+  }
   const kv = eback(seg(t, .45, .8));
   ctx.save(); ctx.translate(W / 2, 965); ctx.scale(kv, kv);
   ctx.shadowColor = ACC; ctx.shadowBlur = 40; ctx.fillStyle = COL.ink; ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2); ctx.fill();
@@ -848,6 +865,7 @@ window.audioEvents = () => {
   return { total: t0, ev, bounds, drops: SCENES.map((s, i) => ({ name: s.name, t: bounds[i] })) };
 };
 window.fontsReady = async () => {
+  await Promise.all(Object.values(LOGO).map(im => im.decode().catch(() => null)));
   const fams = [`600 30px ${DISP}`, `700 30px ${DISP}`, `800 30px ${DISP}`, `italic 700 30px ${DISP}`, `italic 800 30px ${DISP}`, `italic 900 30px ${DISP}`, `400 30px ${BODY}`, `500 30px ${BODY}`, `600 30px ${BODY}`, `700 30px ${BODY}`];
   await Promise.all(fams.map(f => document.fonts.load(f, 'ŞşĞğİıÖöÜüÇçØøÉéÁá AZaz09'))); await document.fonts.ready; return true;
 };

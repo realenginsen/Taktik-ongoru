@@ -2,7 +2,60 @@
 
 Dikey (1080x1920, 30 fps) Instagram Reels videosu üretir: 3B taktik simülasyon, yayın tarzı grafikler, özgün müzik + efektler.
 
-## Kurulum (yeni ortamda)
+## ★ v3 + SESLENDİRME + ARMA — GÜNCEL VARSAYILAN KURGU (8 Ara 2026)
+Bu bölüm aşağıdaki eski (engine.js tek başına) akışın önüne geçer. Onaylı v3 örnekler: `matches/bar_mci.js`, `matches/aek_gs.js`;
+seslendirme + arma ile tam örnek: `matches/ars_rma.js`. Motor: `index3.html` (engine.js + engine3.js), ses: `audio3.py` + `voice.py`.
+
+### Akış
+1. `matches/<kod>.js`: klasik alanlar (theme, intro, players, lineup, scen, pred, cards — düello figürleri için) + `M.reel` + her senaryoya
+   `Object.assign(M.scen[i], { side, kicker2, head, result, freeze })` + `M.vo` (v3 sahne adlarıyla). Şema aşağıda ("M.reel şeması").
+2. Seslendirme (render'dan ÖNCE, arka planda): `MATCH=<kod> nohup python3 voice.py gen > vo.log 2>&1 &`
+   32 adım + Whisper kalite kontrolü (uzayan/yutulan kelime, yanlış okunan cümle tekrar üretilir). ~13 cümle ≈ 40–70 dk sürer.
+   Çıkış kodu 2 = anlatım üretilemedi → video anlatımsız çıkar (altyazı da çıkmaz), bitiş mesajında belirt.
+   Bu sırada önizlemeyle uğraş; `vo_<kod>.js` oluşmadan TAM RENDER ALMA (sahne süreleri anlatıma göre uzar).
+3. Önizleme: `PAGE=index3.html MATCH=<kod> python3 render.py preview cover:2.5 hook:1.5 hook:5 table:4 stat1:2 shape:5.5 s1:3 s2:3 s3:3 duel:3 verdict:6 cta:2`
+   Kareleri AÇIP BAK: kilit oyuncu/çizim kadraj dışında mı, el yazısı etiketler üst üste mi, hook şeridi (y≈1310) aksiyonu kapatıyor mu,
+   altyazı (y≈1520) bir şeye biniyor mu. Kamera `cam` hedefini (x,y,dist) ve etiket `lx/ly` değerlerini düzelt.
+4. Tam render: `PAGE=index3.html MATCH=<kod> python3 render.py full`
+5. Ses: `MATCH=<kod> python3 audio3.py` (124 BPM özgün müzik + efekt) → `MATCH=<kod> python3 voice.py mix` → `audio_<kod>_vo.wav`
+6. Birleştir (sahne sırası audio_events'ten):
+```
+python3 -c "import json;[print(f\"file 'out_<kod>/{d['name']}.mp4'\") for d in json.load(open('audio_events_<kod>.json'))['drops']]" > list.txt
+ffmpeg -f concat -safe 0 -i list.txt -c copy joined.mp4
+ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
+```
+   Kurulum: `npm i` (package.json: barlow-condensed, inter, bebas-neue, caveat-brush — el yazısı etiketler için caveat-brush ŞART),
+   `pip install omnivoice faster-whisper --break-system-packages` (torch PyPI'dan gelir; download.pytorch.org kapalı).
+
+### Armalar
+- `template/logos/<kod>.png` (şeffaf PNG, hesap sahibinin gönderdiği resmî armalar). Kodlar `logos/README.md`'de.
+- Maç dosyasında `theme.h.logo: 'ars'`, `theme.a.logo: 'rma'`, turnuva için `M.compLogo: 'lig_ucl'`.
+- Arma dosyası yoksa motor otomatik olarak eski renk/kısaltma rozetine döner (hata vermez). Arma ÇİZME, internetten indirme;
+  yalnızca logos/ klasöründekiler kullanılır. Eksik armayı bitiş mesajında yaz.
+- Armalar: kapak (VS'nin iki yanında), üst maç etiketi, hook şeridi, puan tablosu satırı, rakam kartı, skor tahmini, yorum çağrısı.
+
+### Seslendirme kuralları (M.vo, v3 sahne adları)
+- Anahtarlar: `cover, hook, table, stat1, stat2, .., shape, s1, s2, .., duel, verdict, cta` (olmayan sahneyi yazma).
+- Her sahne 1–2 kısa cümle, konuşma dili, enerjik; ekrandaki metni aynen okuma, en çarpıcı bilgiyi söyle. cover ≤ 9 kelime, hook ≤ 16,
+  stat ≤ 12, senaryo ≤ 22, verdict ≤ 26, cta: "Sen ne diyorsun? Skorunu yorumlara yaz!". Toplam video 70–90 sn.
+- Yazım: ekranda görünen{okunan}: "2-1{iki bir}", "Tzolis{Tsolis}". Yabancı isimlerin okunuşu `../voice/lexicon.json`'da (yeni isim gerekirse ekle).
+  Rakamları mümkünse yazıyla yaz ("on beş puan").
+- "gol" kelimesi açık/ince L ile okunmalı (hesap sahibinin uyarısı). Referans kayıtta doğru söyleniyor; kalite kontrolü bozuk cümleyi yeniden üretir.
+- Ses referansları `../voice/config.json` → `refs` (enerjik, merak, analiz, gerilim, heyecan, tahmin, kapanis ...). Sahne→duygu eşlemesi voice.py MOOD_DEFAULT;
+  maça özel değiştirmek için `M.voMood = { s2: 'heyecan' }`.
+
+### M.reel şeması (v3)
+- `tag` (üst etiket), `handle`, `cover {top, sub}`
+- `hook {scen, t0, freezeAt (vuruş katı, ör. 6*60/124), beats, every, lines[3] (son satır vurgu rengi), cam[[t,{x,y,dist,el,yaw}]], focus[pid], draw[]}`
+- `table {kicker, head, slots | list[sıra no], rows[{pos, side, name, pts}], cut | cuts[{after, lab, c}], note}` (lig/ŞL puan durumu)
+- `stats[{big, kick, line, src, side}]` (2–3 büyük rakam kartı, kaynaklı)
+- `shape {kicker, head, missing[{pid, lab, lx, ly}], note}` (2B diziliş + eksikler; şüpheli pozisyonlar note'ta)
+- `duel {kicker, head, beats, h{name, big, line, fig}, a{...}, src}` (isteğe bağlı)
+- `verdictHead`, `altShort`
+- Senaryo ekleri: `side, kicker2, head, result ('GOL' vb.), freeze {at (sim sn), lead, beats, focus[pid], note (kaynaklı), draw[]}`
+- draw öğeleri: `{k:'zone', pts:[[x,y]x4]}`, `{k:'circle', a:pid|[x,y], r}`, `{k:'arrow', a, b, bend, dash}`; hepsi `c ('acc'|'danger'|'w'), at, d, lab, lx, ly`.
+
+## ESKİ AKIŞ (v2, engine.js) — yalnızca referans\n\n## Kurulum (yeni ortamda)
 ```
 npm i @fontsource/bebas-neue @fontsource/inter @fontsource/barlow-condensed
 pip install playwright numpy scipy --break-system-packages   # playwright zaten varsa atla
