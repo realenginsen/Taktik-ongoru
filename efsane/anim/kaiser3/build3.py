@@ -1,0 +1,167 @@
+"""Kaiser v3 (fotoğraf sahneli) — seg_<chunk>.wav + asr.json -> tl.json + mix.wav
+Kullanım: python3 asr3.py && python3 build3.py   (kaiser3/ içinde)"""
+import json, difflib, numpy as np, soundfile as sf
+SR = 44100
+IMGP = '../carlos-kaiser/kaynak/kolaj/'
+R, Y, G, B = '#EE4266', '#FFD23F', '#3BCEAC', '#3A86FF'
+# (ad, parça, ilk kelimeler (okunan), sonra duraklama, altyazı, cfg)
+SC = [
+ ('hook1', 'A', 'bu adam', .2, 'Bu adam on yıldan fazla profesyonel futbolcu oldu.',
+  dict(img='01_kanca', top=['10+ YIL', '#fff', 150], sub=['PROFESYONEL FUTBOLCU', R, 84], kb=[1, 1.1, .45, .5, .5, .45])),
+ ('hook2', 'A', 'küçük bir', .45, 'Küçük bir sorun var: Kral hiç futbol oynamadı.',
+  dict(img='01_kanca', top=['10+ YIL', '#fff', 150], sub=['PROFESYONEL FUTBOLCU', R, 84], kb=[1.1, 1.35, .5, .45, .45, .35],
+       stamps=[['0 MAÇ', 560, 1340, 190, 'red', .5, -.2]])),
+ ('title', None, None, 0, '', dict(img='00_portre', top=['CARLOS KAISER', Y, 150], sub=['"HİÇ OYNAMAYAN YILDIZ"', '#fff', 76], kb=[1.05, 1.15, .2, .5, .22, .45])),
+ ('kulup', 'B', 'bak ciddiyim', 0, 'Bak, ciddiyim. Botafogo, Flamengo, Fluminense, Vasco... İmza var, forma var, maç var... maç yok. Oh mis!',
+  dict(img='02_imza', kb=[1, 1.15, .5, .5, .5, .4], stamps=[['İMZA ✓', 230, 1390, 80, 'grn', .45, -.08], ['FORMA ✓', 560, 1390, 80, 'grn', .6, .06], ['MAÇ ✗', 880, 1390, 80, 'red', .8, -.1]])),
+ ('lakap', 'B', 'lakabı bile', .6, 'Lakabı bile tartışmalı. Kendisi diyor ki: "Beckenbauer\'e benzediğim için Kaiser." Arkadaşı diyor ki: "Kaiser birasının şişesine benzediği için."',
+  dict(img='03_lakap', ar=1.92, top=['KAISER NEREDEN?', '#fff', 110], kb=[1, 1.05, .5, .5, .5, .5], stamps=[['BECKENBAUER?', 290, 1390, 66, 'blu', .3, -.08], ['BİRA ŞİŞESİ?', 790, 1390, 66, 'yel', .72, .08]])),
+ ('sakat', 'C', 'yöntem basit', 0, 'Yöntem basit. İmzayı atıyor, ilk antrenmanda arka adalesini tutuyor: "Ah, oram buram sendromu!" Hop amcam, sakat. Haftalarca sakat.',
+  dict(img='04_sakatlik', kb=[1, 1.3, .5, .5, .35, .5], stamps=[['SAKAT', 540, 1390, 150, 'red', .72, -.12]])),
+ ('disci', 'C', 'doktor şüphelenirse', .6, 'Doktor şüphelenirse, tanıdık bir dişçi rapor yazıyor: dişte iltihap. Dişi yüzünden oynayamayan tek forvet.',
+  dict(img='05_disci', kb=[1, 1.25, .5, .5, .45, .4], stamps=[['RAPOR: DİŞTE İLTİHAP', 540, 1390, 70, 'blu', .45, -.05]])),
+ ('telefon', 'D', 'bir de', 0, 'Bir de telefonu var. Kocaman bir cep telefonu. Soyunma odasında yüksek sesle İngilizce pazarlık yapıyor. Ama telefon oyuncak.',
+  dict(img='06_telefon', kb=[1, 1.3, .5, .5, .5, .35], stamps=[['OYUNCAK', 540, 1390, 140, 'red', .82, -.15]])),
+ ('doktor', 'D', 'tek sorun', .55, 'Tek sorun: kulübün doktoru gerçekten İngilizce biliyor.',
+  dict(img='07_doktor', kb=[1.1, 1.35, .3, .45, .25, .4])),
+ ('sictin', 'D', 'şimdi sıçtın', .3, 'Şimdi sıçtın Kaiser. Nanay.',
+  dict(img='07_doktor', kb=[1.4, 1.8, .8, .45, .82, .4], stamps=[['NANAY', 540, 1390, 170, 'red', .45, -.15]])),
+ ('dongu', 'D', 'ama en', .4, 'Ama en iyisi Bangu\'daki olay. Şimdi ona geliyorum.',
+  dict(img='11_bangu', top=['EN İYİSİ: BANGU', Y, 120], kb=[1, 1.1, .5, .5, .5, .5], stamps=[['BİRAZDAN…', 540, 1390, 110, 'yel', .55, -.06]])),
+ ('fransa', 'E', 'önce fransa', 0, 'Önce Fransa. Gazélec Ajaccio onu tanıtıyor. Toplar sahada, taraftar heyecanlı. Kaiser ne yapıyor? Bütün topları tek tek tribüne şutluyor. Armayı öpe öpe.',
+  dict(img='08_toplar', top=['FRANSA', '#fff', 150], sub=['KORSİKA', Y, 90], kb=[1, 1.2, .5, .5, .45, .45])),
+ ('top', 'E', 'derken aa', 0, 'Derken... aa, ne oldu? Antrenman yapacak top kalmadı.',
+  dict(img='08_toplar', kb=[1.4, 1.7, .5, .8, .5, .85], stamps=[['TOP: 0', 540, 1390, 170, 'red', .5, -.12]])),
+ ('korsika', 'E', 'ajaksiyoda dört', 0, 'Ajaccio\'da dört yıl oynamış arkadaşı yıllar sonra bir detay ekliyor: "Adam Korsika\'ya hiç gitmedi ki." Fotoğraflar Rio\'da bir sahada çekilmiş.',
+  dict(img='09_sahte_cekim', kb=[1, 1.2, .5, .5, .55, .4], stamps=[['ÇEKİM YERİ: RİO', 540, 1390, 100, 'red', .78, -.1]])),
+ ('kart', 'E', 'lisans kartı', .7, 'Lisans kartı da sahte.',
+  dict(img='10_sahte_kart', kb=[1.1, 1.4, .4, .55, .3, .55], stamps=[['SAHTE', 540, 1390, 180, 'red', .35, -.18]])),
+ ('bangu', 'F', 'gel gelelim', 0, 'Gel gelelim Bangu\'ya. Takım iki-sıfır geride. Kulübün patronu teknik direktöre emir veriyor: "Kaiser girsin."',
+  dict(img='11_bangu', score=1, kb=[1, 1.3, .5, .5, .5, .4])),
+ ('isinma', 'F', 'işte o', 0, 'İşte o an geldi. Kaiser baba ısınıyor... ama dur, nereye lan? Abooo!',
+  dict(img='12_isinma', kb=[1, 1.35, .5, .5, .45, .45])),
+ ('dalis', 'F', 'tribüne dalıyor', 0, 'Tribüne dalıyor, taraftarla kavga ediyor. Hop, paket!',
+  dict(img='13_dalis', kb=[1.05, 1.25, .5, .5, .45, .4])),
+ ('kirmizi', 'F', 'kırmızı kart', 0, 'Kırmızı kart. Oyuna girmeden, yallah.',
+  dict(img='14_kirmizi', top=['KIRMIZI KART', '#fff', 140], sub=['OYUNA GİRMEDEN', Y, 90], kb=[1, 1.2, .5, .5, .45, .45])),
+ ('af', 'F', 'patrona açıklama', 2.0, 'Patrona açıklama yapıyor: "Ağam, size hırsız dediler. Dayanamadım." Patron duygulanıyor. Sözleşmeyi altı ay uzatıyor.',
+  dict(img='15_af', kb=[1, 1.25, .5, .5, .35, .45], stamps=[['+6 AY SÖZLEŞME', 540, 1390, 100, 'grn', .85, -.08]])),
+ ('belgesel', 'G', 'yıllar sonra', 0, 'Yıllar sonra hayatı belgesel oldu. Adı: "Futbol oynamamış en büyük futbolcu."',
+  dict(img='16_belgesel', top=['BELGESEL', Y, 130], kb=[1, 1.15, .5, .5, .5, .45])),
+ ('son', 'G', 'belgeselde bile', .7, 'Belgeselde bile oynamıyor. Banker Bilo halt etmiş.',
+  dict(img='16_belgesel', kb=[1.25, 1.6, .5, .45, .55, .4], stamps=[['BELGESELDE BİLE OYNAMIYOR', 540, 1390, 64, 'red', .15, -.06]])),
+]
+RUMOR = ['fransa', 'top', 'bangu', 'isinma', 'dalis', 'kirmizi', 'af']
+
+def load(p):
+    x, sr = sf.read(p, dtype='float32')
+    if x.ndim > 1: x = x.mean(1)
+    n = int(round(len(x) * SR / sr))
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+def env(x, win=0.02):
+    k = int(win * SR); return np.sqrt(np.convolve(x * x, np.ones(k) / k, 'same'))
+def trim(x):
+    e = env(x); idx = np.where(e > max(0.012, e.max() * 0.04))[0]
+    if not len(idx): return x
+    return x[max(0, idx[0] - int(.03 * SR)):min(len(x), idx[-1] + int(.08 * SR))]
+def norm(w): return ''.join(ch for ch in w.lower() if ch.isalnum())
+
+import os, subprocess
+TEMPO = float(os.environ.get('TEMPO', '1.08'))
+ASR = json.load(open('asr.json'))
+ASR = {g: [[w, s / TEMPO, e / TEMPO] for w, s, e in ws] for g, ws in ASR.items()}
+for g in ASR:
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'seg_{g}.wav', '-af', f'atempo={TEMPO}', f'segt_{g}.wav'], check=True)
+pieces = {}
+for ch in sorted({c for _, c, *_ in SC if c}):
+    names = [s for s in SC if s[1] == ch]
+    x = load(f'segt_{ch}.wav'); L = len(x) / SR; ws = ASR[ch]; wn = [norm(w) for w, _, _ in ws]
+    cuts = []; pos = 0
+    for s in names[1:]:
+        first = s[2].split(); best = None
+        for i in range(pos + 1, len(ws)):
+            sc = difflib.SequenceMatcher(None, ' '.join(first), ' '.join(wn[i:i + len(first)])).ratio()
+            if best is None or sc > best[0] + 1e-9: best = (sc, i)
+        i = best[1]; pos = i; a = ws[i - 1][2]; b = ws[i][1]
+        ia, ib = int(a * SR), max(int(a * SR) + 1, int(b * SR)); e = env(x)[ia:ib]
+        c = (ia + int(np.argmin(e))) / SR if len(e) else (a + b) / 2
+        cuts.append(c); print(ch, s[0], 'eşleşme', round(best[0], 2), ws[i][0], round(c, 2))
+    bounds = [0] + cuts + [L]
+    for s, a, b in zip(names, bounds[:-1], bounds[1:]): pieces[s[0]] = trim(x[int(a * SR):int(b * SR)])
+
+TITLE, END_LEN = 1.4, 2.8
+t = .15; seg_t = {}; scenes = {}; voice = []
+for name, ch, _, pause, cap, cfg in SC:
+    if name == 'title':
+        scenes['title'] = [t, t + TITLE]; t += TITLE; continue
+    st = max(0, t - .05); seg_t[name] = [t, t + len(pieces[name]) / SR]; voice.append((t, pieces[name]))
+    t = seg_t[name][1] + pause + .12; scenes[name] = [st, None]
+order = [s[0] for s in SC] + ['end']
+t_end = t + .2; total = t_end + END_LEN; scenes['end'] = [t_end, total]
+for a, b in zip(order, order[1:]): scenes[a][1] = scenes[b][0]
+scenes['hook1'][0] = 0.0
+scenes = {k: [round(v[0], 3), round(v[1], 3)] for k, v in scenes.items()}
+print('TOPLAM', round(total, 1), 'sn')
+
+# ---- SFX + müzik: eski build.py'deki üreteçler ----
+src = open('../carlos-kaiser/build.py', encoding='utf8').read()
+exec(src[src.index('# ---------- SFX ----------'):src.index('sfx = []')])
+sfx = []
+def at(n, f, fn): a, b = scenes[n]; sfx.append((a + f * (b - a), fn))
+def after(n, d, fn): sfx.append((seg_t[n][1] + d, fn))
+at('hook2', .5, thud); after('hook2', .05, scratch)
+at('title', 0, whoosh); at('title', .25, pop)
+at('kulup', .45, lambda: ding(1568)); at('kulup', .6, lambda: ding(1760)); at('kulup', .8, buzz)
+at('lakap', .3, pop); at('lakap', .72, pop); after('lakap', .1, rimshot)
+at('sakat', .45, boing); at('sakat', .72, thud)
+at('disci', .45, pop); after('disci', .05, scratch)
+at('telefon', .3, lambda: ring(1.2)); at('telefon', .82, thud)
+after('doktor', .05, scratch); at('sictin', .45, thud)
+at('dongu', .02, whoosh); sfx.append((scenes['dongu'][0] + .6, lambda: tick(scenes['dongu'][1] - scenes['dongu'][0] - .8)))
+at('fransa', .02, whoosh); d = scenes['fransa'][1] - scenes['fransa'][0]
+for i in range(6): sfx.append((scenes['fransa'][0] + d * (.55 + i * .07), kick))
+at('top', .5, boing); at('korsika', .15, shutter); at('korsika', .78, thud)
+at('kart', .35, thud); after('kart', .1, lambda: crowd(1.6, True))
+at('bangu', .1, lambda: crowd(1.6, False)); at('isinma', .7, lambda: crowd(2.0, True))
+at('dalis', .05, thud); at('dalis', .35, thud)
+at('kirmizi', .02, whistle); at('kirmizi', .08, thud)
+at('af', .85, ding); after('af', .3, rimshot)
+at('belgesel', .1, clap); at('son', .15, thud); after('son', .1, rimshot); at('end', 0, pop); at('end', .15, pop)
+
+N = int(total * SR) + SR
+V = np.zeros(N, np.float32); F = np.zeros(N, np.float32)
+for t0, x in voice:
+    i = int(t0 * SR); x = x / (np.abs(x).max() + 1e-9) * .92; V[i:i + len(x)] += x
+for t0, x in sfx:
+    if callable(x): x = x()
+    i = int(t0 * SR); F[i:i + len(x)] += x[:N - i].astype(np.float32)
+bpm = 112; beat = 60 / bpm; M = np.zeros(N, np.float32); prog = [48, 43, 45, 41]
+def note(m): return 440 * 2 ** ((m - 69) / 12)
+def pluck(f, d, a=.3):
+    t_ = T(d); return (np.sin(2 * np.pi * f * t_) + .5 * np.sin(2 * np.pi * 2 * f * t_) + .25 * np.sin(2 * np.pi * 3 * f * t_)) * np.exp(-t_ * 9) * a
+mute = [(seg_t['af'][1] + .05, seg_t['belgesel'][0] - .1), (t_end - .05, total)]
+tb = 0.0; bar = 0
+while tb < total:
+    root = prog[bar % 4]
+    for b_ in range(4):
+        tt = tb + b_ * beat
+        if any(a <= tt < z for a, z in mute): continue
+        i = int(tt * SR); bs = pluck(note(root - 12 + (7 if b_ % 2 else 0)), beat * .9, .5); M[i:i + len(bs)] += bs[:N - i]
+        j = int((tt + .5 * beat) * SR)
+        for iv in (12, 16, 19):
+            c_ = pluck(note(root + iv), beat * .4, .09); M[j:j + len(c_)] += c_[:N - j]
+        hh = rng.normal(0, 1, int(.04 * SR)) * np.exp(-T(.04) * 90) * .06; M[j:j + len(hh)] += hh[:N - j]
+    tb += 4 * beat; bar += 1
+for k, m in enumerate([60, 64, 67, 72]):
+    x = pluck(note(m), .5, .35); i = int((t_end + .1 + k * .13) * SR); M[i:i + len(x)] += x
+act = (np.abs(V) > .02).astype(np.float32); k = int(.3 * SR); act = np.clip(np.convolve(act, np.ones(k) / k, 'same') * 3, 0, 1)
+mix = V + F * .8 + M * .5 * 10 ** ((-9 * act) / 20)
+mix = (np.tanh(mix * 1.1) * .9)[:int(total * SR)]
+sf.write('mix.wav', np.stack([mix, mix], 1), SR)
+cfg = {s[0]: s[5] for s in SC}
+imgs = {c['img']: IMGP + c['img'] + '.jpg' for c in cfg.values()}
+imgs.update({c['img'] + '_bg': IMGP + c['img'] + '_bg.jpg' for c in cfg.values()})
+json.dump({'scenes': scenes, 'segs': {k: [round(a, 3), round(b, 3)] for k, (a, b) in seg_t.items()},
+           'captions': {s[0]: s[4] for s in SC if s[1]}, 'total': round(total, 3), 'cfg': cfg, 'imgs': imgs, 'rumor': RUMOR},
+          open('tl.json', 'w'), ensure_ascii=False)
+print('ok', {k: round(v[1] - v[0], 2) for k, v in scenes.items()})
