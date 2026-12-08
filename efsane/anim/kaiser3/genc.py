@@ -3,7 +3,8 @@ from omnivoice import OmniVoice
 segs=json.load(open('chunks.json'))
 only=sys.argv[1:] 
 m=OmniVoice.from_pretrained('k2-fsa/OmniVoice',device_map='cpu',dtype=torch.float32)
-R='/home/claude/taktik-ongoru/voice/'
+import os
+R=os.environ.get('VREF','/home/claude/taktik-ongoru/voice/efsane/')
 p=m.create_voice_clone_prompt(ref_audio=R+'ref.wav',ref_text=open(R+'ref.txt',encoding='utf8').read().strip())
 for nm,t,_ in segs:
     if only and nm not in only: continue

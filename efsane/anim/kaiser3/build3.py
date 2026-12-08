@@ -67,7 +67,7 @@ def trim(x):
 def norm(w): return ''.join(ch for ch in w.lower() if ch.isalnum())
 
 import os, subprocess
-TEMPO = float(os.environ.get('TEMPO', '1.08'))
+TEMPO = float(os.environ.get('TEMPO', '1.03'))
 ASR = json.load(open('asr.json'))
 ASR = {g: [[w, s / TEMPO, e / TEMPO] for w, s, e in ws] for g, ws in ASR.items()}
 for g in ASR:
