@@ -11,3 +11,5 @@
 - Klip: `efsane/carlos-kaiser/kaynak/klip/<görsel adı>.mp4` (ör. 04_sakatlik.mp4) konursa o sahne otomatik klibi kare kare kullanır (30 fps); yoksa görsel + çekimler.
 - Kullanıcı kaydı: `REC=<kayıt.m4a> python3 build3.py` — tek parça kaydı ASR ile sahnelere böler, tekrar okunan cümlede SON okumayı alır, TTS parçalarına gerek yok. Sonra render + mix.wav birleştir.
 - Görseller 9:16 gelince SHOTS'taki odak (fx, fy) değerleri yeni kadraja göre ayarlanmalı (kolaj yatay görsellere göre yazıldı).
+- 8 Ara (KARAR: ücretli görsel/klip YOK — ElevenLabs ücretsiz planda; görsel ~406 kredi, video ücretli plan ister). Seri kod animasyonuyla (MODE=cizgi, varsayılan) yapılır; kullanıcı yalnızca ses kaydı verir. build3.py `CART`: sahne -> parçalar (çizim fonksiyonu + başlangıç kelimesi, dmul/off ile mevcut sahnenin bir bölümü), kamera çekimleri (kelimeye kilitli zoom + sarsıntı), damgalar. Yeni çizimler: S.lakap, S.doktor (doc karakteri), S.sictin, S.kart; göz kırpma. Canvas `filter: blur` KULLANMA (render kilitleniyor).
+- Kullanıcı kaydı gelince: `cd kaiser3 && REC=<kayıt> python3 build3.py && cd .. && node render.js full kaiser3/tl.json v.mp4` + mix.wav birleştir.

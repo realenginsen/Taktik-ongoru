@@ -51,7 +51,33 @@ SC = [
  ('son', 'G', 'belgeselde bile', .7, 'Belgeselde bile oynamıyor. Banker Bilo halt etmiş.',
   dict(img='16_belgesel', kb=[1.25, 1.6, .5, .45, .55, .4], stamps=[['BELGESELDE BİLE OYNAMIYOR', 540, 1390, 64, 'red', .15, -.06]])),
 ]
-FULL = os.environ.get('CARD') is None
+MODE = os.environ.get('MODE', 'cizgi')     # cizgi = kod animasyonu, foto = görseller
+# çizgi: sahne -> parçalar [çizim fonksiyonu, başlangıç kelimesi|0, seçenekler], kamera [kelime|oran, zoom, x, y, sarsıntı], damgalar
+CART = {
+ 'hook1': dict(parts=[['hook1', 0]], cam=[[0, 1, .5, .5, 0], ['profesyonel', 1.1, .5, .45, 0]]),
+ 'hook2': dict(parts=[['hook2', 0]], cam=[[0, 1, .5, .5, 0], ['oynamadı', 1.2, .5, .5, 1]]),
+ 'kulup': dict(parts=[['s1', 0]], cam=[[0, 1, .5, .5, 0], ['oh', 1.2, .5, .55, 1]]),
+ 'lakap': dict(parts=[['lakap', 0]], cam=[[0, 1, .5, .5, 0], ['birasının', 1.3, .72, .55, 1]]),
+ 'sakat': dict(parts=[['s2', 0, {'dmul': 1.28}], ['s2', 'ah', {'off': .78, 'noWhip': 1}], ['s3', 'haftalarca']],
+               cam=[[0, 1, .5, .5, 0], ['ah', 1.2, .6, .5, 1], ['haftalarca', 1, .5, .5, 0]]),
+ 'disci': dict(parts=[['s4', 0], ['s5', 'dişi']], cam=[[0, 1, .5, .5, 0], ['dişte', 1.2, .5, .68, 0], ['dişi', 1, .5, .5, 1]]),
+ 'telefon': dict(parts=[['s6', 0], ['s7', 'soyunma'], ['s8', 'oyuncak']], cam=[[0, 1, .5, .5, 0], ['oyuncak', 1.1, .5, .45, 1]]),
+ 'doktor': dict(parts=[['doktor', 0]], cam=[[0, 1, .5, .5, 0], ['ingilizce', 1.3, .4, .35, 1]]),
+ 'sictin': dict(parts=[['sictin', 0]], cam=[[0, 1, .5, .5, 1], ['nanay', 1.25, .5, .4, 1]], stamps=[['NANAY', 540, 330, 190, 'red', 'nanay', -.12]]),
+ 'dongu': dict(parts=[['s9', 0]], cam=[[0, 1, .5, .5, 0]]),
+ 'fransa': dict(parts=[['s10', 0], ['s11', 'bütün']], cam=[[0, 1, .5, .5, 0], ['armayı', 1.3, .35, .5, 0]]),
+ 'top': dict(parts=[['s12', 0]], cam=[[0, 1, .5, .5, 0], ['kalmadı', 1.25, .5, .5, 1]]),
+ 'korsika': dict(parts=[['s13', 0], ['s14', 'fotoğraflar']], cam=[[0, 1, .5, .5, 0], ['adam', 1.2, .5, .72, 0], ['fotoğraflar', 1, .5, .5, 1]]),
+ 'kart': dict(parts=[['kart', 0]], cam=[[0, 1, .5, .5, 0], ['sahte', 1.15, .5, .6, 1]]),
+ 'bangu': dict(parts=[['s15', 0]], cam=[[0, 1, .5, .5, 0], ['girsin', 1.2, .55, .4, 1]]),
+ 'isinma': dict(parts=[['s16', 0, {'dmul': 2.2}]], cam=[[0, 1, .5, .5, 0], ['abooo', 1.3, .5, .55, 1]]),
+ 'dalis': dict(parts=[['s16', 0, {'dmul': 2.2, 'off': .55}]], cam=[[0, 1, .5, .5, 1], ['hop', 1.2, .5, .35, 1]]),
+ 'kirmizi': dict(parts=[['s17', 0]], cam=[[0, 1, .5, .5, 1]]),
+ 'af': dict(parts=[['s18', 0], ['s19', 'patron']], cam=[[0, 1, .5, .5, 0], ['ağam', 1.2, .6, .3, 0], ['patron', 1, .5, .5, 0], ['sözleşmeyi', 1.15, .6, .5, 1]]),
+ 'belgesel': dict(parts=[['s20', 0]], cam=[[0, 1, .5, .5, 0], ['futbol', 1.15, .5, .5, 0]]),
+ 'son': dict(parts=[['s21', 0]], cam=[[0, 1, .5, .5, 0], ['banker', 1.2, .5, .6, 1]]),
+}
+FULL = os.environ.get('CARD') is None and MODE == 'foto'
 # çekim listesi: [kelime ya da oran, zoom, odak x, odak y, sarsıntı]
 SHOTS = {
  'hook1': [[0, 1, .45, .5, 0], ['profesyonel', 1.25, .45, .4, 0]],
@@ -235,16 +261,32 @@ for name, sh in SHOTS.items():
         if t0 is None: print('ÇEKİM KELİMESİ YOK:', name, key); continue
         last = t0; out.append(dict(t0=round(t0, 3), z=z, fx=fx, fy=fy, sh=shk))
     cfg[name]['shots'] = out
+if MODE == 'cizgi':
+    cfg = {}
+    for name, c in CART.items():
+        d = scenes[name][1] - scenes[name][0]; parts = []; last = -1.0
+        for p in c['parts']:
+            fn, key = p[0], p[1]; opt = p[2] if len(p) > 2 else {}
+            t0 = key * d if not isinstance(key, str) else wtime(name, key, last + .05)
+            if t0 is None: print('PARÇA KELİMESİ YOK:', name, key); continue
+            last = t0; parts.append(dict(fn=fn, t0=round(t0, 3), **opt))
+        cam = []; last = -1.0
+        for key, z, fx, fy, shk in c.get('cam', []):
+            t0 = key * d if not isinstance(key, str) else wtime(name, key, last + .05)
+            if t0 is None: print('KAMERA KELİMESİ YOK:', name, key); continue
+            last = t0; cam.append(dict(t0=round(t0, 3), z=z, fx=fx, fy=fy, sh=shk))
+        cfg[name] = dict(parts=parts, cam=cam, stamps=[list(x) for x in c.get('stamps', [])])
 for name, c in cfg.items():          # damga zamanı kelimeyle verilebilir
     d = scenes[name][1] - scenes[name][0]
     for st in c.get('stamps', []):
         if isinstance(st[5], str):
             tt = wtime(name, st[5]); st[5] = round(tt / d, 3) if tt is not None else .5
-imgs = {c['img']: IMGP + c['img'] + '.jpg' for c in cfg.values()}
-imgs.update({c['img'] + '_bg': IMGP + c['img'] + '_bg.jpg' for c in cfg.values()})
+imgs = {c['img']: IMGP + c['img'] + '.jpg' for c in cfg.values() if 'img' in c}
+imgs.update({c['img'] + '_bg': IMGP + c['img'] + '_bg.jpg' for c in cfg.values() if 'img' in c})
 # hareketli klip: kaynak/klip/<görsel adı>.mp4 varsa o sahne klibi kullanır (kare kare, 30 fps)
 CLIPD = '../carlos-kaiser/kaynak/klip/'; clips = {}
 for name, c in cfg.items():
+    if 'img' not in c: continue
     mp4 = CLIPD + c['img'] + '.mp4'
     if not os.path.exists(mp4): continue
     fd = CLIPD + c['img'] + '/'
@@ -254,6 +296,6 @@ for name, c in cfg.items():
     imgs.update({f"{c['img']}#{i}": f"{fd}{i + 1:04d}.jpg" for i in range(n)})
     print('KLİP:', name, n, 'kare')
 json.dump({'scenes': scenes, 'segs': {k: [round(a, 3), round(b, 3)] for k, (a, b) in seg_t.items()},
-           'captions': {s[0]: s[4] for s in SC if s[1]}, 'total': round(total, 3), 'cfg': cfg, 'imgs': imgs, 'rumor': RUMOR, 'full': FULL, 'clips': clips, 'wt': {k: [[w, round(t_ + seg_t[k][0], 3)] for w, t_ in v] for k, v in pwords.items()}},
+           'captions': {s[0]: s[4] for s in SC if s[1]}, 'total': round(total, 3), 'cfg': cfg, 'imgs': imgs, 'rumor': RUMOR, 'full': FULL, 'whip': MODE == 'cizgi', 'clips': clips, 'wt': {k: [[w, round(t_ + seg_t[k][0], 3)] for w, t_ in v] for k, v in pwords.items()}},
           open('tl.json', 'w'), ensure_ascii=False)
 print('ok', {k: round(v[1] - v[0], 2) for k, v in scenes.items()})
