@@ -3,3 +3,4 @@
 - Kesim: `asr.py` (faster-whisper small, kelime zamanları) → `build.py` cümle sınırlarını kelime eşleşmesiyle bulur, komik duraklamaları ekler, SFX + sentez müziği üretir, `tl.json` + `mix.wav` yazar.
 - Görüntü: `index.html` (canvas, sahne fonksiyonları S.<seg>), `node render.js preview|full tl.json <çıktı>`. Font: `npm i @fontsource/bangers @fontsource/baloo-2`.
 - Birleştir: `ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest out.mp4`
+- 8 Ara: kol açıları düzeltildi (varsayılan duruşta kol göğsü çaprazlamıyor; shrug/kick/warm/jump dışa açılıyor, telefon kulakta), kanca topu başlıktan uzak, kulüp etiketleri çakışmıyor, Korsika fotoğrafından doğrulanmamış yıl kaldırıldı, kırmızı kart sahnesine Kaiser (ısınma yeleği) eklendi. SIRADAKİ: kullanıcının yeni 30–60 sn ses referansıyla klon güncellenecek, anlatım yavaşlatılıp komik duraklamalar uzatılarak süre 110–125 sn'ye çıkarılacak.
