@@ -66,6 +66,13 @@
       "posted_at": "2026-12-07T08:00:00+03:00",
       "file": "stories/2026-12-07_08.mp4",
       "music": "stories/music/kisa-vurus_2658.mp3"
+    },
+    {
+      "media_id": "18128997935303361",
+      "posted_at": "2026-12-08T08:00:00+03:00",
+      "file": "stories/2026-12-08_08.mp4",
+      "music": "stories/music/gunesli_22975.mp3",
+      "weather": "parcali 3°C"
     }
   ],
   "music_log": [
