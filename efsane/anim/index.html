@@ -203,7 +203,22 @@ const RUMOR=new Set(['s2','s3','s4','s5','s6','s7','s8','s10','s11','s12','s13',
 const IMG={};window.READY=null;
 window.setTL=o=>{TL=o;if(o.imgs){window.READY=Promise.all(Object.entries(o.imgs).map(([k,src])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[k]=im;r()};im.onerror=()=>r();im.src=src})))}};
 // ---------- görsel (fotoğraf) sahnesi: bulanık arka plan + kartta Ken Burns + damgalar ----------
-S.img=(t,d,T)=>{const c=T.cfg[T.nm];const im=IMG[c.img];if(!im){bg('#222',t);return}
+// tam ekran: kaynak görsel ya da klip karesi, kelimeye kilitli çekimler (shots), itme + vuruş + sarsıntı
+function srcOf(c,t){if(c.clip&&TL.clips&&TL.clips[c.clip]){const n=TL.clips[c.clip];const i=Math.min(n-1,Math.floor(t*(c.fps||30)));return IMG[c.clip+'#'+i]}return IMG[c.img]}
+function fullImg(t,d,c){const im=srcOf(c,t);if(!im){bg('#222',t);return}
+ const ar=W/H;const shots=(c.shots&&c.shots.length)?c.shots:[{t0:0,z:1,fx:.5,fy:.5,sh:0},{t0:d*.55,z:1.3,fx:.5,fy:.42,sh:0}];
+ let i=0;for(let j=0;j<shots.length;j++)if(t>=shots[j].t0)i=j;const s=shots[i];const nt=i+1<shots.length?shots[i+1].t0:d;
+ const k=t-s.t0,dur=Math.max(.3,nt-s.t0);let z=s.z*(1+.07*cl(k/dur));if(i>0&&k<.14)z*=1+.07*(1-k/.14);
+ let sh=im.height/z,sw=sh*ar;if(sw>im.width/z*1.0001&&im.width/im.height<ar){sw=im.width/z;sh=sw/ar}
+ const sx=cl(s.fx*im.width-sw/2,0,im.width-sw),sy=cl(s.fy*im.height-sh/2,0,im.height-sh);
+ X.save();if(s.sh&&k<.35)shake(s.t0,t,22,.35);X.drawImage(im,sx,sy,sw,sh,-12,-12,W+24,H+24);X.restore();
+ const g=X.createLinearGradient(0,1300,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');X.fillStyle=g;X.fillRect(0,1300,W,H-1300);
+ const g2=X.createLinearGradient(0,0,0,520);g2.addColorStop(0,'rgba(0,0,0,.5)');g2.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g2;X.fillRect(0,0,W,520);
+ if(c.top){const[a,col,sz]=c.top;txt(a,540,300,sz||130,col||'#fff',{sc:pop(0,t),rot:-.03})}
+ if(c.sub){const[a,col,sz]=c.sub;txt(a,540,c.top?420:330,sz||80,col||P.yel,{sc:pop(.25,t),rot:-.03})}
+ if(c.score){X.save();X.translate(540,1180);X.scale(pop(.2,t),pop(.2,t));X.fillStyle='#111';X.strokeStyle='#666';X.lineWidth=8;rr(-300,-90,600,180,18);X.fill();X.stroke();txt('BANGU',-150,-40,50,'#fff',{lw:0,shadow:false});txt('RAKİP',150,-40,50,'#fff',{lw:0,shadow:false});txt('0 - 2',0,40,110,'#ff4d4d',{lw:0,shadow:false});X.restore()}
+ for(const st of (c.stamps||[])){const[s_,x,y,sz,col,f,rot]=st;stamp(s_,x,y,sz,P[col]||col,d*f,t,rot)}}
+S.img=(t,d,T)=>{const c=T.cfg[T.nm];if(T.full)return fullImg(t,d,c);const im=IMG[c.img];if(!im){bg('#222',t);return}
  const ia=im.width/im.height;
  // arka plan: tam ekran, bulanık + karartılmış
  const bgi=IMG[c.img+'_bg'];if(bgi){const bh=H*1.1,bw=bh*bgi.width/bgi.height;X.drawImage(bgi,W/2-bw/2,-H*.05,bw,bh)}else{X.save();X.filter='blur(28px) brightness(.5)';const bh=H*1.1,bw=bh*ia;X.drawImage(im,W/2-bw/2,-H*.05,bw,bh);X.restore()}
@@ -219,8 +234,8 @@ S.img=(t,d,T)=>{const c=T.cfg[T.nm];const im=IMG[c.img];if(!im){bg('#222',t);ret
 };
 window.draw=t=>{X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
  let cur=null;for(const[nm,[a,b]]of Object.entries(TL.scenes)){if(t>=a&&t<b){cur=[nm,a,b]}}if(!cur){const e=Object.entries(TL.scenes).pop();cur=[e[0],e[1][0],e[1][1]]}
- const[nm,a,b]=cur;X.save();(S[nm]&&!(TL.cfg&&TL.cfg[nm])?S[nm]:S.img)(t-a,b-a,{...TL,now:t,nm});X.restore();
+ const[nm,a,b]=cur;X.save();if(TL.full&&nm!=='hook1'&&t-a<.16){const q=1-eo((t-a)/.16);X.translate(q*W*.35,0);X.filter=`blur(${Math.round(q*18)}px)`}(S[nm]&&!(TL.cfg&&TL.cfg[nm])?S[nm]:S.img)(t-a,b-a,{...TL,now:t,nm});X.restore();
  // geçiş: sahne başında beyaz flaş
- const k=t-a;if(k<.12&&nm!=='hook1'){X.fillStyle=`rgba(255,255,255,${.5*(1-k/.12)})`;X.fillRect(0,0,W,H)}
+ const k=t-a;if(k<.12&&nm!=='hook1'&&!TL.full){X.fillStyle=`rgba(255,255,255,${.5*(1-k/.12)})`;X.fillRect(0,0,W,H)}
  if(nm!=='end'&&nm!=='title')badgeTop();if(TL.rumor?TL.rumor.includes(nm):RUMOR.has(nm))rumor(t);caption(t)};
 </script></body></html>
