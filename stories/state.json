@@ -73,6 +73,13 @@
       "file": "stories/2026-12-08_08.mp4",
       "music": "stories/music/gunesli_22975.mp3",
       "weather": "parcali 3°C"
+    },
+    {
+      "media_id": "18132092680804458",
+      "posted_at": "2026-12-09T08:00:00+03:00",
+      "file": "stories/2026-12-09_08.mp4",
+      "music": "stories/music/sakin-akis_31319.mp3",
+      "weather": "yagmur 6°C"
     }
   ],
   "music_log": [
