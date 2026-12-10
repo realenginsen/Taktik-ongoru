@@ -23,8 +23,8 @@ window.M = {
   players: {
     emr: ['EMRE BİLGİN', 'h'], cos: ['COSTA', 'h'], jul: ['JULES', 'h'], yig: ['YİĞİT DEMİR', 'h'], any: ['ANIL YAŞAR', 'h'], met: ['METE DEMİR', 'h'],
     yao: ['YAO', 'h'], tas: ['TAŞKIN İLTER', 'h'], ham: ['HAMZA AKMAN', 'h'], sad: ['SADIA', 'h'], yus: ['YUSUF BARASI', 'h'],
-    ugu: ['UĞURCAN', 'a'], sin: ['SINGO', 'a'], kaa: ['KAAN AYHAN', 'a'], abd: ['ABDÜLKERİM', 'a'], jak: ['JAKOBS', 'a'], tor: ['TORREIRA', 'a'],
-    lem: ['LEMINA', 'a'], sal: ['SALLAI', 'a'], bat: ['BATRAKOV', 'a'], yun: ['YUNUS', 'a'], bar: ['BARIŞ ALPER', 'a']
+    ugu: ['UĞURCAN', 'a'], sal: ['SALLAI', 'a'], sin: ['SINGO', 'a'], abd: ['ABDÜLKERİM', 'a'], ere: ['EREN', 'a'], tor: ['TORREIRA', 'a'],
+    sar: ['SARA', 'a'], yun: ['YUNUS', 'a'], bat: ['BATRAKOV', 'a'], bar: ['BARIŞ ALPER', 'a'], den: ['DENİZ GÜL', 'a']
   },
   context: { rows: [], chips: [], footer: '', caption: '' },
   lineup: {
@@ -32,8 +32,8 @@ window.M = {
     kickoff: {
       emr: [.5, .95], cos: [.88, .72], jul: [.66, .85], yig: [.5, .87], any: [.34, .85], met: [.12, .72], yao: [.62, .68], tas: [.5, .70], ham: [.38, .68],
       sad: [.40, .54], yus: [.60, .54],
-      ugu: [.5, .05], sin: [.16, .20], kaa: [.38, .15], abd: [.62, .15], jak: [.84, .20], tor: [.40, .30], lem: [.60, .30],
-      sal: [.18, .40], bat: [.5, .38], yun: [.82, .40], bar: [.5, .47]
+      ugu: [.5, .05], sal: [.16, .20], sin: [.38, .15], abd: [.62, .15], ere: [.84, .20], tor: [.40, .30], sar: [.60, .30],
+      yun: [.18, .40], bat: [.5, .38], bar: [.82, .40], den: [.5, .47]
     },
     caption: ''
   },
@@ -41,49 +41,55 @@ window.M = {
   scen: [],
   pred: {
     consensusLabel: 'SON 10 MAÇ', consensus: 'GS 8G 2B · EYÜPSPOR 1G 1B 8M (7-24)',
-    main: { tag: 'ANA SENARYO', score: '0 – 2', text: '' },
+    main: { tag: 'ANA SENARYO', score: '0 – 3', text: '' },
     alt: { tag: 'ALTERNATİF', score: '1 – 2', text: '' },
     breakLabel: '', breakMin: null
   }
 };
 
-// ---- Senaryo 1: GS sol kanat — kanat bek Yunus'u içeri takip eder, Jakobs bindirir, geri pas Batrakov'a
+// ---- Senaryo 1: Blok kayması — GS sağda yük bindirir, Eyüp'ün tüm bloğu kayar, çapraz topla karşı kanatta Barış Alper yalnız
 M.scen.push({
-  base: { yun: [.80, .62], cos: [.84, .68], jak: [.84, .50], bat: [.56, .58], bar: [.50, .74], sal: [.20, .66], lem: [.56, .46], tor: [.44, .44], sin: [.16, .48], abd: [.62, .30], kaa: [.40, .30], ugu: [.5, .06],
-    jul: [.66, .84], yig: [.50, .86], any: [.34, .84], met: [.14, .74], yao: [.64, .72], tas: [.50, .74], ham: [.38, .72], sad: [.42, .60], yus: [.58, .58], emr: [.5, .96] },
-  moves: [[0.2, 1.0, 'yun', [.68, .70]], [0.3, 1.1, 'cos', [.71, .74]], [0.4, 1.6, 'jak', [.88, .86]], [1.0, 2.2, 'bar', [.52, .88]], [1.1, 2.2, 'yig', [.52, .90]],
-    [1.2, 2.3, 'bat', [.56, .80]], [1.2, 2.3, 'yao', [.64, .80]], [1.9, 2.4, 'jul', [.78, .88]], [2.4, 2.8, 'emr', [.52, .96]]],
-  ball: [[0, 'lem'], [0.4, 'bat'], [0.9, 'bat'], [1.6, 'jak'], [1.9, 'jak'], [2.3, 'bat'], [2.45, 'bat'], [2.75, [.53, 1.005], { h: .4 }]],
-  runs: [['jak', 0.4, 1.6, 'run'], ['yun', 0.2, 1.0, 'run'], ['bat', 1.2, 2.3, 'run']],
-  hls: [[0.2, 1.4, 'yun'], [0.3, 1.4, 'cos'], [0.4, 2.0, 'jak'], [1.9, 9, 'bat']],
+  base: { sal: [.14, .56], yun: [.20, .62], bat: [.40, .62], sar: [.38, .50], tor: [.52, .46], den: [.52, .76], bar: [.82, .62], ere: [.86, .50], sin: [.40, .32], abd: [.62, .32], ugu: [.5, .06],
+    met: [.14, .80], any: [.32, .85], yig: [.5, .87], jul: [.68, .85], cos: [.86, .80], ham: [.36, .72], tas: [.5, .74], yao: [.64, .72], sad: [.42, .58], yus: [.58, .58], emr: [.5, .96] },
+  moves: [[0.2, 1.2, 'met', [.14, .78]], [0.2, 1.2, 'any', [.26, .84]], [0.2, 1.2, 'yig', [.40, .86]], [0.2, 1.2, 'jul', [.54, .86]], [0.2, 1.2, 'cos', [.70, .82]],
+    [0.2, 1.2, 'ham', [.24, .72]], [0.2, 1.2, 'tas', [.36, .73]], [0.2, 1.2, 'yao', [.50, .72]], [0.2, 1.2, 'sad', [.32, .60]], [0.2, 1.2, 'yus', [.46, .60]],
+    [0.3, 1.2, 'sal', [.10, .70]], [0.3, 1.2, 'bat', [.30, .66]], [0.3, 1.2, 'yun', [.18, .68]], [0.5, 1.3, 'sar', [.32, .56]],
+    [1.4, 2.4, 'bar', [.86, .72]], [2.4, 3.0, 'bar', [.72, .80]], [2.3, 3.0, 'cos', [.78, .80]], [1.6, 2.6, 'jul', [.62, .86]], [1.6, 2.6, 'yao', [.60, .74]], [1.4, 2.6, 'den', [.56, .88]], [2.9, 3.3, 'emr', [.52, .96]]],
+  ball: [[0, 'sar'], [0.4, 'yun'], [1.1, 'yun'], [1.4, 'sar'], [1.6, 'sar'], [2.35, 'bar', { h: 4 }], [3.0, 'bar'], [3.3, [.53, 1.005], { h: .4 }]],
+  bands: [[0, 9, ['met', 'any', 'yig', 'jul', 'cos'], 'danger', 'BEŞLİ SAVUNMA'], [0, 9, ['ham', 'tas', 'yao'], 'danger']],
+  runs: [['bar', 1.4, 2.4, 'run'], ['bar', 2.4, 3.0, 'drib'], ['sal', 0.3, 1.2, 'run']],
+  hls: [[0.3, 1.4, 'yun'], [1.2, 2.4, 'sar'], [1.4, 9, 'bar']],
   goldAfter: 1.6,
-  cam: [[0, { x: .66, y: .62, dist: 68, el: 56, yaw: 4 }], [1.1, { x: .70, y: .74, dist: 72, el: 55, yaw: 4 }], [2.2, { x: .60, y: .84, dist: 62, el: 54, yaw: 0 }], [8.5, { x: .56, y: .88, dist: 64, el: 52, yaw: 0 }]],
-  kicker: 'SENARYO 1 · SOL KANAT', title: 'BEK İÇERİ, JAKOBS ARKAYA'
+  cam: [[0, { x: .44, y: .70, dist: 84, el: 62, yaw: 0 }], [1.3, { x: .56, y: .74, dist: 94, el: 62, yaw: 0 }], [2.4, { x: .64, y: .78, dist: 70, el: 56, yaw: 0 }], [8.5, { x: .60, y: .86, dist: 66, el: 54, yaw: 0 }]],
+  kicker: 'VARYASYON 1 · BLOK KAYMASI', title: 'BİR KANADA KAY, KARŞIDAN VUR'
 });
-// ---- Senaryo 2: GS duran top — Batrakov korner, Abdülkerim perde, Torreira ön direk (AEK maçındaki gol)
+// ---- Senaryo 2: Ara bölge — Eyüp'ün 8 numarası (Yao) kanatta ikili sıkıştırmaya çıkar, Batrakov boşalan alanda
 M.scen.push({
-  base: { bat: [.985, .992], tor: [.56, .80], lem: [.46, .80], abd: [.40, .84], bar: [.52, .86], kaa: [.60, .84], yun: [.70, .74], sal: [.30, .76], jak: [.62, .62], sin: [.40, .56], ugu: [.5, .06],
-    emr: [.5, .97], jul: [.56, .90], yig: [.48, .90], any: [.42, .92], tas: [.52, .86], yao: [.60, .88], ham: [.40, .86], cos: [.70, .96], met: [.30, .94], yus: [.50, .70], sad: [.62, .64] },
-  moves: [[0.3, 1.1, 'tor', [.58, .915]], [0.3, 1.0, 'bar', [.46, .92]], [0.3, 1.0, 'abd', [.52, .885]], [0.4, 1.1, 'jul', [.555, .92]], [0.5, 1.1, 'yig', [.47, .92]], [0.6, 1.2, 'emr', [.53, .97]]],
-  ball: [[0, 'bat'], [0.5, 'bat'], [1.15, 'tor', { h: 3.0 }], [1.25, 'tor'], [1.5, [.47, 1.005], { h: .6 }]],
-  runs: [['tor', 0.3, 1.1, 'run'], ['bar', 0.3, 1.0, 'run']],
-  hls: [[0, 1.0, 'bat'], [0.3, 9, 'tor'], [0.3, 1.2, 'abd']],
-  goldAfter: 0.5,
-  cam: [[0, { x: .72, y: .86, dist: 62, el: 52, yaw: 10 }], [0.8, { x: .62, y: .88, dist: 60, el: 52, yaw: 6 }], [1.5, { x: .54, y: .92, dist: 56, el: 50, yaw: 0 }], [8.5, { x: .52, y: .92, dist: 60, el: 50, yaw: 0 }]],
-  kicker: 'SENARYO 2 · DURAN TOP', title: 'BATRAKOV ATAR, TORREIRA VURUR'
+  base: { bar: [.84, .62], ere: [.88, .50], bat: [.54, .60], den: [.50, .76], sar: [.58, .48], tor: [.44, .46], yun: [.18, .64], sal: [.14, .50], sin: [.40, .32], abd: [.62, .32], ugu: [.5, .06],
+    cos: [.86, .80], jul: [.68, .85], yig: [.5, .87], any: [.32, .85], met: [.14, .80], yao: [.64, .72], tas: [.5, .74], ham: [.36, .72], sad: [.42, .58], yus: [.58, .58], emr: [.5, .96] },
+  moves: [[0.2, 0.9, 'bar', [.84, .68]], [0.3, 1.0, 'cos', [.85, .74]], [0.4, 1.1, 'yao', [.78, .70]], [0.6, 1.3, 'bat', [.64, .72]], [0.6, 1.3, 'tas', [.54, .75]],
+    [1.4, 2.3, 'den', [.58, .90]], [1.5, 2.3, 'jul', [.64, .90]], [1.5, 2.3, 'yig', [.52, .90]], [2.3, 2.7, 'emr', [.52, .96]]],
+  ball: [[0, 'sar'], [0.4, 'bar'], [1.1, 'bar'], [1.4, 'bat'], [1.7, 'bat'], [2.25, 'den'], [2.45, 'den'], [2.75, [.47, 1.005], { h: .4 }]],
+  bands: [[0, 9, ['ham', 'tas', 'yao'], 'danger', 'ORTA SAHA ÜÇLÜSÜ'], [0, 9, ['met', 'any', 'yig', 'jul', 'cos'], 'w']],
+  runs: [['bat', 0.6, 1.3, 'run'], ['den', 1.4, 2.3, 'run'], ['yao', 0.4, 1.1, 'run']],
+  hls: [[0.2, 1.3, 'bar'], [0.4, 1.4, 'yao'], [0.6, 2.0, 'bat'], [1.9, 9, 'den']],
+  goldAfter: 1.4,
+  cam: [[0, { x: .66, y: .68, dist: 76, el: 60, yaw: 4 }], [1.3, { x: .64, y: .72, dist: 78, el: 60, yaw: 2 }], [2.3, { x: .58, y: .84, dist: 64, el: 54, yaw: 0 }], [8.5, { x: .54, y: .88, dist: 66, el: 52, yaw: 0 }]],
+  kicker: 'VARYASYON 2 · ARA BÖLGE', title: "8 NUMARA ÇIKAR, BATRAKOV GİRER"
 });
-// ---- Senaryo 3: Eyüpspor kontrası — Taşkın keser, uzun top, Yusuf Barası Sánchez'siz stoper ikilisinin arkasında
+// ---- Senaryo 3: Eyüp'ün tek kapısı — top kaybı, Sallai önde; Mete Demir arkasındaki koridora, Barası ön direğe
 M.scen.push({
-  base: { kaa: [.40, .42], abd: [.60, .42], sin: [.14, .50], jak: [.86, .50], tor: [.44, .58], lem: [.58, .58], bat: [.50, .68], yun: [.78, .70], sal: [.22, .70], bar: [.50, .78], ugu: [.5, .10],
-    tas: [.50, .72], ham: [.40, .74], yao: [.62, .74], yus: [.58, .50], sad: [.42, .52], cos: [.86, .80], met: [.14, .80], jul: [.66, .86], yig: [.5, .88], any: [.34, .86], emr: [.5, .96] },
-  moves: [[0.0, 0.3, 'tas', [.50, .70]], [0.6, 1.8, 'yus', [.56, .22]], [0.7, 1.9, 'kaa', [.50, .26]], [0.7, 1.9, 'abd', [.60, .28]], [0.8, 1.6, 'ugu', [.52, .12]],
-    [1.8, 2.2, 'yus', [.53, .14]], [0.6, 1.8, 'sad', [.42, .34]]],
-  ball: [[0, 'bat'], [0.3, 'tas'], [0.6, 'tas'], [1.65, 'yus', { h: 4 }], [2.0, 'yus'], [2.3, [.47, -.005], { h: .4 }]],
-  runs: [['yus', 0.6, 1.8, 'run'], ['yus', 1.8, 2.2, 'drib'], ['sad', 0.6, 1.8, 'run']],
-  hls: [[0, 0.9, 'tas'], [0.6, 9, 'yus'], [0.7, 2.0, 'kaa']],
-  goldAfter: 1.65,
-  cam: [[0, { x: .50, y: .66, dist: 68, el: 56, yaw: 0 }], [0.7, { x: .52, y: .48, dist: 74, el: 55, yaw: 0 }], [1.8, { x: .52, y: .30, dist: 62, el: 54, yaw: 0 }], [8.5, { x: .50, y: .22, dist: 64, el: 52, yaw: 0 }]],
-  kicker: "SENARYO 3 · EYÜP'ÜN YOLU", title: 'UZUN TOP'
+  base: { sal: [.14, .62], yun: [.22, .70], bat: [.48, .68], den: [.52, .80], bar: [.80, .70], ere: [.86, .56], sar: [.56, .56], tor: [.44, .52], sin: [.40, .38], abd: [.60, .38], ugu: [.5, .06],
+    tas: [.48, .72], ham: [.36, .74], yao: [.62, .74], sad: [.42, .60], yus: [.58, .58], met: [.14, .78], cos: [.86, .80], any: [.32, .86], yig: [.5, .88], jul: [.68, .86], emr: [.5, .96] },
+  moves: [[0.0, 0.3, 'tas', [.48, .70]], [0.4, 0.9, 'sad', [.40, .54]], [0.5, 2.2, 'met', [.16, .28]], [0.7, 2.2, 'sal', [.20, .40]], [0.8, 2.6, 'yus', [.46, .14]],
+    [0.9, 2.6, 'sin', [.42, .14]], [1.0, 2.4, 'abd', [.56, .18]], [2.2, 2.5, 'met', [.18, .22]], [2.6, 2.9, 'ugu', [.47, .06]], [0.6, 1.6, 'tor', [.40, .44]]],
+  ball: [[0, 'bat'], [0.3, 'tas'], [0.5, 'tas'], [0.85, 'sad'], [1.1, 'sad'], [2.15, 'met', { h: 2 }], [2.45, 'met'], [2.8, 'yus', { h: 1.8 }], [2.9, 'yus'], [3.15, [.47, -.005], { h: .5 }]],
+  bands: [[0, 9, ['sal', 'sin', 'abd', 'ere'], 'w', 'GS SAVUNMASI']],
+  runs: [['met', 0.5, 2.2, 'run'], ['yus', 0.8, 2.6, 'run']],
+  hls: [[0, 0.9, 'tas'], [0.4, 1.4, 'sad'], [0.5, 2.6, 'met'], [2.4, 9, 'yus'], [0.7, 2.2, 'sal']],
+  goldAfter: 1.1,
+  cam: [[0, { x: .38, y: .62, dist: 76, el: 58, yaw: 0 }], [1.1, { x: .30, y: .46, dist: 78, el: 58, yaw: 0 }], [2.2, { x: .32, y: .26, dist: 64, el: 54, yaw: 0 }], [8.5, { x: .40, y: .18, dist: 66, el: 52, yaw: 0 }]],
+  kicker: "VARYASYON 3 · EYÜP'ÜN KAPISI", title: "SALLAI'NİN ARKASI"
 });
 
 // ================= v3 reels kurgusu =================
@@ -92,13 +98,13 @@ M.reel = {
   handle: '@demiralpgoals',
   cover: { top: 'SÜPER LİG', sub: '15. HAFTA' },
   hook: {
-    scen: 1, t0: 0, freezeAt: (5 * 60 / 124), beats: 12, every: 1.6,
-    lines: ['LİDER', 'SONUNCUNUN', 'KAPISINDA'],
-    cam: [[0, { x: .64, y: .60, dist: 62, el: 46, yaw: -8 }], [(5 * 60 / 124), { x: .70, y: .76, dist: 72, el: 46, yaw: -4 }], [(12 * 60 / 124), { x: .70, y: .78, dist: 70, el: 48, yaw: 0 }]],
-    focus: ['yun', 'cos', 'jak'],
+    scen: 1, t0: 0, freezeAt: (6 * 60 / 124), beats: 12, every: 2,
+    lines: ['BEŞLİ SAVUNMA', 'KAYARSA', 'KARŞI KANAT BOŞ'],
+    cam: [[0, { x: .44, y: .70, dist: 86, el: 62, yaw: -6 }], [(6 * 60 / 124), { x: .56, y: .74, dist: 94, el: 62, yaw: -2 }], [(12 * 60 / 124), { x: .56, y: .76, dist: 92, el: 62, yaw: 0 }]],
+    focus: ['sar', 'bar', 'cos'],
     draw: [
-      { k: 'circle', a: [.86, .84], r: 7, c: 'acc', at: 0, d: .35, lab: 'BEŞLİ SAVUNMANIN AÇIĞI', ly: -10, lx: -330 },
-      { k: 'arrow', a: 'jak', b: [.88, .86], c: 'acc', bend: .08, at: .5, d: .4 }
+      { k: 'zone', pts: [[.74, .62], [.96, .62], [.96, .82], [.74, .82]], c: 'acc', at: 0, d: .35, lab: 'BOŞ KANAT', ly: -100 },
+      { k: 'arrow', a: 'sar', b: [.86, .72], c: 'acc', bend: -.15, at: .5, d: .45, dash: true }
     ]
   },
   table: { kicker: 'TRENDYOL SÜPER LİG', head: 'PUAN DURUMU · 14 HAFTA SONRA',
@@ -106,56 +112,56 @@ M.reel = {
     rows: [{ pos: 1, side: 'a', name: 'Galatasaray', pts: 35 }, { pos: 18, side: 'h', name: 'Eyüpspor', pts: 4 }],
     note: "Eyüpspor geçen hafta Gençlerbirliği deplasmanında 0-0 ile 10 hafta sonra ilk puanını aldı (NTV Spor)." },
   stats: [
-    { big: '35 – 4', kick: 'LİDER VE SONUNCU', line: 'Galatasaray 35 puanla lider, Eyüpspor 4 puanla son sırada.', src: 'Kaynak: 14. hafta puan tablosu', side: 'a' },
-    { big: '0/5', kick: 'EYÜPSPOR · SON 5 İÇ SAHA', line: 'Eyüpspor son 5 iç saha maçının hepsini kaybetti.', src: 'Kaynak: New Göktürk (Sporx verisi)', side: 'h' },
-    { big: '10', kick: 'GALATASARAY · YENİLMEZLİK', line: 'Galatasaray son 10 maçta yenilmedi: 8 galibiyet, 2 beraberlik.', src: 'Kaynak: New Göktürk (Sporx verisi)', side: 'a' }
+    { big: '1B 7M', kick: 'DALCI DÖNEMİ · 8 LİG MAÇI', line: 'Dalcı göreve geldiğinden beri Eyüpspor 8 lig maçında kazanamadı.', src: 'Kaynak: Eyüpsultan Haber, 14. hafta puan tablosu', side: 'h' },
+    { big: '7', kick: 'EYÜPSPOR · SON 10 MAÇTA GOL', line: 'Eyüpspor son 10 maçta sadece 7 gol attı.', src: 'Kaynak: New Göktürk (Sporx verisi)', side: 'h' },
+    { big: '4', kick: 'GS · ÖNDEYKEN YEDİĞİ GOL', line: "GS son iki maçında öndeyken 4 gol yedi: Rize'ye 2, AEK'ye 2.", src: 'Kaynak: Doğayı Dinle, Yeniçağ', side: 'a' }
   ],
   shape: {
     kicker: "OLASI 11'LER", head: 'BEŞLİ SAVUNMA KARŞISINDA 4-2-3-1',
-    missing: [{ pid: 'kaa', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'bar', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }],
-    note: "Muhtemel 11'ler henüz açıklanmadı: son maç kadroları esas alındı. GS'de Sánchez'in yerine Kaan Ayhan tahminimizdir. Eyüp'te Pintor kırmızı kart cezalı."
+    missing: [{ pid: 'sin', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }],
+    note: "Muhtemel 11'ler henüz açıklanmadı. GS 11'i tahminimizdir: Sallai sağ bek, Singo stoper, Eren sol bek, Sara orta saha, Barış solda, Deniz forvet. Eyüp'te son maç kadrosu; Pintor cezalı."
   },
   verdictHead: 'GALATASARAY KAZANIR',
-  altShort: "Eyüpspor son 10 maçta 7 gol attı; bir kontra tutarsa skor 1-2 olur."
+  altShort: "Erken gol gelmez ve GS öndeyken yine gevşerse, Eyüp'ün kontrası skoru 1-2'ye taşır."
 };
-Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'BEK İÇERİ, JAKOBS ARKAYA', result: 'GOL',
-  freeze: { at: 1.1, lead: 0, beats: 8, focus: ['yun', 'cos', 'jak', 'bat'],
-    note: "Dalcı: beşli savunmada bek, rakip kanatçıyı takip ediyor (İHA). Yunus içeri girerse arkası Jakobs'un koridoru.",
+Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'BİR KANADA KAY, KARŞIDAN VUR', result: 'BOŞ KANAT',
+  freeze: { at: 1.3, lead: 0, beats: 8, focus: ['sar', 'bar', 'cos', 'yun'],
+    note: "Dalcı'nın planında bek kanatçıyı takip ediyor, 8'ler o kanatta ikili sıkıştırıyor (İHA). Bütün blok bir kanada kayınca karşı kanat boşalıyor.",
     draw: [
-      { k: 'arrow', a: [.84, .68], b: 'cos', c: 'w', at: 0, d: .35, lab: "YUNUS'U TAKİP", lx: -210, ly: -60 },
-      { k: 'circle', a: [.86, .84], r: 7, c: 'acc', at: .45, d: .35, lab: 'BOŞ KORİDOR', ly: 120, lx: -60 },
-      { k: 'arrow', a: 'jak', b: [.88, .86], c: 'acc', bend: .08, at: .9, d: .4 },
-      { k: 'arrow', a: 'bat', b: [.88, .86], c: 'w', bend: -.1, at: 1.3, d: .35, dash: true }
+      { k: 'arrow', a: [.58, .64], b: [.40, .64], c: 'w', at: 0, d: .4, lab: 'BLOK KAYIYOR', ly: -60 },
+      { k: 'zone', pts: [[.74, .62], [.96, .62], [.96, .82], [.74, .82]], c: 'acc', at: .5, d: .35, lab: 'BOŞ KANAT', ly: -100 },
+      { k: 'arrow', a: 'sar', b: [.86, .72], c: 'acc', bend: -.15, at: 1.0, d: .45, dash: true, lab: 'ÇAPRAZ TOP', lx: 0, ly: -60 }
     ] } });
-Object.assign(M.scen[1], { side: 'a', kicker2: 'GALATASARAY', head: 'BATRAKOV ATAR, TORREIRA VURUR', result: 'GOL',
-  freeze: { at: 0.75, lead: 0, beats: 8, focus: ['bat', 'tor', 'abd'],
-    note: "GS, AEK'ye karşı Batrakov'un kornerinde Torreira'nın kafasıyla gol buldu (Yeniçağ). Eyüpspor son 10 maçta 24 gol yedi.",
+Object.assign(M.scen[1], { side: 'a', kicker2: 'GALATASARAY', head: '8 NUMARA ÇIKAR, BATRAKOV GİRER', result: 'BOŞ ADAM',
+  freeze: { at: 1.25, lead: 0, beats: 8, focus: ['bar', 'yao', 'bat', 'cos'],
+    note: "Dalcı: 8'ler kanatta ikili sıkıştırma yapıyor (İHA). 8 numara kanada çıktığında Batrakov'un oynadığı ara bölge boş kalıyor.",
     draw: [
-      { k: 'arrow', a: 'bat', b: [.58, .915], c: 'w', bend: -.15, at: 0, d: .45, dash: true, lab: 'KORNER', lx: 170, ly: 60 },
-      { k: 'circle', a: 'abd', r: 3.5, c: 'w', at: .5, d: .3, lab: 'PERDE', ly: -70, lx: -60 },
-      { k: 'arrow', a: 'tor', b: [.58, .915], c: 'acc', bend: .15, at: .9, d: .35, lab: 'ÖN DİREK', lx: 110, ly: 30 }
+      { k: 'arrow', a: [.64, .72], b: 'yao', c: 'w', at: 0, d: .35, lab: 'İKİLİ SIKIŞTIRMA', lx: 120, ly: -120 },
+      { k: 'circle', a: [.64, .72], r: 6, c: 'acc', at: .5, d: .35, lab: 'ARA BÖLGE', ly: 140, lx: -80 },
+      { k: 'arrow', a: 'bar', b: 'bat', c: 'acc', bend: .1, at: .95, d: .35, dash: true },
+      { k: 'arrow', a: 'den', b: [.58, .90], c: 'w', at: 1.3, d: .35 }
     ] } });
-Object.assign(M.scen[2], { side: 'h', kicker2: 'EYÜPSPOR', head: 'UZUN TOP, YUSUF BARASI', result: 'GOL',
-  freeze: { at: 0.7, lead: 0, beats: 8, focus: ['tas', 'yus', 'kaa', 'abd'],
-    note: "Davinson Sánchez sarı kart cezalısı (Habertürk). GS'nin yeni stoper ikilisi uzun topla sınanabilir.",
+Object.assign(M.scen[2], { side: 'h', kicker2: 'EYÜPSPOR', head: "SALLAI'NİN ARKASI", result: 'TEHLİKE',
+  freeze: { at: 1.1, lead: 0, beats: 8, focus: ['sad', 'met', 'sal', 'yus'],
+    note: "Sallai bir kanat oyuncusu olarak sağ bekte; hücuma çıktığında arkası boş kalabilir. GS, Rize'ye karşı öndeyken top kayıplarından 2 gol yedi.",
     draw: [
-      { k: 'circle', a: [.53, .26], r: 9, c: 'danger', at: 0, d: .35, lab: 'STOPERLERİN ARKASI', ly: -110, lx: -120 },
-      { k: 'arrow', a: 'yus', b: [.56, .22], c: 'danger', bend: .06, at: .5, d: .4 },
-      { k: 'arrow', a: 'tas', b: [.56, .22], c: 'w', bend: -.1, at: .95, d: .45, dash: true }
+      { k: 'circle', a: [.16, .32], r: 9, c: 'danger', at: 0, d: .35, lab: "SALLAI'NİN ARKASI", ly: 120, lx: 200 },
+      { k: 'arrow', a: 'met', b: [.16, .28], c: 'danger', bend: .06, at: .5, d: .4 },
+      { k: 'arrow', a: 'yus', b: [.46, .14], c: 'w', bend: .05, at: 1.0, d: .35 }
     ] } });
 
 // ---- Seslendirme (v3 sahne adları; görünen{okunan})
 M.vo = {
   cover: "Süper Lig'de on beşinci hafta: Eyüpspor, lider Galatasaray'ı ağırlıyor.",
-  hook: "Lider, sonuncunun kapısında. Ama beşli savunmanın bir açığı var, tam burada.",
+  hook: "Beşli savunma bir kanada kayarsa, karşı kanat bomboş kalır. Galatasaray'ın anahtarı bu.",
   table: "Galatasaray otuz beş puanla zirvede, Eyüpspor dört puanla son sırada.",
-  stat1: "Aradaki fark tam otuz bir puan.",
-  stat2: "Eyüpspor, son beş iç saha maçının hepsini kaybetti.",
-  stat3: "Galatasaray ise on maçtır yenilmiyor.",
-  shape: "Eyüpspor beşli savunmayla, Galatasaray dört iki üç birle. Sánchez{Sançez} cezalı, Osimhen{Osimen} yok.",
-  s1: "İlk senaryo sol kanat. Kanat bek Yunus'u içeri takip eder, Jakobs{Yakobs} arkaya bindirir ve Batrakov ceza sahası önünde vurur.",
-  s2: "İkinci senaryo duran top. Batrakov korneri açar, Abdülkerim perde yapar, Torreira{Toreyra} ön direkte kafayı vurur.",
-  s3: "Ama Eyüpspor'un da bir silahı var: uzun top. Yusuf Barası, Sánchez'siz{Sançezsiz} stoper ikilisinin arkasına koşar.",
-  verdict: "Benim tahminim iki sıfır Galatasaray. Ama Eyüpspor bir kontra bulursa iki bir biter.",
+  stat1: "Dalcı geldiğinden beri Eyüpspor sekiz maçta hiç kazanamadı.",
+  stat2: "Son on maçta sadece yedi gol attılar.",
+  stat3: "Ama Galatasaray son iki maçında öndeyken dört gol yedi.",
+  shape: "Eyüpspor beşli savunmayla, Galatasaray dört iki üç birle. Sánchez{Sançez} cezalı; Singo stopere, Sallai{Salay} sağ beke geçiyor.",
+  s1: "Galatasaray sağda yük bindirir, Eyüp'ün bütün bloğu o tarafa kayar. Sonra çapraz top: Barış Alper karşı kanatta yalnız.",
+  s2: "İkinci yol ara bölge. Eyüp'ün sekiz numarası kanatta ikili sıkıştırmaya çıkınca, Batrakov arkasındaki boşlukta topla buluşur.",
+  s3: "Eyüp'ün tek kapısı top kaybı. Sallai{Salay} öndeyken arkası boş kalır; Mete Demir oraya koşar, Barası ön direğe.",
+  verdict: "Benim tahminim üç sıfır Galatasaray. Ama erken gol gelmezse ve Galatasaray yine gevşerse, iki bir biter.",
   cta: "Sen ne diyorsun? Skorunu yorumlara yaz!"
 };

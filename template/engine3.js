@@ -164,15 +164,29 @@ function drawTele(cam, sim, simT, it, u) {
 // ---------- canlı taktik kare (donma desteğiyle) ----------
 const SIMS3 = {};
 function simFor(key, spec) { return SIMS3[key] || (SIMS3[key] = makeSim(Object.assign({}, spec, { zones: [], lines: [] }))); }
+// takım hatları (blok kayması): spec.bands = [[t0, t1, [pid...], 'acc'|'danger'|'w', etiket]] — oyuncularla birlikte kayan şerit
+function drawBands(cam, sim, simT) {
+  (sim.spec.bands || []).forEach(([t0, t1, pids, c, lab]) => {
+    const a = seg(simT, t0, t0 + .3) * (1 - seg(simT, t1, t1 + .3)); if (a <= 0) return;
+    const col = tcol3(c), P = pids.map(pid => sim.pos(pid, simT)).sort((u, v) => u[0] - v[0]);
+    const W3 = P.map(q => [(q[0] - .5) * 68, (q[1] - .5) * 105, .03]);
+    const mid = cam.pn(P[Math.floor(P.length / 2)][0], P[Math.floor(P.length / 2)][1]);
+    ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    polyPath(cam, W3); ctx.strokeStyle = rgba(col, .22); ctx.lineWidth = clamp(mid.s * 3.2, 14, 80); ctx.stroke();
+    polyPath(cam, W3); ctx.setLineDash([18, 12]); ctx.lineDashOffset = -simT * 40; ctx.strokeStyle = rgba(col, .9); ctx.lineWidth = 5; ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.stroke();
+    ctx.restore();
+    if (lab) { const L = P[0]; groundLabel(cam, L[0] + .02, L[1] + .045, lab, col, a); }
+  });
+}
 function drawPlay(sim, cam, simT, frozenK, focus) {
   if (frozenK > 0) {
     ctx.save(); ctx.filter = `saturate(${1 - .7 * frozenK}) brightness(${1 - .3 * frozenK}) contrast(${1 + .1 * frozenK})`;
-    drawPitch(cam, simT); drawSimFrame(sim, cam, simT); ctx.restore();
+    drawPitch(cam, simT); drawBands(cam, sim, simT); drawSimFrame(sim, cam, simT); ctx.restore();
     if (focus && focus.length) {   // odak oyuncular renkli kalır
       focus.forEach(pid => { const p = sim.pos(pid, simT); const tk = drawToken(cam, pid, p[0], p[1], { hl: 1, time: simT }); drawTag(tk, pid, true); });
     }
     ctx.fillStyle = `rgba(20,30,60,${.12 * frozenK})`; ctx.fillRect(0, 0, W, H);
-  } else { drawPitch(cam, simT); drawSimFrame(sim, cam, simT); }
+  } else { drawPitch(cam, simT); drawBands(cam, sim, simT); drawSimFrame(sim, cam, simT); }
 }
 const FZC = {};
 function frozenPlay(key, sim, cam, simT, fk, focus, zoom, ann) {
@@ -324,7 +338,7 @@ function shotShape(t, dur) {
   topShade(560, .92);
   headline(t, S.kicker || "MUHTEMEL 11'LER", S.head || `${L.formH.split('·')[1].trim()} – ${L.formA.split('·')[1].trim()}`, { y: 300, size: 96 });
   lowShade(1380, .9);
-  if (S.note) { const a = eout(seg(t, beats(8), beats(8) + .3)); ctx.save(); ctx.globalAlpha = a; wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, 1450 + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.82)')); ctx.restore(); }
+  if (S.note) { const a = eout(seg(t, beats(8), beats(8) + .3)); ctx.save(); ctx.globalAlpha = a; const ny = hasVO('shape') ? 1330 : 1450; if (hasVO('shape')) { ctx.fillStyle = 'rgba(4,6,10,.72)'; ctx.fillRect(40, ny - 34, W - 80, 132); } wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, ny + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.86)')); ctx.restore(); }
   matchTag(t);
 }
 
