@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Baloo;font-weight:800;src:url(node_modules/@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// MEĞER marka: logo (Ğ-surat) + 2 sn giriş animasyonu
+const C=document.getElementById('c'),X=C.getContext('2d');
+const B={yel:'#FFD23F',ink:'#141414',red:'#EE4266',cream:'#FFF4D6',blu:'#3A86FF',grn:'#3BCEAC'};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),eo=t=>1-Math.pow(1-cl(t),3),ei=t=>Math.pow(cl(t),3);
+const back=t=>{t=cl(t);const s=1.9;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function setSize(w,h){C.width=w;C.height=h}
+// Ğ surat: G harfi + kaş (ğ'nin şapkası) + tek göz. raise: 0..1 kaş kalkışı, look: göz bebeği
+function gface(x,y,size,raise=0,look=0,col=B.ink){X.save();X.translate(x,y);
+ X.font=`800 ${size}px Baloo`;X.textAlign='center';X.textBaseline='alphabetic';X.fillStyle=col;
+ X.fillText('G',0,size*.36);
+ // göz: G'nin içinde
+ const er=size*.07,ex=-size*.175,ey=size*.01;X.fillStyle='#fff';X.strokeStyle=col;X.lineWidth=size*.028;
+ X.beginPath();X.ellipse(ex,ey,er,er*1.12,0,0,7);X.fill();X.stroke();
+ X.fillStyle=col;X.beginPath();X.arc(ex+er*.35+look*er*.25,ey+er*.1,er*.48,0,7);X.fill();
+ X.fillStyle='#fff';X.beginPath();X.arc(ex+er*.5+look*er*.25,ey-er*.12,er*.16,0,7);X.fill();
+ // kaş = breve (ğ şapkası), bir ucu kalkıyor
+ X.save();X.translate(-size*.02,-size*.36-raise*size*.05);X.rotate(-raise*.18);X.strokeStyle=col;X.lineCap='round';X.lineWidth=size*.075;
+ X.beginPath();X.moveTo(-size*.17,-size*.02);X.quadraticCurveTo(0,size*.07,size*.17,-size*.02-raise*size*.04);X.stroke();X.restore();
+ X.restore()}
+function wordmark(x,y,size,raise,look,col=B.ink){X.save();X.font=`800 ${size}px Baloo`;X.textBaseline='alphabetic';X.fillStyle=col;
+ const wME=X.measureText('ME').width,wG=X.measureText('G').width,wER=X.measureText('ER').width,gap=size*.0;
+ const tot=wME+wG+wER;let cx=x-tot/2;X.textAlign='left';X.fillText('ME',cx,y+size*.36);cx+=wME;gface(cx+wG/2,y,size,raise,look,col);cx+=wG;X.fillText('ER',cx,y+size*.36);X.restore()}
+// ikonlar (düz, kalın çizgi)
+function ic(k,x,y,s,rot){X.save();X.translate(x,y);X.rotate(rot);X.scale(s,s);X.lineWidth=7;X.strokeStyle=B.ink;X.lineJoin='round';X.lineCap='round';
+ if(k==='top'){X.fillStyle='#fff';X.beginPath();X.arc(0,0,44,0,7);X.fill();X.stroke();X.fillStyle=B.ink;X.beginPath();for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;X.lineTo(Math.cos(a)*17,Math.sin(a)*17)}X.fill()}
+ if(k==='firca'){X.fillStyle='#b5651d';X.beginPath();X.rect(-8,-50,16,62);X.fill();X.stroke();X.fillStyle='#ccc';X.fillRect(-11,10,22,14);X.strokeRect(-11,10,22,14);X.fillStyle=B.red;X.beginPath();X.moveTo(-11,24);X.quadraticCurveTo(0,62,11,24);X.fill();X.stroke()}
+ if(k==='atom'){X.strokeStyle=B.blu;X.lineWidth=6;for(let i=0;i<3;i++){X.beginPath();X.ellipse(0,0,48,18,i*Math.PI/3,0,7);X.stroke()}X.fillStyle=B.red;X.beginPath();X.arc(0,0,9,0,7);X.fill()}
+ if(k==='mikrofon'){X.fillStyle='#555';X.beginPath();X.roundRect(-18,-50,36,56,18);X.fill();X.stroke();X.beginPath();X.arc(0,0,28,0,Math.PI);X.stroke();X.beginPath();X.moveTo(0,28);X.lineTo(0,46);X.moveTo(-18,46);X.lineTo(18,46);X.stroke()}
+ if(k==='cay'){X.fillStyle='rgba(255,255,255,.6)';X.beginPath();X.moveTo(-22,-42);X.lineTo(22,-42);X.quadraticCurveTo(10,-8,16,30);X.lineTo(-16,30);X.quadraticCurveTo(-10,-8,-22,-42);X.fill();X.stroke();
+  X.fillStyle='#c0392b';X.beginPath();X.moveTo(-18,-30);X.lineTo(18,-30);X.quadraticCurveTo(8,-6,14,26);X.lineTo(-14,26);X.quadraticCurveTo(-8,-6,-18,-30);X.fill();X.fillStyle='#fff';X.beginPath();X.ellipse(0,40,34,8,0,0,7);X.fill();X.stroke()}
+ if(k==='ev'){X.fillStyle=B.cream;X.beginPath();X.moveTo(-40,-6);X.lineTo(0,-46);X.lineTo(40,-6);X.lineTo(40,40);X.lineTo(-40,40);X.closePath();X.fill();X.stroke();X.fillStyle=B.red;X.beginPath();X.moveTo(-50,-2);X.lineTo(0,-52);X.lineTo(50,-2);X.lineTo(40,-2);X.lineTo(0,-40);X.lineTo(-40,-2);X.closePath();X.fill();X.stroke();X.fillStyle='#6b4f3a';X.fillRect(-10,12,20,28);X.strokeRect(-10,12,20,28)}
+ X.restore()}
+function halftone(w,h,col){X.fillStyle=col;for(let y=0;y<h;y+=36)for(let x=(y/36%2)*18;x<w;x+=36){X.beginPath();X.arc(x,y,3.2,0,7);X.fill()}}
+// profil fotoğrafı (kare)
+window.profile=()=>{setSize(1080,1080);X.fillStyle=B.yel;X.fillRect(0,0,1080,1080);halftone(1080,1080,'rgba(0,0,0,.06)');gface(540,610,760,1,.4)};
+// giriş: 2.0 sn, 1080x1920
+const K=['top','firca','atom','mikrofon','cay','ev'];
+window.sting=t=>{setSize(1080,1920);X.fillStyle=B.yel;X.fillRect(0,0,1080,1920);halftone(1080,1920,'rgba(0,0,0,.06)');
+ const cx=540,cy=900;
+ // ışın patlaması (wordmark sonrası)
+ if(t>1.25){const k=eo((t-1.25)/.35);X.save();X.translate(cx,cy);X.rotate(t*.4);X.fillStyle='rgba(255,255,255,.45)';for(let i=0;i<16;i++){X.beginPath();X.moveTo(0,0);X.arc(0,0,1400*k,i*Math.PI/8,i*Math.PI/8+Math.PI/16);X.fill()}X.restore()}
+ // çember + dönen ikonlar
+ if(t<1.32){const conv=ei((t-.85)/.45);const R=330*(1-conv);const spin=t*3.2+ei(t/1.3)*6;const appear=eo(t/.25);
+  X.save();X.globalAlpha=1-conv;X.strokeStyle=B.ink;X.lineWidth=10;X.setLineDash([26,22]);X.lineDashOffset=-t*200;X.beginPath();X.arc(cx,cy,R*appear+1,0,7);X.stroke();X.restore();
+  K.forEach((k,i)=>{const a=spin+i*Math.PI*2/6;ic(k,cx+Math.cos(a)*R*appear,cy+Math.sin(a)*R*appear,1.6*(1-conv*.8)*back(t/.3),Math.sin(t*6+i)*.25)})}
+ // flaş
+ if(t>1.28&&t<1.45){X.fillStyle=`rgba(255,255,255,${.8*(1-(t-1.28)/.17)})`;X.fillRect(0,0,1080,1920)}
+ // wordmark
+ if(t>=1.28){const s=back((t-1.28)/.3);const raise=t>1.6?Math.sin(Math.min(1,(t-1.6)/.18)*Math.PI/2):0;
+  X.save();X.translate(cx,cy);X.scale(s,s);wordmark(0,0,320,raise,t>1.6?.6:0);X.restore();
+  if(t>1.55){X.save();X.globalAlpha=cl((t-1.55)/.2);X.font='800 54px Baloo';X.textAlign='center';X.fillStyle=B.ink;X.fillText('bildiğin hikâyenin bilmediğin tarafı',cx,cy+300);X.restore()}}
+};
+</script></body></html>
