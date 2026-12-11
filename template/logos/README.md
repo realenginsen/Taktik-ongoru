@@ -9,3 +9,4 @@ Listede olmayan rakip (ör. 4 büyüklerin Avrupa rakibi) için kod: kısa ad k�
 
 ## Eklenen armalar (10.12.2026)
 Hesap sahibinin gönderdiği 2026-27 Süper Lig görselinden kesildi: 18 kulüp + lig_sl (Trendyol Süper Lig). Kaynak görsel: voice dışı, bkz. commit.
+Avrupa (11.12.2026, hesap sahibinin görselinden): rma, bar, atm, bay, ars, che, liv, mun, mci, int, mil, juv, bvb, psg.

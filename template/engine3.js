@@ -317,28 +317,42 @@ function shotStat(i) {
 
 // 3) 2B DİZİLİŞ + EKSİKLER (yukarıdan tahta)
 function shotShape(t, dur) {
-  const L = M.lineup, S = RL.shape || {};
-  const cam = makeCam({ x: .5, y: .5, dist: 150 - 6 * eio(seg(t, 0, dur)), el: 84, yaw: 0, F: 1420, oy: 0 });
+  const L = M.lineup, S = RL.shape || {}, G = S.inGame, T1 = G ? (G.at ?? beats(9)) : 1e9;
+  const k2 = G ? eio(seg(t, T1 - .2, T1 + 1.8)) : 0;          // maç içi yerleşime geçiş (kamera eğilir, oyuncular kayar)
+  const cam = makeCam({ x: .5, y: lerp(.5, G && G.camY || .56, k2), dist: lerp(150 - 6 * eio(seg(t, 0, T1)), G && G.dist || 112, k2), el: lerp(84, G && G.el || 58, k2), yaw: 0, F: 1420, oy: lerp(0, 40, k2) });
   drawPitch(cam, t);
-  const sim = simFor('_shape', { base: L.kickoff, moves: [], ball: [[0, [.5, .5]]] });
+  const sim = G ? simFor('_shape_ig', { base: L.kickoff, moves: Object.entries(G.pos).map(([pid, q]) => [T1, T1 + 1.8, pid, q]), ball: [[0, [.5, .5]]],
+      bands: (G.bands || []).map(b => [T1 + 1.7, 999, ...b]) })
+    : simFor('_shape', { base: L.kickoff, moves: [], ball: [[0, [.5, .5]]] });
+  if (G) drawBands(cam, sim, t);
   const ids = Object.keys(L.kickoff);
   const appear = pid => { const own = ids.filter(p => side(p) === side(pid)); return (side(pid) === 'a' ? BEAT : beats(3)) + own.indexOf(pid) * .07; };
   MINTAG = 20;
-  drawSimFrame(sim, cam, 0, { noBall: true, big: 1.6, alphaOf: pid => seg(t, appear(pid), appear(pid) + .12),
+  drawSimFrame(sim, cam, G ? t : 0, { noBall: true, big: lerp(1.6, 1.15, k2), alphaOf: pid => seg(t, appear(pid), appear(pid) + .12),
     dropZ: pid => { const k = seg(t, appear(pid), appear(pid) + .25); return (1 - eback(k)) * 8 + (k <= 0 ? 40 : 0); } });
   MINTAG = 15;
   // eksikler: kırmızı kesikli halka + el yazısı
-  (S.missing || []).forEach((m, i) => {
+  const fadeA = 1 - seg(t, T1 - .4, T1);
+  if (fadeA > 0) (S.missing || []).forEach((m, i) => {
     const t0 = beats(6) + i * BEAT; if (t < t0) return;
+    ctx.save(); ctx.globalAlpha = fadeA;
     const p = sim.pos(m.pid, 0);
     drawTele(cam, sim, 0, { k: 'circle', a: p, r: 5.5, c: 'danger', d: .4 }, t - t0);
     const q = cam.pn(p[0], p[1], 0), a = seg(t, t0 + .2, t0 + .35);
-    if (a > 0) { ctx.save(); ctx.globalAlpha = a; markText(m.lab, q.x + (m.lx || 0), q.y + (m.ly ?? 92), 54, DANGER, m.rot ?? -.06); ctx.restore(); }
+    if (a > 0) { ctx.save(); ctx.globalAlpha *= a; markText(m.lab, q.x + (m.lx || 0), q.y + (m.ly ?? 92), 54, DANGER, m.rot ?? -.06); ctx.restore(); }
+    ctx.restore();
   });
+  if (G && t > T1 + 1.6) {   // maç içi çizimler + iki savunma arası mesafe (otomatik hesap)
+    const u = t - (T1 + 1.6);
+    if (G.measure) { const yA = G.measure.a.reduce((s2, p) => s2 + G.pos[p][1], 0) / G.measure.a.length, yH = G.measure.h.reduce((s2, p) => s2 + G.pos[p][1], 0) / G.measure.h.length;
+      drawTele(cam, sim, t, { k: 'measure', a: [G.measure.x ?? .06, yA], b: [G.measure.x ?? .06, yH], c: 'acc', at: .2, d: .5, lab: G.measure.lab || 'SAVUNMALAR ARASI {m} M', lx: G.measure.lx ?? 150, ly: G.measure.ly ?? 0, rot: -.04, ls: 50 }, u); }
+    (G.draw || []).forEach(it => drawTele(cam, sim, t, it, u));
+  }
   topShade(560, .92);
-  headline(t, S.kicker || "MUHTEMEL 11'LER", S.head || `${L.formH.split('·')[1].trim()} – ${L.formA.split('·')[1].trim()}`, { y: 300, size: 96 });
+  if (k2 < .5) { ctx.save(); ctx.globalAlpha = 1 - seg(t, T1 - .3, T1); headline(t, S.kicker || "MUHTEMEL 11'LER", S.head || `${L.formH.split('·')[1].trim()} – ${L.formA.split('·')[1].trim()}`, { y: 300, size: 96 }); ctx.restore(); }
+  else headline(t - T1, G.kicker || 'MAÇ İÇİ YERLEŞİM', G.head || 'SAHADA NASIL DURURLAR?', { y: 300, size: 96 });
   lowShade(1380, .9);
-  if (S.note) { const a = eout(seg(t, beats(8), beats(8) + .3)); ctx.save(); ctx.globalAlpha = a; const ny = hasVO('shape') ? 1330 : 1450; if (hasVO('shape')) { ctx.fillStyle = 'rgba(4,6,10,.72)'; ctx.fillRect(40, ny - 34, W - 80, 132); } wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, ny + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.86)')); ctx.restore(); }
+  if (S.note) { const a = eout(seg(t, beats(8), beats(8) + .3)) * (G ? 1 - seg(t, T1 - .4, T1) : 1); ctx.save(); ctx.globalAlpha = a; const ny = hasVO('shape') ? 1330 : 1450; if (hasVO('shape')) { ctx.fillStyle = 'rgba(4,6,10,.72)'; ctx.fillRect(40, ny - 34, W - 80, 132); } wrapLines(S.note, `500 30px ${BODY}`, 940).slice(0, 3).forEach((l, i) => text(l, 64, ny + i * 40, `500 30px ${BODY}`, 'rgba(242,245,248,.86)')); ctx.restore(); }
   matchTag(t);
 }
 
@@ -488,7 +502,7 @@ function shotCTA(t, dur) {
 const voNeed = nm => hasVO(nm) ? VO_LEAD + VOS[nm].dur + .55 : 0;
 const vbeats = (nm, base) => Math.max(base, Math.ceil(voNeed(nm) / BEAT - 1e-6));
 if (VOS) {
-  if (voNeed('hook') > beats(RL.hook.beats || 12)) RL.hook.beats = vbeats('hook', RL.hook.beats || 12);
+  if (RL.hook && voNeed('hook') > beats(RL.hook.beats || 12)) RL.hook.beats = vbeats('hook', RL.hook.beats || 12);
   M.scen.forEach((sp, i) => { if (!sp.freeze) return; const nm = 's' + (i + 1), T = scenTiming(sp);
     if (voNeed(nm) > T.dur) sp.freeze.beats = (sp.freeze.beats || 8) + Math.ceil((voNeed(nm) - T.dur) / BEAT - 1e-6); });
 }
@@ -496,7 +510,7 @@ const SUBY = { cover: 1590, hook: 1520, verdict: 1520 };
 // ---------- kurgu listesi ----------
 const SC3 = [];
 SC3.push({ name: 'cover', dur: beats(vbeats('cover', 8)), draw: shotCover });
-SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 12), draw: shotHook });
+if (RL.hook && RL.hook.keep) SC3.push({ name: 'hook', dur: beats(RL.hook.beats || 12), draw: shotHook });   // açılış senaryoyu tekrar ettiği için varsayılan kapalı (hesap sahibinin isteği)
 if (RL.table) SC3.push({ name: 'table', dur: beats(vbeats('table', RL.table.beats || 11)), draw: shotTable });
 (RL.stats || []).forEach((s, i) => SC3.push({ name: 'stat' + (i + 1), dur: beats(vbeats('stat' + (i + 1), s.beats || 7)), draw: shotStat(i) }));
 SC3.push({ name: 'shape', dur: beats(vbeats('shape', (RL.shape && RL.shape.beats) || 13)), draw: shotShape });

@@ -119,7 +119,23 @@ M.reel = {
   shape: {
     kicker: "OLASI 11'LER", head: 'BEŞLİ SAVUNMA KARŞISINDA 4-2-3-1',
     missing: [{ pid: 'sin', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }],
-    note: "Muhtemel 11'ler henüz açıklanmadı. GS 11'i tahminimizdir: Sallai sağ bek, Singo stoper, Eren sol bek, Sara orta saha, Barış solda, Deniz forvet. Eyüp'te son maç kadrosu; Pintor cezalı."
+    note: "Muhtemel 11'ler henüz açıklanmadı. GS 11'i tahminimizdir: Sallai sağ bek, Singo stoper, Eren sol bek, Sara orta saha, Barış solda, Deniz forvet. Eyüp'te son maç kadrosu; Pintor cezalı.",
+    // maç içi tahmini yerleşim: GS savunma çizgisi orta sahada, Torreira stoperlerin arasında, bekler kanatta, Yunus–Barış içeride; Eyüp 5-3-1-1 geride
+    inGame: {
+      at: (10 * 60 / 124), kicker: 'MAÇ İÇİ YERLEŞİM', head: 'TEK KALEYE YAKIN BİR OYUN', camY: .62, dist: 118, el: 56,
+      pos: {
+        ugu: [.5, .17], sin: [.34, .40], tor: [.50, .37], abd: [.66, .40], sal: [.10, .64], ere: [.90, .64],
+        sar: [.58, .58], bat: [.45, .63], yun: [.36, .75], bar: [.64, .75], den: [.50, .80],
+        emr: [.5, .97], met: [.14, .86], any: [.32, .89], yig: [.5, .90], jul: [.68, .89], cos: [.86, .86],
+        ham: [.34, .80], tas: [.5, .81], yao: [.66, .80], sad: [.46, .70], yus: [.54, .59]
+      },
+      bands: [[['sin', 'tor', 'abd'], 'w', 'ÜÇLÜ KURULUM'], [['met', 'any', 'yig', 'jul', 'cos'], 'danger', '5-3-1-1'], [['ham', 'tas', 'yao'], 'danger']],
+      measure: { a: ['sin', 'tor', 'abd'], h: ['any', 'yig', 'jul'], x: .97, lab: 'SAVUNMALAR ARASI {m} M', lx: -170, ly: -230 },
+      draw: [
+        { k: 'arrow', a: [.16, .52], b: [.10, .62], c: 'acc', at: .6, d: .3, lab: 'BEK KANATTA', lx: 60, ly: 90 },
+        { k: 'arrow', a: [.24, .72], b: [.35, .75], c: 'acc', at: 1.0, d: .3, lab: 'İÇERİ KAYAR', lx: -20, ly: 60 }
+      ]
+    }
   },
   verdictHead: 'GALATASARAY KAZANIR',
   altShort: "Erken gol gelmez ve GS öndeyken yine gevşerse, Eyüp'ün kontrası skoru 1-2'ye taşır."
@@ -153,12 +169,11 @@ Object.assign(M.scen[2], { side: 'h', kicker2: 'EYÜPSPOR', head: "SALLAI'NİN A
 // ---- Seslendirme (v3 sahne adları; görünen{okunan})
 M.vo = {
   cover: "Süper Lig'de on beşinci hafta: Eyüpspor, lider Galatasaray'ı ağırlıyor.",
-  hook: "Beşli savunma bir kanada kayarsa, karşı kanat bomboş kalır. Galatasaray'ın anahtarı bu.",
   table: "Galatasaray otuz beş puanla zirvede, Eyüpspor dört puanla son sırada.",
   stat1: "Dalcı geldiğinden beri Eyüpspor sekiz maçta hiç kazanamadı.",
   stat2: "Son on maçta sadece yedi gol attılar.",
   stat3: "Ama Galatasaray son iki maçında öndeyken dört gol yedi.",
-  shape: "Eyüpspor beşli savunmayla, Galatasaray dört iki üç birle. Sánchez{Sançez} cezalı; Singo stopere, Sallai{Salay} sağ beke geçiyor.",
+  shape: "Kâğıt üstünde dört iki üç bir; Sánchez{Sançez} cezalı, Osimhen{Osimen} yok. Ama sahada Galatasaray savunma çizgisini orta sahaya taşır: Torreira{Toreyra} stoperlerin arasına düşer, Sallai{Salay} ve Eren kanada çıkar, Yunus ile Barış içeri kayar. Eyüpspor ise beş üç bir bire yaslanır.",
   s1: "Galatasaray sağda yük bindirir, Eyüp'ün bütün bloğu o tarafa kayar. Sonra çapraz top: Barış Alper karşı kanatta yalnız.",
   s2: "İkinci yol ara bölge. Eyüp'ün sekiz numarası kanatta ikili sıkıştırmaya çıkınca, Batrakov arkasındaki boşlukta topla buluşur.",
   s3: "Eyüp'ün tek kapısı top kaybı. Sallai{Salay} öndeyken arkası boş kalır; Mete Demir oraya koşar, Barası ön direğe.",

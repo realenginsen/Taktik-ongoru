@@ -44,6 +44,16 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 - Ses referansları `../voice/config.json` → `refs` (enerjik, merak, analiz, gerilim, heyecan, tahmin, kapanis ...). Sahne→duygu eşlemesi voice.py MOOD_DEFAULT;
   maça özel değiştirmek için `M.voMood = { s2: 'heyecan' }`.
 
+### v3 ekleri (11.12.2026, hesap sahibinin istekleri)
+- Açılış (hook) sahnesi varsayılan KAPALI: senaryoyu tekrar ettiği için kaldırıldı. Açmak için `RL.hook.keep = true`.
+- Maç içi yerleşim: `RL.shape.inGame = { at, kicker, head, camY, dist, el, pos: {pid:[x,y]}, bands: [[[pid..], renk, etiket]], measure: { a:[pid..], h:[pid..], x, lab:'SAVUNMALAR ARASI {m} M', lx, ly }, draw: [...] }`.
+  Kadrolar verildikten sonra aynı sahada oyuncular o maçta ağırlıklı oynayacakları yerlere kayar, kamera eğilir; iki savunma çizgisi arası otomatik ölçülür.
+  Her maç farklıdır (geniş alanda oynanan maç / tek kale). Anlatımda (M.vo.shape) önce kadro, sonra maç içi yerleşim anlatılır.
+- Blok kayması: senaryolarda `bands: [[t0, t1, [pid..], 'acc'|'danger'|'w', etiket]]` takım hatlarını oyuncularla birlikte kayan şerit olarak çizer.
+- Gol canlandırma yapma; varyasyonlar mekanizma gösterir. `result` için "GOL" yerine durumu anlatan ifade (BOŞ KANAT, BOŞ ADAM, TEHLİKE).
+- Armalar: logos/ içinde Süper Lig 18 kulüp + lig_sl ve Avrupa büyükleri (rma, bar, atm, bay, ars, che, liv, mun, mci, int, mil, juv, bvb, psg); hesap sahibinin gönderdiği görsellerden kesildi.
+- Örnek tam maç dosyası: matches/eyp_gs.js.
+
 ### M.reel şeması (v3)
 - `tag` (üst etiket), `handle`, `cover {top, sub}`
 - `hook {scen, t0, freezeAt (vuruş katı, ör. 6*60/124), beats, every, lines[3] (son satır vurgu rengi), cam[[t,{x,y,dist,el,yaw}]], focus[pid], draw[]}`
