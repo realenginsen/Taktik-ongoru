@@ -506,6 +506,8 @@ if (VOS) {
   M.scen.forEach((sp, i) => { if (!sp.freeze) return; const nm = 's' + (i + 1), T = scenTiming(sp);
     if (voNeed(nm) > T.dur) sp.freeze.beats = (sp.freeze.beats || 8) + Math.ceil((voNeed(nm) - T.dur) / BEAT - 1e-6); });
 }
+// freeze.pad: anlatımdan sonra dondurulmuş çizimi izleme payı (vuruş); taktik sahneleri yavaşlatır
+M.scen.forEach(sp => { if (sp.freeze && sp.freeze.pad) sp.freeze.beats = (sp.freeze.beats || 8) + sp.freeze.pad; });
 const SUBY = { cover: 1590, hook: 1520, verdict: 1520 };
 // ---------- kurgu listesi ----------
 const SC3 = [];

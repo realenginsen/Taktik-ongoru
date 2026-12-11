@@ -94,6 +94,7 @@ M.scen.push({
 
 // ================= v3 reels kurgusu =================
 M.reel = {
+  speed: .55, teleSlow: 2.2,   // saha içi anlatım yavaş ve anlaşılır (hesap sahibinin isteği, 11.12)
   tag: 'SÜPER LİG · 15. HAFTA · 12 ARALIK 19:00',
   handle: '@demiralpgoals',
   cover: { top: 'SÜPER LİG', sub: '15. HAFTA' },
@@ -117,6 +118,7 @@ M.reel = {
     { big: '4', kick: 'GS · ÖNDEYKEN YEDİĞİ GOL', line: "GS son iki maçında öndeyken 4 gol yedi: Rize'ye 2, AEK'ye 2.", src: 'Kaynak: Doğayı Dinle, Yeniçağ', side: 'a' }
   ],
   shape: {
+    beats: 32,   // anlatım + yerleşimi izleme payı
     kicker: "OLASI 11'LER", head: 'BEŞLİ SAVUNMA KARŞISINDA 4-2-3-1',
     missing: [{ pid: 'sin', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }],
     note: "Muhtemel 11'ler henüz açıklanmadı. GS 11'i tahminimizdir: Sallai sağ bek, Singo stoper, Eren sol bek, Sara orta saha, Barış solda, Deniz forvet. Eyüp'te son maç kadrosu; Pintor cezalı.",
@@ -141,7 +143,7 @@ M.reel = {
   altShort: "Erken gol gelmez ve GS öndeyken yine gevşerse, Eyüp'ün kontrası skoru 1-2'ye taşır."
 };
 Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'BİR KANADA KAY, KARŞIDAN VUR', result: 'BOŞ KANAT',
-  freeze: { at: 1.3, lead: 0, beats: 8, focus: ['sar', 'bar', 'cos', 'yun'],
+  freeze: { at: 1.3, lead: 0, beats: 8, pad: 4, focus: ['sar', 'bar', 'cos', 'yun'],
     note: "Dalcı'nın planında bek kanatçıyı takip ediyor, 8'ler o kanatta ikili sıkıştırıyor (İHA). Bütün blok bir kanada kayınca karşı kanat boşalıyor.",
     draw: [
       { k: 'arrow', a: [.58, .64], b: [.40, .64], c: 'w', at: 0, d: .4, lab: 'BLOK KAYIYOR', ly: -60 },
@@ -149,7 +151,7 @@ Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'BİR KANADA
       { k: 'arrow', a: 'sar', b: [.86, .72], c: 'acc', bend: -.15, at: 1.0, d: .45, dash: true, lab: 'ÇAPRAZ TOP', lx: 0, ly: -60 }
     ] } });
 Object.assign(M.scen[1], { side: 'a', kicker2: 'GALATASARAY', head: '8 NUMARA ÇIKAR, BATRAKOV GİRER', result: 'BOŞ ADAM',
-  freeze: { at: 1.25, lead: 0, beats: 8, focus: ['bar', 'yao', 'bat', 'cos'],
+  freeze: { at: 1.25, lead: 0, beats: 8, pad: 6, focus: ['bar', 'yao', 'bat', 'cos'],
     note: "Dalcı: 8'ler kanatta ikili sıkıştırma yapıyor (İHA). 8 numara kanada çıktığında Batrakov'un oynadığı ara bölge boş kalıyor.",
     draw: [
       { k: 'arrow', a: [.64, .72], b: 'yao', c: 'w', at: 0, d: .35, lab: 'İKİLİ SIKIŞTIRMA', lx: 120, ly: -120 },
@@ -158,7 +160,7 @@ Object.assign(M.scen[1], { side: 'a', kicker2: 'GALATASARAY', head: '8 NUMARA Ç
       { k: 'arrow', a: 'den', b: [.58, .90], c: 'w', at: 1.3, d: .35 }
     ] } });
 Object.assign(M.scen[2], { side: 'h', kicker2: 'EYÜPSPOR', head: "SALLAI'NİN ARKASI", result: 'TEHLİKE',
-  freeze: { at: 1.1, lead: 0, beats: 8, focus: ['sad', 'met', 'sal', 'yus'],
+  freeze: { at: 1.1, lead: 0, beats: 8, pad: 4, focus: ['sad', 'met', 'sal', 'yus'],
     note: "Sallai bir kanat oyuncusu olarak sağ bekte; hücuma çıktığında arkası boş kalabilir. GS, Rize'ye karşı öndeyken top kayıplarından 2 gol yedi.",
     draw: [
       { k: 'circle', a: [.16, .32], r: 9, c: 'danger', at: 0, d: .35, lab: "SALLAI'NİN ARKASI", ly: 120, lx: 200 },
@@ -174,9 +176,9 @@ M.vo = {
   stat2: "Son on maçta sadece yedi gol attılar.",
   stat3: "Ama Galatasaray son iki maçında öndeyken dört gol yedi.",
   shape: "Kâğıt üstünde dört iki üç bir; Sánchez{Sançez} cezalı, Osimhen{Osimen} yok. Ama sahada Galatasaray savunma çizgisini orta sahaya taşır: Torreira{Toreyra} stoperlerin arasına düşer, Sallai{Salay} ve Eren kanada çıkar, Yunus ile Barış içeri kayar. Eyüpspor ise beş üç bir bire yaslanır.",
-  s1: "Galatasaray sağda yük bindirir, Eyüp'ün bütün bloğu o tarafa kayar. Sonra çapraz top: Barış Alper karşı kanatta yalnız.",
-  s2: "İkinci yol ara bölge. Eyüp'ün sekiz numarası kanatta ikili sıkıştırmaya çıkınca, Batrakov arkasındaki boşlukta topla buluşur.",
-  s3: "Eyüp'ün tek kapısı top kaybı. Sallai{Salay} öndeyken arkası boş kalır; Mete Demir oraya koşar, Barası ön direğe.",
+  s1: "Birinci yol blok kayması. Galatasaray sağ tarafa yüklenir; Eyüp'ün bekleri ve sekizleri topun olduğu kanada kayar. Bütün blok o tarafa geçince karşı kanat boşalır. Sara'nın çapraz topuyla Barış Alper sol kanatta tek başına kalır.",
+  s2: "İkinci yol ara bölge. Eyüp'ün sekiz numarası kanatta ikili sıkıştırmaya çıktığında, arkasında bir boşluk açılır. Batrakov tam o boşlukta topla buluşur ve yüzünü kaleye döner.",
+  s3: "Eyüpspor'un yolu ise top kaybı. Sallai{Salay} hücuma çıktığında sağ bekin arkası boş kalır. Eyüp topu kazanırsa Mete Demir o boşluğa koşar, Barası ön direğe gider.",
   verdict: "Benim tahminim üç sıfır Galatasaray. Ama erken gol gelmezse ve Galatasaray yine gevşerse, iki bir biter.",
   cta: "Sen ne diyorsun? Skorunu yorumlara yaz!"
 };

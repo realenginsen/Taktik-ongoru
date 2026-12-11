@@ -54,6 +54,8 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 - Armalar: logos/ içinde Süper Lig 18 kulüp + lig_sl ve Avrupa büyükleri (rma, bar, atm, bay, ars, che, liv, mun, mci, int, mil, juv, bvb, psg); hesap sahibinin gönderdiği görsellerden kesildi.
 - Örnek tam maç dosyası: matches/eyp_gs.js.
 
+- TEMPO (hesap sahibi 11.12: "taktik anlatımı yavaşlat, 90 sn'ye kadar çık, ek süreyi saha içine ver"): `M.reel.speed: .55` (oyun ağır çekim), `teleSlow: 2.2` (çizimler yavaş), `shape.beats: 32`, her senaryoda `freeze.pad: 4–6` (anlatımdan sonra donmuş çizimi izleme payı, vuruş). Senaryo anlatımı 3–4 cümle: mekanizma → boşluk → kim kullanır. Taktik sahnelerde `VO_SPEED=0.94` ile üret. Hedef toplam 80–90 sn (eyp_gs.js: 88 sn).
+
 ### M.reel şeması (v3)
 - `tag` (üst etiket), `handle`, `cover {top, sub}`
 - `hook {scen, t0, freezeAt (vuruş katı, ör. 6*60/124), beats, every, lines[3] (son satır vurgu rengi), cam[[t,{x,y,dist,el,yaw}]], focus[pid], draw[]}`
