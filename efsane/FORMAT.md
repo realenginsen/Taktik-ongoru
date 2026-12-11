@@ -1,4 +1,4 @@
-# MEĞER (meger.tv) — FORMAT STANDARDI v1 (taslak, el sıkışma bekliyor · 11 Ara 2026)
+# MEĞER (meger.tv) — FORMAT STANDARDI v1 (11 Ara 2026 · kararlar işlendi, ilk bölümün onayıyla kesinleşir)
 Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin onayıyla, bu belgeye yazılarak yapılır.
 
 ## 1. Kimlik
@@ -10,7 +10,7 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 ## 2. Süre ve yapı (toplam 1:59–2:00)
 | Bölüm | Süre | Not |
 |---|---|---|
-| MEĞER girişi | 2 sn | sabit animasyon + "dın!" |
+| MEĞER girişi | 2 sn | sabit animasyon + "dın!"; anlatım girişin son 0,5 sn'sinde başlar |
 | Kanca | ilk 3–8 sn | "X deyince aklına ne geliyor?" ya da en absürt iddia; başlık kartı kancadan SONRA |
 | İsim kartı | 1–1,5 sn | isim + lakap |
 | Hikâye | ~95–100 sn | 8–12 sn'de bir yeni "olamaz" anı; ortada açık döngü ("en güzeli X'te, sabret") |
@@ -18,9 +18,10 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 | MEĞER bitişi | 1,5 sn | son sahnenin üstünde: Ğ-surat kaş kaldırır + "dın!" + "MEĞER…" + yorum çağrısı (ayrı kart YOK) |
 
 ## 3. Ekran düzeni (1080x1920, Instagram güvenli alanları)
-- Sol üst köşe: küçük yuvarlak Ğ-surat logo (~96 px) + "meger.tv" — her karede, girişte ve bitişte hariç
+- Sol üst köşe: küçük yuvarlak Ğ-surat logo (~108 px, y≈232) + "meger.tv" — her karede, girişte ve bitişte hariç
+- Sahne çizimi %85 ölçekle, 125 px aşağı kaydırılmış çizilir (tl.json safe/safeY) ki logo ve altyazıyla çakışmasın
 - Sağ üst: kaynak rozeti (KENDİ ANLATIMI / RİVAYET) gerektiğinde
-- Altyazı: y ≈ 1280–1460 arası (Instagram alt %22'yi kullanıcı adı ve açıklamayla kapatır), en fazla 2 satır, aktif satır sarı
+- Altyazı: y ≈ 1396–1530 arası (capY 1440) (Instagram alt %22'yi kullanıcı adı ve açıklamayla kapatır), en fazla 2 satır, aktif satır sarı
 - Sağ kenar 140 px: önemli yazı/çizim yok (beğen-yorum-paylaş düğmeleri)
 - İlk kare asla siyah değil
 
@@ -41,7 +42,8 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 - Yaşayan kişiye suç isnadı yok; ölüm/hastalık/aile acısıyla dalga yok
 
 ## 7. Paylaşım
-- Salı ve Cuma, saat: (karar bekliyor) · kapak: efsane/marka/meger_kapak.jpg (sarı MEĞER)
+- Salı ve Cuma 20:00 (Europe/Istanbul; 19–21 arası kararı) · kapak: sarı MEĞER ekranı + altta konu etiketi (ör. KAISER) — `node cover.js "<KONU>" <çıktı>` (marka.html cover())
+- Bölüm numarası YOK; ses imzası ("Meğer…" kaydı) YOK, bitişte yalnız "dın!"
 - Açıklama şablonu: "<Kanca cümlesi> 🤭" + 2 satır özet + "Sıradaki hikâye kimin olsun? Yorumlara 👇" + 5–7 hashtag (#meğer #bilinmeyenhikayeler + konu)
 - Hesap Windsor'a bağlıyken otomatik; demiralpgoals ASLA kullanılmaz
 
