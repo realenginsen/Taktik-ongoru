@@ -1,12 +1,16 @@
 {
-  "ad": "2 Dakkada Efsane",
-  "ad_durum": "öneri — kullanıcı Instagram'da değiştirecek",
+  "ad": "Meğer | Hikaye",
+  "ad_durum": "kesin (11 Ara 2026)",
   "instagram_account_id": "",
-  "not": "Windsor.ai'ye bağlanınca hesap id'si buraya yazılır. Boşken HİÇBİR paylaşım yapılmaz. demiralpgoals (17841424127723501) bu seri için KULLANILMAZ.",
+  "not": "meger.tv Windsor.ai'ye bağlanınca id buraya yazılır. Boşken HİÇBİR paylaşım yapılmaz. demiralpgoals (17841424127723501) bu hesap için KULLANILMAZ.",
   "yayin": "Salı + Cuma 10:00 (Europe/Istanbul), sadece reels, teaser yok",
   "sure_sn": [
-    110,
-    125
+    119,
+    120
   ],
-  "ton": "mizahi"
+  "ton": "mizahi",
+  "kullanici_adi": "meger.tv",
+  "kapak": "efsane/marka/meger_kapak.jpg (her videonun kapağı: sarı ekranda MEĞER)",
+  "giris": "efsane/marka/meger_giris.mp4 (2 sn, her videonun başında)",
+  "bio": "Bildiğin hikâyenin bilmediğin tarafı 🤭 / Spor · sanat · bilim · hayat · mahalle / Salı & Cuma, 2 dakkada şipşak 👇"
 }
