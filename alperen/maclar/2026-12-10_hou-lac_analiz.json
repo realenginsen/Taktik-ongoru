@@ -1,0 +1,495 @@
+{
+ "slug": "2026-12-10_hou-lac",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "siyah",
+ "match": {
+  "date": "10 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "@LAC",
+  "hs": 127,
+  "as": 113,
+  "venue": "INTUIT DOME"
+ },
+ "line": {
+  "pts": 21,
+  "reb": 10,
+  "oreb": 3,
+  "ast": 11,
+  "fgm": 8,
+  "fga": 13,
+  "tpm": 0,
+  "tpa": 2,
+  "ftm": 5,
+  "fta": 7,
+  "min": 33,
+  "pm": "+12",
+  "to": 6
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 2,
+   "fg": "1/4",
+   "team": [
+    40,
+    28
+   ]
+  },
+  {
+   "q": 2,
+   "pts": 7,
+   "fg": "2/2",
+   "team": [
+    30,
+    27
+   ],
+   "ft": "3/4"
+  },
+  {
+   "q": 3,
+   "pts": 7,
+   "fg": "3/5",
+   "team": [
+    23,
+    27
+   ],
+   "ft": "1/2"
+  },
+  {
+   "q": 4,
+   "pts": 5,
+   "fg": "2/2",
+   "team": [
+    34,
+    31
+   ],
+   "ft": "1/1"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "10:23",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 27,
+   "x": 42,
+   "y": 22,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "10:13",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 23,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "10:09",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 24,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "8:12",
+   "tip": "ORTA MESAFE",
+   "ft": 16,
+   "x": 38,
+   "y": 9,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "10:29",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 26,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "1:30",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "8:50",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 24,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "6:57",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 26,
+   "x": 38,
+   "y": 23,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "5:39",
+   "tip": "İKİLİK",
+   "ft": 3,
+   "x": 23,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "3:53",
+   "tip": "ORTA MESAFE",
+   "ft": 17,
+   "x": 26,
+   "y": 17,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "0:31",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 23,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "8:25",
+   "tip": "KANCA",
+   "ft": 6,
+   "x": 25,
+   "y": 6,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "6:28",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 24,
+   "y": 3,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "7/8",
+  "paint": "1/1",
+  "mid": "0/2",
+  "left": "0/0",
+  "top": "0/0",
+  "right": "0/2",
+  "corner": "0/0"
+ },
+ "fts": [
+  [
+   2,
+   "11:34",
+   0
+  ],
+  [
+   2,
+   "11:34",
+   1
+  ],
+  [
+   2,
+   "0:03",
+   1
+  ],
+  [
+   2,
+   "0:03",
+   1
+  ],
+  [
+   3,
+   "5:39",
+   1
+  ],
+  [
+   3,
+   "0:31",
+   0
+  ],
+  [
+   4,
+   "6:28",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 7/8",
+   "KANCA 1/1 · ORTA MESAFE 0/2",
+   "ÜÇLÜK 0/2 · EN ZAYIF YÖN"
+  ],
+  "quarters": [
+   "Ç1'DE 1/4 · SONRA 7/9 SAHA İÇİ",
+   "SON 3 ÇEYREKTE 19 SAYI"
+  ],
+  "ft": "5/7 · ÜÇ KEZ FAULLÜ BASKET",
+  "ft_tag": "5/7",
+  "play": [
+   "11 ASİST · 6 TOP KAYBI",
+   "3 HÜCUM RİBAUNDU",
+   "11 ASİST · 10 RİBAUND · 3 HÜCUM"
+  ],
+  "record": [
+   "TRIPLE-DOUBLE",
+   "21 SAYI · 10 RİBAUND · 11 ASİST",
+   "ÜST ÜSTE 7. GALİBİYET"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "TRIPLE-DOUBLE",
+ "card_line": "POTA DİBİNDE 7/8 · 11 ASİST",
+ "card_photo": "11_penetre",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–CLIPPERS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   2,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   45,
+   27,
+   "right",
+   "SAĞ KANAT"
+  ],
+  [
+   6,
+   14,
+   "mid",
+   "ORTA MESAFE"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "11",
+   "ASİST",
+   "6 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "10",
+   "RİBAUND",
+   "3 HÜCUM"
+  ]
+ ],
+ "final_photo": "13_isaret",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   18,
+   "groove"
+  ],
+  [
+   18,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401937117, 519 play; şut koordinatları, saatleri)",
+  "ESPN core API oyuncu istatistiği (33 dk, 21-10-11, 8/13, 0/2, 5/7, OREB 3, TO 6, +12)",
+  "ESPN maç sayfası çeyrek skorları (HOU 40-30-23-34, LAC 28-27-27-31), Rockets 19-5, W7",
+  "CBS maç önü (Rockets üst üste 6 galibiyet, 18-5) ile tutarlı"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   12.0,
+   1
+  ],
+  [
+   12.5,
+   0
+  ],
+  [
+   13.0,
+   1
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.5,
+   0
+  ],
+  [
+   15.0,
+   1
+  ],
+  [
+   15.5,
+   0
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   1
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   34.3,
+   0
+  ],
+  [
+   34.55,
+   1
+  ],
+  [
+   34.8,
+   1
+  ],
+  [
+   35.05,
+   1
+  ],
+  [
+   35.3,
+   1
+  ],
+  [
+   35.55,
+   0
+  ],
+  [
+   35.8,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 18.0
+}
