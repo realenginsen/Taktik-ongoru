@@ -4,6 +4,7 @@
 // İHA & Aksiyon (Dalcı: beşli savunma, bek kanatçıyı takip, 8'ler ikili sıkıştırma, stoper kademesi), Habertürk/Mynet (Sánchez sarı kart cezalısı),
 // Yeniçağ (AEK 3-3 GS: 11, Torreira'nın Batrakov kornerinden golü), FotMob (Eyüp kadro/numara, Yiğit Demir sakat), Fotomaç (Osimhen, Leão sakat)
 // NOT: Maç öncesi muhtemel 11'ler henüz yayımlanmadı (10 Aralık); 11'ler son maç kadroları + ceza/sakatlık bilgisiyle kuruldu. Paylaşımdan önce yenilenecek.
+// 11.12 18:50 kontrol: Mynet — Eyüp şüpheli Yiğit Demir, Yusuf Barası; Pintor cezalı. Milliyet/Sözcü — Singo sağ bekten çekiliyor, Sallai sağ bek. CNN Türk — GS eksik Osimhen, Leão, Sánchez.
 window.M = {
   theme: {
     acc: '#2EE6D6', danger: '#9BFF3C',
@@ -120,11 +121,11 @@ M.reel = {
   shape: {
     beats: 32,   // anlatım + yerleşimi izleme payı
     kicker: "OLASI 11'LER", head: 'BEŞLİ SAVUNMA KARŞISINDA 4-2-3-1',
-    missing: [{ pid: 'sin', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }],
+    missing: [{ pid: 'sin', lab: 'SÁNCHEZ CEZALI', ly: -74, lx: 0 }, { pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'yig', lab: 'SAKATLIK ŞÜPHESİ', ly: -74, lx: 150 }, { pid: 'yus', lab: 'ŞÜPHELİ', ly: 60, lx: 190 }],
     note: "Muhtemel 11'ler henüz açıklanmadı. GS 11'i tahminimizdir: Sallai sağ bek, Singo stoper, Eren sol bek, Sara orta saha, Barış solda, Deniz forvet. Eyüp'te son maç kadrosu; Pintor cezalı.",
     // maç içi tahmini yerleşim: GS savunma çizgisi orta sahada, Torreira stoperlerin arasında, bekler kanatta, Yunus–Barış içeride; Eyüp 5-3-1-1 geride
     inGame: {
-      at: (10 * 60 / 124), kicker: 'MAÇ İÇİ YERLEŞİM', head: 'TEK KALEYE YAKIN BİR OYUN', camY: .62, dist: 118, el: 56,
+      at: (11 * 60 / 124), kicker: 'MAÇ İÇİ YERLEŞİM', head: 'TEK KALEYE YAKIN BİR OYUN', camY: .62, dist: 118, el: 56,
       pos: {
         ugu: [.5, .17], sin: [.34, .40], tor: [.50, .37], abd: [.66, .40], sal: [.10, .64], ere: [.90, .64],
         sar: [.58, .58], bat: [.45, .63], yun: [.36, .75], bar: [.64, .75], den: [.50, .80],
