@@ -32,7 +32,8 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 - Efektler: plak cızırtısı, "ooo" kalabalık, tek davul/rimshot, pop, düdük; girişte ve bitişte "dın!"
 
 ## 5. Görsel dil
-- Kod animasyonu, düz renk çizgi film; gerçek fotoğraf, kulüp arması, marka logosu YOK
+- Karakterler: hesap sahibinin ürettiği çizgi film karakter sayfaları (gri düz zemin, ızgara) → kesilip (efsane/carlos-kaiser/sprites) koda yerleştirilir. Her bölüm 4 görsel: ana karakter 12 poz (4x3), kıyafet/yaşlı hali (3x2), yan karakterler (4x2), arka planlar (her biri dikey; mümkünse ayrı ve yüksek çözünürlük). Prompt şablonları: Kaiser bölümündeki promptlar (stil cümlesi aynen korunur).
+- Yazılar, damgalar, balonlar, tabelalar, kartlar kodla çizilir; karakter görselinde yazı/logo/arma YOK
 - Gerçek kişiler karikatür (forma, numara, saç, bıyık); gerçekçi yapay zekâ yüzü YOK
 - Kelimeye kilitli kamera vuruşu + kısa sarsıntı espri kelimelerinde; sahne geçişi hızlı kaydırma
 - Damgalar: espriyi tek kelimeyle tekrar eder (OYUNCAK, SAHTE, GEÇ…)

@@ -68,6 +68,40 @@ CART = {
  'alo': dict(parts=[['alo', 0]], cam=[[0, 1, .5, .5, 0], ['alo', 1.15, .5, .45, 1]]),
 }
 
+# SPRITE (kullanıcının çizdirdiği karakterler) — varsayılan
+SPR = '../carlos-kaiser/sprites/'
+SPRITES = ['k_proud','k_run','k_hurt','k_physio','k_phone','k_sweat','k_kick','k_kiss','k_warm','k_leap','k_shock','k_shrug','k_red','k_bib','k_bibshock',
+           'old_bench','old_phone','old_wave','patron_angry','patron_cry','patron_contract','doctor','dentist','referee','beck','trio']
+BGS = ['bg_pitch','bg_locker','bg_dentist','bg_corsica','bg_bangu','bg_gym','bg_carpet']
+CART = {
+ 'kq': dict(parts=[['kq', 0]], cam=[[0, 1, .5, .45, 0], [.6, 1.12, .5, .42, 0]]),
+ 'klaut': dict(parts=[['zklaut', 0]], cam=[[0, 1, .5, .5, 0], ['no', 1.08, .5, .5, 1]]),
+ 'beck': dict(parts=[['zbeck', 0]], cam=[[0, 1, .5, .5, 0], ['der', 1.15, .5, .4, 0], ['geç', 1, .5, .5, 1]]),
+ 'bira': dict(parts=[['bira', 0]], cam=[[0, 1, .5, .5, 0], ['aferin', 1.15, .45, .45, 1], ['sonra', 1, .55, .55, 0]]),
+ 'k5': dict(parts=[['zk5', 0]], cam=[[0, 1, .5, .5, 0], ['profesyonel', 1.06, .5, .35, 0], ['oynamadı', 1.12, .5, .4, 1]]),
+ 'kulup': dict(parts=[['ztitle', 0], ['zkulup', -1.1]], cam=[[0, 1, .5, .5, 0], ['maç', 1.12, .4, .5, 1], ['mis', 1.1, .7, .55, 0]]),
+ 'lakap': dict(parts=[['zlakap', 0]], cam=[[0, 1, .5, .5, 0], ['kendisi', 1.15, .3, .5, 0], ['arkadaşı', 1.15, .72, .5, 0], ['her', 1, .5, .5, 1]]),
+ 'sakat': dict(parts=[['zsakat', 0]], cam=[[0, 1, .5, .5, 0], ['ah', 1.2, .55, .45, 1], ['haftalarca', 1, .5, .5, 0]]),
+ 'disci': dict(parts=[['zdisci', 0]], cam=[[0, 1, .5, .5, 0], ['dişte', 1.15, .65, .4, 1], ['dişi', 1, .5, .5, 0], ['tabipler', 1.12, .7, .45, 1]]),
+ 'telefon': dict(parts=[['ztel', 0]], cam=[[0, 1, .5, .5, 0], ['takoz', 1.15, .5, .4, 1], ['ama', 1, .5, .5, 0], ['oyuncak', 1.12, .5, .4, 1]]),
+ 'doktor': dict(parts=[['zdoktor', 0]], cam=[[0, 1, .5, .5, 0], ['ingilizce', 1.2, .35, .35, 1]]),
+ 'sictin': dict(parts=[['zsictin', 0]], cam=[[0, 1, .5, .45, 1], ['bay', 1.12, .5, .4, 1]], stamps=[['BAY BAY', 540, 330, 170, 'red', 'bay', -.12]]),
+ 'fransa': dict(parts=[['zfransa', 0]], cam=[[0, 1, .5, .5, 0], ['armayı', 1.15, .5, .45, 0], ['topları', 1, .5, .5, 0]]),
+ 'top': dict(parts=[['ztop', 0]], cam=[[0, 1, .5, .5, 0], ['kalmadı', 1.2, .5, .4, 1]]),
+ 'korsika': dict(parts=[['zkorsika', 0]], cam=[[0, 1, .5, .5, 0], ['adam', 1.1, .5, .45, 0], ['fotoğraflar', 1, .5, .5, 1]]),
+ 'kart': dict(parts=[['zkart', 0]], cam=[[0, 1, .5, .45, 0], ['sahte', 1.12, .5, .5, 1], ['yak', 1.05, .5, .45, 0]]),
+ 'bangu': dict(parts=[['zbangu', 0]], cam=[[0, 1, .5, .5, 0], ['gir', 1.15, .45, .45, 1]]),
+ 'isinma': dict(parts=[['zisinma', 0]], cam=[[0, 1, .5, .5, 0], [.6, 1.1, .5, .45, 0]]),
+ 'dalis': dict(parts=[['zdalis', 0]], cam=[[0, 1, .5, .5, 1], ['kavga', 1.15, .55, .38, 1]]),
+ 'kirmizi': dict(parts=[['zkirmizi', 0]], cam=[[0, 1.05, .5, .45, 1]]),
+ 'af': dict(parts=[['zaf', 0]], cam=[[0, 1, .5, .5, 0], ['başkanım', 1.12, .6, .3, 0], ['patronun', 1, .5, .5, 0], ['hemen', 1.08, .5, .5, 1]],
+            stamps=[['FERASET', 290, 560, 100, 'blu', 'ferahset', -.1], ['FAZİLET', 790, 700, 100, 'grn', 'fazilet', .08], ['ADAM GİBİ ADAMLIK', 540, 860, 84, 'red', 'adam', -.06]]),
+ 'belgesel': dict(parts=[['zbelgesel', 0]], cam=[[0, 1, .5, .5, 0], ['futbol', 1.1, .5, .4, 0]]),
+ 'son': dict(parts=[['zson', 0]], cam=[[0, 1, .5, .5, 0], ['oynamıyor', 1.12, .5, .5, 1]]),
+ 'antrenor': dict(parts=[['zgym', 0]], cam=[[0, 1, .5, .5, 0], ['antrenör', 1.1, .5, .45, 1]]),
+ 'alo': dict(parts=[['zalo', 0]], cam=[[0, 1, .5, .5, 0], ['alo', 1.12, .5, .4, 1]]),
+}
+
 def load(p):
     x, sr = sf.read(p, dtype='float32')
     if x.ndim > 1: x = x.mean(1)
@@ -272,7 +306,7 @@ for name, c in CART.items():
     cfg[name] = dict(parts=parts, cam=cam, stamps=st)
 json.dump({'scenes': scenes, 'segs': {k: [round(a, 3), round(b, 3)] for k, (a, b) in seg_t.items()},
            'captions': {s[0]: s[3] for s in SC if s[1]}, 'total': round(total, 3), 'cfg': cfg, 'rumor': RUMOR,
-           'whip': True, 'safe': .85, 'safeY': 125, 'capY': 1440, 'logo': True, 'outro': [round(o0, 3), round(total, 3)],
+           'whip': True, 'safe': .85, 'safeY': 125, 'capY': 1440, 'imgs': {**{k: SPR + k + '.png' for k in SPRITES}, **{k: SPR + k + '_big.jpg' for k in BGS}, 'bg_pitch_big': SPR + 'bg_pitch_big.jpg'}, 'logo': True, 'outro': [round(o0, 3), round(total, 3)],
            'wt': {k: [[w, round(t_ + seg_t[k][0], 3)] for w, t_ in v] for k, v in pwords.items()}},
           open('tl.json', 'w'), ensure_ascii=False)
 print('TEMPO', tempo, 'TOPLAM', round(total, 2), {k: round(v[1] - v[0], 1) for k, v in scenes.items()})
