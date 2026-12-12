@@ -18,7 +18,7 @@ function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.
 function txt(s,x,y,size,fill,opt={}){X.save();X.translate(x,y);if(opt.rot)X.rotate(opt.rot);if(opt.sc)X.scale(opt.sc,opt.sc);
  X.font=`${opt.w||''} ${size}px ${opt.f||'Bangers'}`;X.textAlign=opt.al||'center';X.textBaseline='middle';
  if(opt.ls)X.letterSpacing=opt.ls+'px';
- X.lineJoin='round';X.lineWidth=opt.lw??size*0.16;X.strokeStyle=opt.st||P.ink;if(X.lineWidth>0)X.strokeText(s,0,0);
+ X.lineJoin='round';const lw_=opt.lw??size*0.16;if(lw_>0){X.lineWidth=lw_;X.strokeStyle=opt.st||P.ink;X.strokeText(s,0,0)}
  if(opt.shadow!==false){X.fillStyle=P.ink;X.fillText(s,size*0.05,size*0.07)}X.fillStyle=fill;X.fillText(s,0,0);X.restore()}
 function bg(col,t,dots='rgba(0,0,0,.08)'){X.fillStyle=col;X.fillRect(-300,-300,W+600,H+700);
  // sunburst
@@ -519,13 +519,16 @@ function spr4(key,x,y,h,t,o={}){const im=IMG[key];if(!im)return;if(o.pop!=null&&
  for(let i=0;i<N;i++){const r=1-(i+.5)/N;const dx=sw*Math.sin(t*sf+ph)*Math.pow(r,1.7)+(o.lean||0)*r*h;
   X.drawImage(im,0,i*sh,im.width,sh+.6,-w/2+dx,-h*br+i*h/N*br,w,h/N*br+1.2)}X.restore()}
 // kariyer kartı (kanca): okunur büyük satırlar, hızlı kayma, TOPLAM 0 MAÇ 0 GOL
-function career(t,d,tTot,tMeg){X.save();X.translate(540,745);X.fillStyle='#fffdf5';X.strokeStyle=P.ink;X.lineWidth=10;rr(-470,-520,940,1000,30);X.fill();X.stroke();
- X.fillStyle=P.ink;rr(-470,-520,940,120,30);X.fill();txt('CARLOS KAISER · KARİYER',0,-460,62,P.yel,{lw:0,shadow:false});
- X.save();X.beginPath();X.rect(-460,-395,920,700);X.clip();const rowH=104;const sc=Math.min(CLUBS.length*rowH-680,(t/Math.max(tTot,1))*(CLUBS.length*rowH-680));
- CLUBS.forEach(([y_,c],i)=>{const yy=-340+i*rowH-Math.max(0,sc);if(yy<-420||yy>340)return;X.fillStyle=i%2?'#f1ead6':'#fffdf5';X.fillRect(-460,yy-rowH/2,920,rowH);
-  txt(y_,-440,yy,34,'#7a7a7a',{f:'Baloo',w:800,lw:0,shadow:false,al:'left'});txt(c.toUpperCase(),-285,yy,c.length>12?42:52,P.ink,{f:'Baloo',w:800,lw:0,shadow:false,al:'left'});txt('0 MAÇ · 0 GOL',445,yy,40,P.red,{f:'Baloo',w:800,lw:0,shadow:false,al:'right'})});X.restore();
- if(t>tTot){const k=back((t-tTot)/.3);X.save();X.translate(0,400);X.scale(k,k);X.fillStyle=P.red;rr(-470,-70,940,140,24);X.fill();X.strokeStyle=P.ink;X.stroke();txt('TOPLAM: 0 MAÇ · 0 GOL',0,6,82,'#fff',{lw:0,shadow:false});X.restore()}
- X.restore();if(tMeg!=null)stamp('MEĞERSE HİÇ OYNAMAMIŞ!',540,1290,76,P.red,tMeg,t,-.06)}
+function career(t,d,tTot,tMeg){X.save();X.translate(540,740);X.fillStyle='#fffdf5';X.strokeStyle=P.ink;X.lineWidth=10;rr(-490,-540,980,1040,30);X.fill();X.stroke();
+ X.fillStyle=P.ink;rr(-490,-540,980,150,30);X.fill();txt('CARLOS KAISER',0,-490,70,P.yel,{lw:0,shadow:false});txt('1979–1992 · 13 KULÜP',0,-428,40,'#fff',{f:'Baloo',w:800,lw:0,shadow:false});
+ const rowH=98,step=Math.max(.06,Math.min(.16,(tTot-.2)/CLUBS.length));
+ CLUBS.forEach(([y_,c],i)=>{const col=i<7?0:1,row=i<7?i:i-7;const cx=col?245:-245,cy=-330+row*rowH;const k=back((t-.1-i*step)/.25);if(k<=0)return;
+  X.save();X.translate(cx,cy);X.scale(k,k);X.fillStyle=row%2?'#f1ead6':'#fffdf5';rr(-235,-rowH/2+4,470,rowH-8,14);X.fill();
+  const nm=c.toUpperCase().replace('GAZÉLEC ','G. ').replace('VASCO DA GAMA','VASCO').replace('AMÉRICA (RJ)','AMÉRICA');
+  txt(nm,-205,2,nm.length>10?46:54,P.ink,{f:'Baloo',w:800,lw:0,shadow:false,al:'left'});
+  X.fillStyle=P.red;X.beginPath();X.arc(185,0,36,0,7);X.fill();txt('0',185,4,56,'#fff',{f:'Baloo',w:800,lw:0,shadow:false});X.restore()});
+ if(t>tTot){const k=back((t-tTot)/.3);X.save();X.translate(0,420);X.scale(k,k);X.fillStyle=P.red;rr(-490,-75,980,150,24);X.fill();X.strokeStyle=P.ink;X.stroke();txt('TOPLAM: 0 MAÇ · 0 GOL',0,6,86,'#fff',{lw:0,shadow:false});X.restore()}
+ X.restore();if(tMeg!=null)stamp('MEĞERSE HİÇ OYNAMAMIŞ!',540,1300,76,P.red,tMeg,t,-.06)}
 S.z4hook=(t,d,T)=>{bg('#1d3557',t,'rgba(255,255,255,.05)');career(t,d,wl(T,'tek',t,d*.55),wl(T,'oynamadı',t,d*.85))};
 S.z4reveal=(t,d)=>{stage('bg_locker',t,d,{ground:'#5c4a3a',tint:'rgba(20,10,40,.2)'});spr4('c_wink',540,1420,1080,t,{pop:.05,air:1,sway:.6});txt('BİR KAISER DAHA VAR',540,300,96,P.yel,{sc:pop(.25,t),rot:-.03})};
 S.z4title=(t,d)=>{bg(P.pur,t,'rgba(255,255,255,.07)');txt('CARLOS',540,330,190,P.yel,{sc:pop(0,t,.4),rot:-.05});txt('KAISER',540,520,240,'#fff',{sc:pop(.08,t,.4),rot:-.05});
@@ -603,7 +606,7 @@ S.z4af=(t,d,T)=>{stage('bg_locker',t,d,{ground:'#5c4a3a'});const tp=wl(T,'patron
  else if(t<th){spr4('patron_cry',420,1300,820,t,{pop:tp,sf:7,sway:.8});spr4('k_shrug',850,1300,620,t,{})}
  else{spr4('patron_contract',420,1300,880,t,{pop:th});spr4('k_proud',860,1300,640,t,{pop:th+.1});stamp('YENİ SÖZLEŞME!',540,330,96,P.grn,th+.2,t,-.08)}};
 S.z4belgesel=(t,d,T)=>{stage('bg_carpet',t,d,{ground:'#a3141c'});X.save();const k=pop(.1,t,.45);X.translate(540,600);X.scale(k,k);X.translate(-540,-600);poster3(t);X.restore();
- spr4('old_carpet',830,1300,640,t,{pop:wl(T,'futbol',t,d*.5),sl:400})};
+ spr4('old_carpet',880,1300,600,t,{pop:wl(T,'futbol',t,d*.5),sl:400})};
 S.z4son=(t,d,T)=>{stage('bg_carpet',t,d,{ground:'#a3141c'});spr4('old_bored',540,1300,700,t,{pop:.05,sway:.5});txt('YEDEK',540,420,140,'#fff',{sc:pop(.25,t),rot:-.04});
  stamp('BELGESELDE BİLE OYNAMIYOR',540,620,74,P.red,wl(T,'oynamıyor',t,d*.6),t,-.06)};
 S.z4gym=(t,d,T)=>{stage('bg_gym',t,d,{ground:'#6b5444'});spr4('old_bench',540,1300,780,t,{pop:.05,sway:.6});if((t%1.2)<.3)txt('FIIIT!',820,520,80,P.red,{lw:7});
@@ -614,7 +617,7 @@ S.z4alo=(t,d,T)=>{stage('bg_gym',t,d,{ground:'#6b5444'});const ta=wl(T,'alo',t,d
 S.z4klaut=(t,d,T)=>{bg('#c8102e',t,'rgba(0,0,0,.12)');X.fillStyle='rgba(0,0,0,.18)';X.fillRect(-300,1300,W+600,800);txt('KAISERSLAUTERN?',540,280,110,'#fff',{sc:pop(0,t)});
  const out=wl(T,'no',t,d*.84);const ko=eo((t-out)/.3);X.save();X.translate(-ko*1500,0);spr4('trio',540,1300,880,t,{pop:.05,sl:900});
  [['KUNTZ','kuntz',.25,300],['KLOSE','klöze',.45,540],['BALLACK','balak',.62,780]].forEach(([nm,k,fb,x])=>{const ta=wl(T,k,t,d*fb);if(t<ta-.1)return;const s_=back((t-ta+.1)/.35);
-  X.save();X.translate(x,500);X.scale(s_,s_);X.fillStyle='#fff';X.strokeStyle=P.ink;X.lineWidth=6;rr(-150,-50,300,100,18);X.fill();X.stroke();txt(nm,0,4,72,P.ink,{lw:0,shadow:false});X.restore()});X.restore();
+  X.save();X.translate(x,500);X.scale(s_,s_);X.fillStyle='#fff';X.strokeStyle=P.ink;X.lineWidth=6;rr(-112,-42,224,84,16);X.fill();X.stroke();txt(nm,0,4,58,P.ink,{lw:0,shadow:false});X.restore()});X.restore();
  stamp('GEÇ',540,920,200,P.yel,out,t,-.12)};
 S.z4beck=(t,d,T)=>{bg('#1d3557',t,'rgba(255,255,255,.05)');X.fillStyle='rgba(0,0,0,.2)';X.fillRect(-300,1300,W+600,800);txt('BECKENBAUER?',540,280,116,'#fff',{sc:pop(0,t)});const tc=wl(T,'der',t,d*.3),tg=wl(T,'geç',t,d*.85),ko=eo((t-tg)/.3);
  X.save();X.translate(-ko*1400,0);spr4('beck',540,1300,900,t,{pop:.05});if(t>tc)txt('DER KAISER',540,430,104,'#FFC300',{sc:pop(tc,t)});X.restore();stamp('GEÇ',540,920,200,P.yel,tg,t,-.12)};
