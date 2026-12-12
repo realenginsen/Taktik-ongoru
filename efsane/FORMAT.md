@@ -10,8 +10,9 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 ## 2. Süre ve yapı (toplam 1:59–2:00)
 | Bölüm | Süre | Not |
 |---|---|---|
-| MEĞER girişi | 2 sn | sabit animasyon + "dın!"; anlatım girişin son 0,5 sn'sinde başlar |
-| Kanca | ilk 3–8 sn | "X deyince aklına ne geliyor?" ya da en absürt iddia; başlık kartı kancadan SONRA |
+| Kanca (soğuk açılış) | 0–4 sn | en absürt cümle + ekranda büyük kanca yazısı (sessiz izleyen için); ilk kare boş olmaz |
+| MEĞER kısa imza | 1 sn | ikonlar toplanır → MEĞER → "dın!" (müzik o an susar) |
+| Giriş | ~10–15 sn | "X deyince aklına ne geliyor?" vb.; ardından isim kartı (1,5 sn) |
 | İsim kartı | 1–1,5 sn | isim + lakap |
 | Hikâye | ~95–100 sn | 8–12 sn'de bir yeni "olamaz" anı; ortada açık döngü ("en güzeli X'te, sabret") |
 | Kapanış | son 5–7 sn | bugün ne yapıyor / geri dönüş esprisi (callback) |
@@ -28,7 +29,7 @@ Her bölüm bu belgeye göre yapılır. Değişiklik yalnız hesap sahibinin ona
 ## 4. Ses
 - Anlatım: hesap sahibinin kendi kaydı (tek parça). Kurguda: cümle arası boşluk 0,25 sn, espri sonrası 0,6 sn; gerekirse en çok %3–5 hızlandırma
 - Ses seviyesi: anlatım -14 LUFS (Instagram), müzik anlatım altında -9 dB kısılır
-- Müzik: özgün sentez altlık; dorukta 1–2 sn tam sessizlik
+- Müzik: bölüme özel ÖZGÜN beste (efsane/anim/muzik/*_muzik.py → MIDI → fluidsynth + FluidR3_GM), telif/atıf yok; imzada ve dorukta 1–2 sn sessizlik, bitişte susar; tepe -1,5 dBTP sınırlayıcı
 - Efektler: plak cızırtısı, "ooo" kalabalık, tek davul/rimshot, pop, düdük; girişte ve bitişte "dın!"
 
 ## 5. Görsel dil
