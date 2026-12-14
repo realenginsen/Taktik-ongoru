@@ -197,6 +197,7 @@ def chrome(fr, t):
 
 def title(dst, t0, t, idx, txt, sub=None, right=None):
     lt = t - t0
+    idx = next((i + 1 for i, (a_, b_, n_) in enumerate(SC) if a_ == t0), idx)
     l, d = lay()
     k0 = eo(lt / .3)
     TT(d, L, 372, f'{idx:02d}', F('MB', 24), RED, k0, 2)

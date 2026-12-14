@@ -1,0 +1,430 @@
+{
+ "slug": "2026-12-13_hou-chi",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "siyah",
+ "match": {
+  "date": "13 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "@CHI",
+  "hs": 107,
+  "as": 115,
+  "venue": "UNITED CENTER"
+ },
+ "line": {
+  "pts": 18,
+  "reb": 8,
+  "oreb": 2,
+  "ast": 11,
+  "fgm": 9,
+  "fga": 15,
+  "tpm": 0,
+  "tpa": 0,
+  "ftm": 0,
+  "fta": 0,
+  "min": 33,
+  "pm": "+5",
+  "to": 6
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 6,
+   "fg": "3/5",
+   "team": [
+    29,
+    25
+   ]
+  },
+  {
+   "q": 2,
+   "pts": 4,
+   "fg": "2/5",
+   "team": [
+    24,
+    30
+   ]
+  },
+  {
+   "q": 3,
+   "pts": 6,
+   "fg": "3/4",
+   "team": [
+    36,
+    35
+   ]
+  },
+  {
+   "q": 4,
+   "pts": 2,
+   "fg": "1/1",
+   "team": [
+    18,
+    25
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "11:43",
+   "tip": "FLOATER",
+   "ft": 8,
+   "x": 26,
+   "y": 8,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "9:31",
+   "tip": "İKİLİK",
+   "ft": 1,
+   "x": 24,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "7:17",
+   "tip": "İKİLİK",
+   "ft": 13,
+   "x": 30,
+   "y": 13,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "6:45",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "3:08",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 25,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "9:46",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "8:22",
+   "tip": "TAMAMLAMA",
+   "ft": 1,
+   "x": 27,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "6:04",
+   "tip": "İKİLİK",
+   "ft": 5,
+   "x": 26,
+   "y": 6,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "5:34",
+   "tip": "KANCA",
+   "ft": 4,
+   "x": 26,
+   "y": 5,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "4:47",
+   "tip": "FADEAWAY",
+   "ft": 9,
+   "x": 26,
+   "y": 10,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "10:51",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 27,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "7:50",
+   "tip": "KANCA",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "6:53",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "0:15",
+   "tip": "PENETRE TURNİKE · BLOK",
+   "ft": 4,
+   "x": 26,
+   "y": 4,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "2:28",
+   "tip": "İKİLİK",
+   "ft": 3,
+   "x": 23,
+   "y": 3,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "9/10",
+  "paint": "0/5",
+  "mid": "0/0",
+  "left": "0/0",
+  "top": "0/0",
+  "right": "0/0",
+  "corner": "0/0"
+ },
+ "fts": [],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 9/10",
+   "BOYALI ALANDA 0/5 · EN ZAYIF YÖN",
+   "15 ŞUTUN HEPSİ BOYADA · ÜÇLÜK YOK"
+  ],
+  "quarters": [
+   "İKİNCİ YARI 4/5 SAHA İÇİ",
+   "SON ÇEYREKTE 1 ŞUT · ROCKETS 18–25"
+  ],
+  "ft": "SERBEST ATIŞ YOK",
+  "ft_tag": "0/0",
+  "play": [
+   "11 ASİST · 6 TOP KAYBI",
+   "2 HÜCUM RİBAUNDU",
+   "11 ASİST · 6 TOP KAYBI · 5 FAUL"
+  ],
+  "record": [
+   "DOUBLE-DOUBLE",
+   "18 SAYI · 11 ASİST · 8 RİBAUND",
+   "7 MAÇLIK SERİ SONA ERDİ"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "DOUBLE-DOUBLE",
+ "card_line": "POTA DİBİNDE 9/10 · 11 ASİST",
+ "card_photo": "08_odak",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–BULLS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   9,
+   "paint",
+   "BOYALI ALAN"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "11",
+   "ASİST",
+   "6 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "8",
+   "RİBAUND",
+   "2 HÜCUM"
+  ]
+ ],
+ "final_photo": "16_bank-huzun",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   19,
+   "groove"
+  ],
+  [
+   19,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   40,
+   "full"
+  ],
+  [
+   40,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  34,
+  40
+ ],
+ "whoosh": [
+  10,
+  19,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910101, 672 play; şut koordinatları, saatleri)",
+  "ESPN core API oyuncu istatistiği (33 dk, 18-8-11, 9/15, 0/0, 0/0, OREB 2, TO 6, PF 5, +5)",
+  "ESPN core API çeyrek skorları (HOU 29-24-36-18, CHI 25-30-35-25), durum Final",
+  "CBS Sports ve Field Level Media: Bulls 115-107, Rockets'ın 7 maçlık serisi bitti; HOU üçlükte 5/29"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.5,
+   1
+  ],
+  [
+   12.0,
+   0
+  ],
+  [
+   12.5,
+   1
+  ],
+  [
+   13.0,
+   1
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.5,
+   0
+  ],
+  [
+   15.0,
+   0
+  ],
+  [
+   15.5,
+   0
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   1
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   17.5,
+   0
+  ],
+  [
+   18.0,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   40,
+   "play"
+  ],
+  [
+   40,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 19.0
+}
