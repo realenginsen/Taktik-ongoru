@@ -207,6 +207,12 @@
       "week": "2026-W51",
       "file": "stories/music/kapali-hava_99439.mp3",
       "neden": "Büyükçekmece'de hava kapalı/çok bulutlu: hesap sahibinin kapalı hava parçası."
+    },
+    {
+      "date": "2026-12-18",
+      "week": "2026-W51",
+      "file": "stories/music/gunesli_22975.mp3",
+      "neden": "Büyükçekmece'de hava açık/güneşli: hesap sahibinin güneşli hava parçası."
     }
   ]
 }
