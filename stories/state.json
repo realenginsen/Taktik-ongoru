@@ -122,6 +122,13 @@
       "file": "stories/2026-12-18_08.mp4",
       "music": "stories/music/gunesli_22975.mp3",
       "weather": "gunes 11°C"
+    },
+    {
+      "media_id": "18121605434137992",
+      "posted_at": "2026-12-19T08:01:10+03:00",
+      "file": "stories/2026-12-19_08.mp4",
+      "music": "stories/music/gunesli_22975.mp3",
+      "weather": "parcali 13°C"
     }
   ],
   "music_log": [
@@ -220,6 +227,12 @@
       "week": "2026-W51",
       "file": "stories/music/gunesli_22975.mp3",
       "neden": "Büyükçekmece'de hava açık/güneşli: hesap sahibinin güneşli hava parçası."
+    },
+    {
+      "date": "2026-12-19",
+      "week": "2026-W51",
+      "file": "stories/music/gunesli_22975.mp3",
+      "neden": "Büyükçekmece'de hava parçalı bulutlu: hesap sahibinin güneşli/parçalı bulutlu parçası."
     }
   ]
 }
