@@ -1,0 +1,528 @@
+{
+ "slug": "2026-12-18_hou-mem",
+ "dur": 50,
+ "bpm": 120,
+ "jersey": "siyah",
+ "match": {
+  "date": "18 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "@MEM",
+  "hs": 131,
+  "as": 104,
+  "venue": "FEDEXFORUM"
+ },
+ "line": {
+  "pts": 25,
+  "reb": 5,
+  "oreb": 2,
+  "ast": 7,
+  "fgm": 10,
+  "fga": 17,
+  "tpm": 1,
+  "tpa": 2,
+  "ftm": 4,
+  "fta": 5,
+  "min": 34,
+  "pm": "+22",
+  "to": 0
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 6,
+   "fg": "2/4",
+   "team": [
+    35,
+    19
+   ],
+   "ft": "1/2"
+  },
+  {
+   "q": 2,
+   "pts": 9,
+   "fg": "3/6",
+   "team": [
+    32,
+    30
+   ],
+   "ft": "3/3"
+  },
+  {
+   "q": 3,
+   "pts": 6,
+   "fg": "3/4",
+   "team": [
+    36,
+    27
+   ]
+  },
+  {
+   "q": 4,
+   "pts": 4,
+   "fg": "2/3",
+   "team": [
+    28,
+    28
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "11:36",
+   "tip": "ÜÇLÜK · ORTA",
+   "ft": 24,
+   "x": 23,
+   "y": 25,
+   "m": 1,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "11:17",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 26,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "10:39",
+   "tip": "ORTA MESAFE",
+   "ft": 16,
+   "x": 40,
+   "y": 7,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "4:38",
+   "tip": "TURNİKE",
+   "ft": 4,
+   "x": 24,
+   "y": 5,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "11:01",
+   "tip": "ORTA MESAFE",
+   "ft": 17,
+   "x": 15,
+   "y": 15,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "8:51",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 28,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "7:59",
+   "tip": "ORTA MESAFE",
+   "ft": 16,
+   "x": 37,
+   "y": 13,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "7:40",
+   "tip": "TAMAMLAMA",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "5:46",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "0:28",
+   "tip": "ÜÇLÜK · SOL KANAT",
+   "ft": 25,
+   "x": 15,
+   "y": 23,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "11:23",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 27,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "11:06",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "9:33",
+   "tip": "KANCA",
+   "ft": 3,
+   "x": 23,
+   "y": 4,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "6:11",
+   "tip": "FADEAWAY",
+   "ft": 9,
+   "x": 15,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "6:55",
+   "tip": "DÖNEREK ŞUT",
+   "ft": 6,
+   "x": 19,
+   "y": 4,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "5:44",
+   "tip": "PENETRE TURNİKE · BLOK",
+   "ft": 2,
+   "x": 27,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "3:56",
+   "tip": "PENETRE TURNİKE",
+   "ft": 5,
+   "x": 20,
+   "y": 2,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "6/9",
+  "paint": "2/2",
+  "mid": "1/4",
+  "left": "0/1",
+  "top": "1/1",
+  "right": "0/0",
+  "corner": "0/0"
+ },
+ "fts": [
+  [
+   1,
+   "9:16",
+   0
+  ],
+  [
+   1,
+   "9:16",
+   1
+  ],
+  [
+   2,
+   "10:30",
+   1
+  ],
+  [
+   2,
+   "10:30",
+   1
+  ],
+  [
+   2,
+   "7:40",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 6/9",
+   "BOYALI ALAN 2/2 · ÜÇLÜK 1/2",
+   "ORTA MESAFE 1/4 · EN ZAYIF YÖN"
+  ],
+  "quarters": [
+   "İLK YARI 15 SAYI · 5/10 SAHA İÇİ",
+   "İKİNCİ YARI 5/7 SAHA İÇİ"
+  ],
+  "ft": "4/5 · BİR KEZ FAULLÜ BASKET + 1",
+  "ft_tag": "4/5",
+  "play": [
+   "7 ASİST · 0 TOP KAYBI",
+   "2 HÜCUM RİBAUNDU",
+   "5 RİBAUND · 1 BLOK"
+  ],
+  "record": [
+   "27 SAYI FARKLA",
+   "ROCKETS'İN EN SKORERİ · 25 SAYI",
+   "34 DAKİKADA +22"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "",
+ "card_line": "7 ASİST · 0 TOP KAYBI · +22",
+ "card_photo": "11_penetre",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–GRIZZLIES",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   2,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   44,
+   12,
+   "mid",
+   "ORTA MESAFE"
+  ],
+  [
+   25,
+   29,
+   "top",
+   "ÜÇLÜK ORTA"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "HATASIZ OYUN KURUCU",
+ "play_items": [
+  [
+   "04_pas",
+   "7",
+   "ASİST",
+   "0 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "5",
+   "RİBAUND",
+   "2 HÜCUM"
+  ]
+ ],
+ "final_photo": "13_isaret",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   20,
+   "groove"
+  ],
+  [
+   20,
+   28,
+   "build"
+  ],
+  [
+   28,
+   36,
+   "full"
+  ],
+  [
+   36,
+   40,
+   "break"
+  ],
+  [
+   40,
+   44,
+   "full"
+  ],
+  [
+   44,
+   48,
+   "outro"
+  ],
+  [
+   48,
+   50,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  28,
+  40,
+  44
+ ],
+ "whoosh": [
+  10,
+  22,
+  36
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910140, 485 play; şut koordinatları, saatleri)",
+  "ESPN box score (34 dk, 25-5-7, 10/17, 1/2, 4/5, OREB 2, TO 0, BLK 1, +22)",
+  "ESPN box score çeyrek skorları (HOU 35-32-36-28, MEM 19-30-27-28)",
+  "VAVEL maç anlatımı (131-104) ile tutarlı"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   1
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   12.0,
+   0
+  ],
+  [
+   12.5,
+   1
+  ],
+  [
+   13.0,
+   0
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   0
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   1
+  ],
+  [
+   15.5,
+   0
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   0
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   17.5,
+   1
+  ],
+  [
+   18.0,
+   1
+  ],
+  [
+   18.5,
+   0
+  ],
+  [
+   19.0,
+   1
+  ],
+  [
+   36.3,
+   0
+  ],
+  [
+   36.55,
+   1
+  ],
+  [
+   36.8,
+   1
+  ],
+  [
+   37.05,
+   1
+  ],
+  [
+   37.3,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   28,
+   "map"
+  ],
+  [
+   28,
+   36,
+   "quarters"
+  ],
+  [
+   36,
+   40,
+   "ft"
+  ],
+  [
+   40,
+   44,
+   "play"
+  ],
+  [
+   44,
+   50,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 20.0
+}
