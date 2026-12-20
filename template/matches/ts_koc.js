@@ -110,8 +110,7 @@ M.reel = {
     note: "Beşiktaş Pazar günü Rize'yi 3-0 yenip 35 puanla ikinciliğe yükseldi. Trabzonspor bir maç eksiğiyle üçüncü (Takvim, Sporx)." },
   stats: [
     { big: '7/7', kick: 'TS · İÇ SAHADA LİG MAÇI', line: 'Trabzonspor bu sezon evinde 7 lig maçının 7’sini de kazandı.', src: 'Kaynak: Haber61, 19 Aralık', side: 'h' },
-    { big: '7', kick: 'KOCAELİSPOR · YENİLMEZLİK SERİSİ', line: 'Kocaelispor ligde 7 maçtır yenilmiyor: 4 galibiyet, 3 beraberlik.', src: 'Kaynak: A Spor, 15 Aralık', side: 'a' },
-    { big: '11 · 14', kick: 'LİGİN EN AZ GOL YİYEN İKİ TAKIMI', line: 'Trabzonspor 15 maçta 11, Kocaelispor 14 gol yedi.', src: 'Kaynak: Takvim, puan durumu', side: 'a' }
+    { big: '7', kick: 'KOCAELİSPOR · YENİLMEZLİK SERİSİ', line: 'Kocaelispor ligde 7 maçtır yenilmiyor: 4 galibiyet, 3 beraberlik.', src: 'Kaynak: A Spor, 15 Aralık', side: 'a' }
   ],
   shape: {
     beats: 32,
@@ -139,7 +138,7 @@ M.reel = {
   altShort: "Kocaelispor geçişte erken bulur ve Trabzonspor öndeyken yine gevşerse, maç 1-1 biter."
 };
 Object.assign(M.scen[0], { side: 'h', kicker2: 'TRABZONSPOR', head: 'SOLA YÜKLEN, SAĞDAN VUR', result: 'BOŞ KANAT',
-  freeze: { at: 1.3, lead: 0, beats: 8, pad: 5, focus: ['cab', 'ozt', 'pin', 'ugk'],
+  freeze: { at: 1.3, lead: 0, beats: 8, pad: 2, focus: ['cab', 'ozt', 'pin', 'ugk'],
     note: "Kocaelispor 4-3-3 oynuyor (YSScores); savunmada kanatlar geri iner. Blok topun kanadına kayınca karşı kanat boşalır.",
     draw: [
       { k: 'arrow', a: [.58, .38], b: [.40, .38], c: 'w', at: 0, d: .4, lab: 'BLOK KAYIYOR', ly: 70 },
@@ -147,7 +146,7 @@ Object.assign(M.scen[0], { side: 'h', kicker2: 'TRABZONSPOR', head: 'SOLA YÜKLE
       { k: 'arrow', a: 'ozt', b: [.86, .34], c: 'acc', bend: -.15, at: 1.0, d: .45, dash: true, lab: 'ÇAPRAZ TOP', lx: 0, ly: 70 }
     ] } });
 Object.assign(M.scen[1], { side: 'h', kicker2: 'TRABZONSPOR', head: '8 NUMARA ÇIKAR, MUÇİ GİRER', result: 'BOŞ ADAM',
-  freeze: { at: 1.25, lead: 0, beats: 8, pad: 6, focus: ['tay', 'ozt', 'muc', 'onu'],
+  freeze: { at: 1.25, lead: 0, beats: 8, pad: 2, focus: ['tay', 'ozt', 'muc', 'onu'],
     note: "Kocaelispor'da Susoho tek ön libero; bir sekiz öne basınca arkası boşalır. TS'nin Kızılyıldız golü Muçi'den geldi.",
     draw: [
       { k: 'arrow', a: [.62, .36], b: 'tay', c: 'w', at: 0, d: .35, lab: 'SEKİZ ÇIKAR', lx: 210, ly: -30 },
@@ -156,7 +155,7 @@ Object.assign(M.scen[1], { side: 'h', kicker2: 'TRABZONSPOR', head: '8 NUMARA Ç
       { k: 'arrow', a: [.50, .20], b: [.48, .15], c: 'w', at: 1.3, d: .3, lab: 'ONUACHU ÇİVİLER', lx: -190, ly: 70 }
     ] } });
 Object.assign(M.scen[2], { side: 'a', kicker2: 'KOCAELİSPOR', head: "CABRAL'IN ARKASI", result: 'TEHLİKE',
-  freeze: { at: 1.5, lead: 0, beats: 8, pad: 5, focus: ['ber', 'aye', 'bak', 'cab'],
+  freeze: { at: 1.5, lead: 0, beats: 8, pad: 2, focus: ['ber', 'aye', 'bak', 'cab'],
     note: "TS, Fenerbahçe ve Kızılyıldız'a karşı öne geçip kaybetti (Haberts). Kocaelispor son 4 deplasmanında yenilmedi.",
     draw: [
       { k: 'circle', a: [.16, .64], r: 9, c: 'danger', at: 0, d: .35, lab: "CABRAL'IN ARKASI", lx: 200, ly: 230 },
@@ -165,16 +164,15 @@ Object.assign(M.scen[2], { side: 'a', kicker2: 'KOCAELİSPOR', head: "CABRAL'IN 
     ] } });
 
 // ---- Seslendirme (v3 sahne adları; görünen{okunan})
-M.vo = {
+M.vo = {   // yeni ses kaydı yavaş konuştuğu için üretilen anlatımdan cümle seçildi 1,22 (kart sahnelerinde 1,32) hızlandırıldı
   cover: "Süper Lig'de on altıncı hafta: Trabzonspor, Kocaelispor'u ağırlıyor.",
-  table: "Trabzonspor otuz dört puanla zirve yarışında. Kocaelispor yirmi yedi puanda, yedi puan geride.",
+  table: "Trabzonspor otuz dört puanla zirve yarışında.",
   stat1: "Trabzonspor bu sezon evinde yedi lig maçının yedisini de kazandı.",
   stat2: "Ama Kocaelispor yedi maçtır yenilmiyor.",
-  stat3: "Üstelik bunlar ligin en az gol yiyen iki savunması.",
-  shape: "Muhtemel on birler henüz açıklanmadı. Trabzonspor dört iki üç bir; Salah sakat, Fabinho{Fabinyo} cezalı. Kocaelispor dört üç üç, Selçuk İnan cezalı. Sahada Trabzonspor topa sahip olur: Folcarelli{Folkareli} stoperlerin arasına düşer, bekler kanada çıkar, Aral ve Saviolo{Saviyolo} içeri kayar. Kocaelispor dört beş bire yaslanır, Ayé{Aye} yukarıda bekler.",
-  s1: "Birinci yol blok kayması. Trabzonspor sol tarafa yüklenir, Kocaelispor'un bütün bloğu o kanada kayar. Karşı kanat boşalır. Ozan'ın çapraz topuyla Pina sağda tek başına kalır, Onuachu{Onuaçu} ve Saviolo{Saviyolo} ceza sahasına girer.",
-  s2: "İkinci yol ara bölge. Kocaelispor'un sekiz numarası Ozan'a basmaya çıktığında arkasında boşluk açılır. Muçi o boşlukta topla buluşur. Onuachu{Onuaçu} iki stoperi çiviler, Saviolo{Saviyolo} arkaya koşar.",
-  s3: "Kocaelispor'un yolu ise geçiş. Trabzonspor top kaybederse Cabral{Kabral} yukarıda kalır. Berkan topu kazanır, Ayé{Aye} duvar olur, Baku o boşluğa koşar. Trabzonspor son iki maçında öne geçip kaybetti.",
-  verdict: "Benim tahminim iki bir Trabzonspor. Ama Kocaelispor geçişte erken bulursa, maç bir bir biter.",
+  shape: "Sahada Trabzonspor topa sahip olur: Folcarelli{Folkareli} stoperlerin arasına düşer, bekler kanada çıkar, Aral ve Saviolo{Saviyolo} içeri kayar. Kocaelispor dört beş bire yaslanır, Ayé{Aye} yukarıda bekler.",
+  s1: "Trabzonspor sol tarafa yüklenir, Kocaelispor'un bütün bloğu o kanada kayar. Ozan'ın çapraz topuyla Pina sağda tek başına kalır, Onuachu{Onuaçu} ve Saviolo{Saviyolo} ceza sahasına girer.",
+  s2: "Kocaelispor'un sekiz numarası Ozan'a basmaya çıktığında arkasında boşluk açılır. Muçi o boşlukta topla buluşur.",
+  s3: "Trabzonspor top kaybederse Cabral{Kabral} yukarıda kalır. Berkan topu kazanır, Ayé{Aye} duvar olur, Baku o boşluğa koşar.",
+  verdict: "Benim tahminim iki bir Trabzonspor.",
   cta: "Sen ne diyorsun? Skorunu yorumlara yaz!"
 };
