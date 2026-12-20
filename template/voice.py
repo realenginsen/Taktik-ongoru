@@ -23,6 +23,7 @@ SR = 44100
 LEAD = 0.30          # sahne başından anlatıma kadar (engine.js VO_LEAD ile aynı)
 GAP = 0.16           # cümleler arası boşluk
 SPEED = float(os.environ.get('VO_SPEED', '1.0'))   # >1 hızlandırır (1.08 üstü anlaşılırlığı düşürüyor)
+SPEED_SC = [x for x in os.environ.get('VO_SPEED_SCENES', '').split(',') if x]   # VO_SPEED yalnız bu sahnelere (boşsa hepsine)
 DUCK_DB = -11.0
 
 def load_match():
@@ -219,7 +220,7 @@ def gen():
         if not segs: continue
         clip, words, t = [], [], 0.0
         for s, x in segs:
-            x = atempo(x, SPEED)
+            x = atempo(x, SPEED if (not SPEED_SC or nm in SPEED_SC) else 1.0)
             ws = align(disp(s).split(), x, wmodel)
             words += [[w, round(t0 + t, 3), round(t1 + t, 3)] for w, t0, t1 in ws]
             clip.append(x); clip.append(np.zeros(int(GAP * SR), np.float32)); t += len(x) / SR + GAP
