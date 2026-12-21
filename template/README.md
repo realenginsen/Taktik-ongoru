@@ -56,6 +56,14 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 
 - TEMPO (hesap sahibi 11.12: "taktik anlatımı yavaşlat, 90 sn'ye kadar çık, ek süreyi saha içine ver"): `M.reel.speed: .55` (oyun ağır çekim), `teleSlow: 2.2` (çizimler yavaş), `shape.beats: 32`, her senaryoda `freeze.pad: 4–6` (anlatımdan sonra donmuş çizimi izleme payı, vuruş). Senaryo anlatımı 3–4 cümle: mekanizma → boşluk → kim kullanır. Taktik sahnelerde `VO_SPEED=0.94` ile üret. Hedef toplam 80–90 sn (eyp_gs.js: 88 sn).
 
+### Ses ve altyazı güncellemesi (21.12.2026, hesap sahibinin isteği)
+- Klon referansları hesap sahibinin 21.12'de gönderdiği iki yeni kayıt: `voice/ref.wav` = kayit_6 (Şükran Cd. 5) ilk 9 sn, akıcı anlatım (default);
+  `voice/ref_enerjik.wav` = kayit_5 (Şükran Cd. 4) ilk 6,8 sn — cover/verdict/cta. Eski referanslar `voice/arsiv/`. Tam kayıtlar `voice/yeni/`.
+- "Hecelemeden, akıcı anlat": anlatımı YAVAŞLATMA (VO_SPEED < 1 kullanma; atempo uzatması hecelenmiş gibi duyuluyor). Tempo yalnızca
+  `M.reel.speed`, `teleSlow`, `freeze.pad`, `shape.beats` ile ayarlanır. Cümleleri kısa ve doğal tut.
+- Altyazıda taktik dizilişler ve skorlar RAKAMLA görünür: M.vo içinde `3-5-2{üç beş iki}`, `4-3-3{dört üç üç}`, `2-1{iki bir}`, `42{kırk iki}` yaz
+  (ekranda rakam, okunuşta yazı). "dört üç üç" gibi düz yazı KULLANMA.
+
 ### M.reel şeması (v3)
 - `tag` (üst etiket), `handle`, `cover {top, sub}`
 - `hook {scen, t0, freezeAt (vuruş katı, ör. 6*60/124), beats, every, lines[3] (son satır vurgu rengi), cam[[t,{x,y,dist,el,yaw}]], focus[pid], draw[]}`
