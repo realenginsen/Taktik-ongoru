@@ -1,1 +1,6 @@
-{"mode": "clone"}
+{"mode": "clone",
+ "refs": {"default": {"wav": "ref.wav", "txt": "ref.txt"},
+          "enerjik": {"wav": "ref_enerjik.wav", "txt": "ref_enerjik.txt"},
+          "kapanis": {"wav": "ref_enerjik.wav", "txt": "ref_enerjik.txt"},
+          "tahmin": {"wav": "ref_enerjik.wav", "txt": "ref_enerjik.txt"}},
+ "_not": "21.12.2026: hesap sahibinin 5. ve 6. kaydı (Şükran Cd. 4/5). default=kayit_6 ilk 9 sn (akıcı anlatım), enerjik/tahmin/kapanis=kayit_5 ilk 6.8 sn. Eski referanslar voice/arsiv/."}
