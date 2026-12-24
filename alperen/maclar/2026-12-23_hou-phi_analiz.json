@@ -1,0 +1,593 @@
+{
+ "slug": "2026-12-23_hou-phi",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "siyah",
+ "match": {
+  "date": "23 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "@PHI",
+  "hs": 124,
+  "as": 97,
+  "venue": "XFINITY MOBILE ARENA"
+ },
+ "line": {
+  "pts": 27,
+  "reb": 11,
+  "oreb": 2,
+  "ast": 7,
+  "fgm": 10,
+  "fga": 20,
+  "tpm": 1,
+  "tpa": 3,
+  "ftm": 6,
+  "fta": 7,
+  "min": 32,
+  "pm": "+18",
+  "to": 4
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 6,
+   "fg": "2/5",
+   "team": [
+    27,
+    20
+   ],
+   "ft": "2/2"
+  },
+  {
+   "q": 2,
+   "pts": 13,
+   "fg": "5/7",
+   "team": [
+    38,
+    27
+   ],
+   "ft": "2/2"
+  },
+  {
+   "q": 3,
+   "pts": 4,
+   "fg": "2/6",
+   "team": [
+    32,
+    20
+   ]
+  },
+  {
+   "q": 4,
+   "pts": 4,
+   "fg": "1/2",
+   "team": [
+    27,
+    30
+   ],
+   "ft": "2/3"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "11:15",
+   "tip": "FADEAWAY",
+   "ft": 9,
+   "x": 16,
+   "y": 0.5,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "9:35",
+   "tip": "KANCA",
+   "ft": 6,
+   "x": 26,
+   "y": 6,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "9:07",
+   "tip": "SMAÇ",
+   "ft": 0,
+   "x": 26,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "7:32",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 27,
+   "y": 0,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "6:34",
+   "tip": "FADEAWAY",
+   "ft": 9,
+   "x": 31,
+   "y": 7,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "11:22",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "10:16",
+   "tip": "KANCA",
+   "ft": 1,
+   "x": 25,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "9:02",
+   "tip": "KANCA",
+   "ft": 5,
+   "x": 26,
+   "y": 6,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "8:16",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 25,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "7:16",
+   "tip": "SMAÇ",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "1:04",
+   "tip": "KANCA",
+   "ft": 3,
+   "x": 26,
+   "y": 4,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "0:42",
+   "tip": "ÜÇLÜK · SOL KANAT",
+   "ft": 26,
+   "x": 10,
+   "y": 22,
+   "m": 1,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "11:00",
+   "tip": "ÜÇLÜK · ORTA",
+   "ft": 25,
+   "x": 24,
+   "y": 26,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "10:18",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 22,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "9:36",
+   "tip": "KANCA",
+   "ft": 9,
+   "x": 25,
+   "y": 9,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "7:16",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 27,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "5:57",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "4:42",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 25,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "6:01",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 25,
+   "x": 40,
+   "y": 20,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 4,
+   "clk": "5:08",
+   "tip": "TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  }
+ ],
+ "zones": {
+  "rim": "7/12",
+  "paint": "2/4",
+  "mid": "0/1",
+  "left": "1/1",
+  "top": "0/1",
+  "right": "0/1",
+  "corner": "0/0"
+ },
+ "fts": [
+  [
+   1,
+   "4:32",
+   1
+  ],
+  [
+   1,
+   "4:32",
+   1
+  ],
+  [
+   2,
+   "1:31",
+   1
+  ],
+  [
+   2,
+   "1:31",
+   1
+  ],
+  [
+   4,
+   "9:08",
+   1
+  ],
+  [
+   4,
+   "9:08",
+   0
+  ],
+  [
+   4,
+   "5:08",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 7/12 · 3/3 SMAÇ",
+   "BOYALI ALAN 2/4 · ÜÇLÜK 1/3",
+   "KANCALAR 1/5 · EN ZAYIF YÖN"
+  ],
+  "quarters": [
+   "Ç2'DE 13 SAYI · 5/7 SAHA İÇİ",
+   "İLK YARI 19 SAYI · Ç3'TE 2/6"
+  ],
+  "ft": "6/7 · Ç4'TE FAULLÜ BASKET + 1",
+  "ft_tag": "6/7",
+  "play": [
+   "7 ASİST · 4 TOP KAYBI",
+   "11 RİBAUND · 2 HÜCUM",
+   "32 DAKİKADA +18"
+  ],
+  "record": [
+   "27 SAYI FARKLA",
+   "ROCKETS'İN EN SKORERİ · 27 SAYI",
+   "SIXERS'A 2'DE 2"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "DOUBLE-DOUBLE",
+ "card_line": "POTA DİBİNDE 7/12 · 7 ASİST",
+ "card_photo": "11_penetre",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–76ERS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   8,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   44.5,
+   26,
+   "right",
+   "SAĞ KANAT"
+  ],
+  [
+   6,
+   26,
+   "left",
+   "SOL KANAT"
+  ],
+  [
+   25,
+   30,
+   "top",
+   "ORTA"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "OYUN KURUCU PİVOT",
+ "play_items": [
+  [
+   "04_pas",
+   "7",
+   "ASİST",
+   "4 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "11",
+   "RİBAUND",
+   "2 HÜCUM"
+  ]
+ ],
+ "final_photo": "13_isaret",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   18,
+   "groove"
+  ],
+  [
+   18,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910179, şut koordinatları, saatleri)",
+  "ESPN core API oyuncu istatistiği (32 dk, 27-11-7, 10/20, 1/3, 6/7, OREB 2, TO 4, +18); SI.com box score ile aynı",
+  "SI.com çeyrek skorları (HOU 27-38-32-27, PHI 20-27-20-30)",
+  "Field Level Media ve CBS Sports (Durant 26, Thompson 20; 28.11'de HOU 131-93 PHI)"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   12.0,
+   1
+  ],
+  [
+   12.5,
+   0
+  ],
+  [
+   13.0,
+   1
+  ],
+  [
+   13.5,
+   1
+  ],
+  [
+   14.0,
+   0
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   1
+  ],
+  [
+   15.5,
+   1
+  ],
+  [
+   16.0,
+   0
+  ],
+  [
+   16.5,
+   1
+  ],
+  [
+   17.0,
+   0
+  ],
+  [
+   17.5,
+   0
+  ],
+  [
+   18.0,
+   0
+  ],
+  [
+   18.5,
+   1
+  ],
+  [
+   19.0,
+   1
+  ],
+  [
+   19.5,
+   0
+  ],
+  [
+   20.0,
+   0
+  ],
+  [
+   20.5,
+   1
+  ],
+  [
+   34.3,
+   1
+  ],
+  [
+   34.55,
+   1
+  ],
+  [
+   34.8,
+   1
+  ],
+  [
+   35.05,
+   1
+  ],
+  [
+   35.3,
+   1
+  ],
+  [
+   35.55,
+   0
+  ],
+  [
+   35.8,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 22.0
+}
