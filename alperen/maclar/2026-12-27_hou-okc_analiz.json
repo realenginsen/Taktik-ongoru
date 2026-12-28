@@ -1,0 +1,714 @@
+{
+ "slug": "2026-12-27_hou-okc",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "kirmizi",
+ "match": {
+  "date": "27 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "OKC",
+  "hs": 102,
+  "as": 119,
+  "venue": "TOYOTA CENTER"
+ },
+ "line": {
+  "pts": 36,
+  "reb": 18,
+  "oreb": 8,
+  "ast": 4,
+  "fgm": 13,
+  "fga": 27,
+  "tpm": 1,
+  "tpa": 5,
+  "ftm": 9,
+  "fta": 10,
+  "min": 40,
+  "pm": "-12",
+  "to": 5
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 5,
+   "fg": "2/6",
+   "team": [
+    27,
+    31
+   ],
+   "ft": "1/2"
+  },
+  {
+   "q": 2,
+   "pts": 20,
+   "fg": "8/12",
+   "team": [
+    33,
+    25
+   ],
+   "ft": "3/3"
+  },
+  {
+   "q": 3,
+   "pts": 4,
+   "fg": "1/5",
+   "team": [
+    19,
+    32
+   ],
+   "ft": "2/2"
+  },
+  {
+   "q": 4,
+   "pts": 7,
+   "fg": "2/4",
+   "team": [
+    23,
+    31
+   ],
+   "ft": "3/3"
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "11:46",
+   "tip": "ORTA MESAFE",
+   "ft": 16,
+   "x": 24,
+   "y": 16,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "9:57",
+   "tip": "TAMAMLAMA",
+   "ft": 1,
+   "x": 25,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "9:32",
+   "tip": "ÜÇLÜK · ORTA",
+   "ft": 27,
+   "x": 25,
+   "y": 27,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 1,
+   "clk": "8:49",
+   "tip": "İKİLİK",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "8:00",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 22,
+   "y": -1,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "6:32",
+   "tip": "ÜÇLÜK · ORTA",
+   "ft": 26,
+   "x": 27,
+   "y": 26,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 2,
+   "clk": "10:22",
+   "tip": "İKİLİK",
+   "ft": 13,
+   "x": 22,
+   "y": 13,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "9:55",
+   "tip": "TURNİKE",
+   "ft": 3,
+   "x": 23,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "8:04",
+   "tip": "PENETRE TURNİKE · BLOK",
+   "ft": 4,
+   "x": 21,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "7:30",
+   "tip": "KANCA",
+   "ft": 4,
+   "x": 25,
+   "y": 4,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "6:24",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "6:18",
+   "tip": "PENETRE TURNİKE",
+   "ft": 2,
+   "x": 23,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "5:28",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "4:44",
+   "tip": "PENETRE TURNİKE",
+   "ft": 4,
+   "x": 21,
+   "y": -1,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "4:20",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 23,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 2,
+   "clk": "3:46",
+   "tip": "FADEAWAY",
+   "ft": 10,
+   "x": 24,
+   "y": 10,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "1:40",
+   "tip": "ÜÇLÜK · ORTA",
+   "ft": 27,
+   "x": 33,
+   "y": 26,
+   "m": 1,
+   "three": 1
+  },
+  {
+   "q": 2,
+   "clk": "1:10",
+   "tip": "ÜÇLÜK · SOL KANAT",
+   "ft": 27,
+   "x": 7,
+   "y": 20,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "9:03",
+   "tip": "ORTA MESAFE",
+   "ft": 15,
+   "x": 25,
+   "y": 15,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "8:04",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 27,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "7:39",
+   "tip": "KANCA · BLOK",
+   "ft": 8,
+   "x": 25,
+   "y": 8,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "3:26",
+   "tip": "TURNİKE · BLOK",
+   "ft": 1,
+   "x": 24,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 3,
+   "clk": "0:16",
+   "tip": "PENETRE TURNİKE",
+   "ft": 4,
+   "x": 27,
+   "y": 3,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "11:46",
+   "tip": "İKİLİK",
+   "ft": 12,
+   "x": 24,
+   "y": 12,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "7:12",
+   "tip": "PENETRE TURNİKE",
+   "ft": 1,
+   "x": 26,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "6:02",
+   "tip": "TURNİKE",
+   "ft": 3,
+   "x": 25,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "1:30",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 27,
+   "x": 38,
+   "y": 24,
+   "m": 0,
+   "three": 1
+  }
+ ],
+ "zones": {
+  "rim": "11/16",
+  "paint": "1/4",
+  "mid": "0/2",
+  "left": "0/1",
+  "top": "1/3",
+  "right": "0/1",
+  "corner": "0/0"
+ },
+ "fts": [
+  [
+   1,
+   "5:33",
+   0
+  ],
+  [
+   1,
+   "5:33",
+   1
+  ],
+  [
+   2,
+   "4:20",
+   1
+  ],
+  [
+   2,
+   "1:07",
+   1
+  ],
+  [
+   2,
+   "1:07",
+   1
+  ],
+  [
+   3,
+   "9:59",
+   1
+  ],
+  [
+   3,
+   "9:59",
+   1
+  ],
+  [
+   4,
+   "8:45",
+   1
+  ],
+  [
+   4,
+   "8:45",
+   1
+  ],
+  [
+   4,
+   "6:02",
+   1
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 11/16 · EN GÜÇLÜ YÖN",
+   "BOYALI ALAN 1/4 · 3 ŞUTU BLOKLANDI",
+   "DIŞARIDA 1/7 · EN ZAYIF YÖN"
+  ],
+  "quarters": [
+   "İLK YARI 25 SAYI · Ç2'DE 20 SAYI",
+   "İKİNCİ YARI 11 SAYI · 3/9 SAHA İÇİ"
+  ],
+  "ft": "9/10 · İKİ KEZ FAULLÜ BASKET + 1",
+  "ft_tag": "9/10",
+  "play": [
+   "18 RİBAUND · 8 HÜCUM",
+   "4 ASİST · 5 TOP KAYBI",
+   "2 TOP ÇALMA · 2 BLOK"
+  ],
+  "record": [
+   "DEVRE 60–56 ÖNDE",
+   "OKC 2. YARI İLK 14 ÜÇLÜKTEN 11",
+   "ROCKETS ÜÇLÜKTE 5/26"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "DOUBLE-DOUBLE",
+ "card_line": "36 SAYI · 18 RİBAUND · 8 HÜCUM",
+ "card_photo": "08_odak",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–THUNDER",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   9,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   25,
+   31,
+   "top",
+   "ÜÇLÜK ORTA"
+  ],
+  [
+   6,
+   25,
+   "left",
+   "SOL KANAT"
+  ],
+  [
+   44.5,
+   27,
+   "right",
+   "SAĞ KANAT"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "18 RİBAUNDLUK GECE",
+ "play_items": [
+  [
+   "05_ribaund-smac",
+   "18",
+   "RİBAUND",
+   "8 HÜCUM"
+  ],
+  [
+   "04_pas",
+   "4",
+   "ASİST",
+   "5 TOP KAYBI"
+  ]
+ ],
+ "final_photo": "07_eller-basta",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   18,
+   "groove"
+  ],
+  [
+   18,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN core API play-by-play (gameId 401910195; şut koordinatları, saatleri)",
+  "ESPN core API oyuncu istatistiği (40 dk, 36-18-4, 13/27, 1/5, 9/10, OREB 8, STL 2, BLK 2, TO 5, -12)",
+  "ESPN çeyrek skorları (HOU 27-33-19-23, OKC 31-25-32-31), final 102-119",
+  "AP (ABC News) ve ESPN: devre 60-56 HOU, Sengun ilk yarıda 25; OKC ikinci yarı ilk 14 üçlükten 11; HOU üçlükte 5/26"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.25,
+   1
+  ],
+  [
+   11.5,
+   0
+  ],
+  [
+   11.75,
+   0
+  ],
+  [
+   12.0,
+   1
+  ],
+  [
+   12.25,
+   0
+  ],
+  [
+   12.5,
+   1
+  ],
+  [
+   12.75,
+   1
+  ],
+  [
+   13.0,
+   0
+  ],
+  [
+   13.25,
+   1
+  ],
+  [
+   13.5,
+   0
+  ],
+  [
+   13.75,
+   1
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.25,
+   1
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   14.75,
+   0
+  ],
+  [
+   15.0,
+   1
+  ],
+  [
+   15.25,
+   0
+  ],
+  [
+   15.5,
+   0
+  ],
+  [
+   15.75,
+   1
+  ],
+  [
+   16.0,
+   0
+  ],
+  [
+   16.25,
+   0
+  ],
+  [
+   16.5,
+   0
+  ],
+  [
+   16.75,
+   0
+  ],
+  [
+   17.0,
+   1
+  ],
+  [
+   17.25,
+   1
+  ],
+  [
+   17.5,
+   0
+  ],
+  [
+   34.3,
+   0
+  ],
+  [
+   34.55,
+   1
+  ],
+  [
+   34.8,
+   1
+  ],
+  [
+   35.05,
+   1
+  ],
+  [
+   35.3,
+   1
+  ],
+  [
+   35.55,
+   1
+  ],
+  [
+   35.8,
+   1
+  ],
+  [
+   36.05,
+   1
+  ],
+  [
+   36.3,
+   1
+  ],
+  [
+   36.55,
+   1
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.25,
+ "zone_t": 18.0
+}
