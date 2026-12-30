@@ -109,5 +109,22 @@
       "etiket": true
     }
   ],
-  "muzik_sira": 8
+  "muzik_sira": 8,
+  "oylama": {
+    "aktif": true,
+    "bitis": "2027-01-19",
+    "not": "Alperen maçı olmayan sabahlar All-Star oylama story'si (kullanıcı isteği 31.12.2026). Houston parçaları sırayla.",
+    "muzik": [
+      [
+        "01_put-orbit-in-your-shoes.mp3",
+        120
+      ],
+      [
+        "02_this-is-houston-thats-a-problem.mp3",
+        27
+      ]
+    ],
+    "muzik_sira": 0,
+    "posted": []
+  }
 }

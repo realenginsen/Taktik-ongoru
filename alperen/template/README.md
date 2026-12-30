@@ -10,6 +10,15 @@
 - Şut sayısı 24+ ise `shot_dt` 0,25; map sahnesi 16 sn (shot_t0 = sahne başı + 1, zone_t = sahne başı + 8).
 - PAYLAŞIM ETİKETLERİ (kullanıcı isteği): story'de Alperen ve Houston Rockets etiketlenir. `create_story` params: `{"video_url": <adres>, "user_tags": [{"username": "alperen.sengun", "x": 0.87, "y": 0.79}, {"username": "houstonrockets", "x": 0.85, "y": 0.145}]}`. Etiketli paylaşım hata verirse bir kez etiketsiz dene ve kullanıcıya etiketin neden eklenemediğini yaz.
 
+## >>> ALL-STAR OYLAMA STORY'Sİ (31.12.2026 kullanıcı isteği; 19.01.2027'ye kadar) <<<
+- Ne zaman: Alperen'in maç story'si olmayan sabahlar (Rockets dün gece oynamadı ya da Alperen oynamadı). `state.json` → `oylama.aktif` true ve TSİ bugün ≤ `oylama.bitis` olmalı; `oylama.posted` içinde bugünün tarihi varsa tekrar paylaşma.
+- Veri: `alperen/oylama/veri.json` (3 kat oy günleri, ağırlık, nasıl oy verilir, taraftar sonuçları). Her çalışmada web'de yeni taraftar sonucu (fan returns) açıklandı mı bak; açıklandıysa Batı ilk 10'u (isim, takım, oy) en az 2 kaynakla doğrulayıp `donusler` listesinin SONUNA ekle (isimler BÜYÜK HARF, Alperen satırı "ŞENGÜN"). Hafızadan rakam yok.
+- Render (template içinden): `python3 render_oylama.py ../oylama/veri.json <TSİ bugün YYYY-MM-DD> ../gorseller video.mp4 plan.json` (önizleme: `... x.mp4 preview 3.5 12.5 23.5 30.5 37` → `prev_oy/`, AÇ BAK, sil). 40 sn; 5 sahne: geri sayım, Batı ilk 10 (ilk 5 çizgisi), nasıl oy verilir, 3 kat oy günleri + ağırlık, "BUGÜN OY VER". Altyazılar veriden otomatik (alttaki kutu, köşe figürünün solunda).
+- Müzik: yalnız Houston parçaları, sırayla: `oylama.muzik[oylama.muzik_sira % 2]` → `python3 music.py plan.json music.wav ../muzik/<dosya> <baslangic>`; ffmpeg birleştirme maç story'siyle aynı.
+- Dosya: `alperen/videos/oylama/<YYYY-MM-DD>_allstar_oylama.mp4` (ara dosyaları commit etme).
+- Paylaşım: `create_story` params `{"video_url": <raw adres>, "user_tags": [{"username": "alperen.sengun", "x": 0.87, "y": 0.79}]}`. Instagram API story'ye tıklanabilir link (link çıkartması) ekleyemez; yönlendirme videodaki NBA.COM/VOTE yazısıyla yapılır.
+- Başarılıysa `oylama.posted`'a {tarih, dosya, media_id, muzik, sira, oy, etiket} ekle, `oylama.muzik_sira` +1, commit+push.
+
 ---
 # (v2 — eski kurallar; v3'le çelişmeyen her şey geçerli: VERİ, KONTROL, MÜZİK, KALICI KURALLAR)
 

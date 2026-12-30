@@ -1,0 +1,30 @@
+{
+  "not": "NBA All-Star 2027 taraftar oylaması verisi. Yeni taraftar sonucu açıklanınca 'donusler' listesine EN SONA eklenir (en az 2 kaynakla doğrula). Story her zaman son dönüşü gösterir.",
+  "bitis": "2027-01-19",
+  "baslangic": "2026-12-15",
+  "uc_kat_gunleri": ["2026-12-22", "2026-12-25", "2026-12-29", "2027-01-05", "2027-01-12", "2027-01-18"],
+  "agirlik": {"taraftar": 50, "oyuncu": 25, "medya": 25},
+  "mac": "21 ŞUBAT 2027 · PHOENIX",
+  "nasil": ["NBA APP YA DA NBA.COM/VOTE", "ÜCRETSİZ NBA ID İLE GİRİŞ", "BATI'DAN 5 OYUNCU · POZİSYON SERBEST", "HER GÜN 1 OY"],
+  "donusler": [
+    {
+      "tarih": "2026-12-29",
+      "baslik": "İLK TARAFTAR SONUÇLARI",
+      "konferans": "BATI",
+      "liste": [
+        ["WEMBANYAMA", "SAS", 1257681],
+        ["DONČIĆ", "LAL", 1114127],
+        ["CURRY", "GSW", 1091712],
+        ["FLAGG", "DAL", 878116],
+        ["GILGEOUS-ALEXANDER", "OKC", 636068],
+        ["EDWARDS", "MIN", 556428],
+        ["ŞENGÜN", "HOU", 518560],
+        ["DURANT", "HOU", 454741],
+        ["JOKIĆ", "DEN", 373493],
+        ["AVDIJA", "POR", 370541]
+      ],
+      "kaynak": ["CBS Sports: 2027 NBA All-Star Game voting first round", "Eurohoops: Wembanyama and Antetokounmpo lead first NBA All-Star voting returns"]
+    }
+  ],
+  "kaynak": ["NBA.com: Voting for 2027 NBA All-Star Game is underway (15 Ara–19 Oca, NBA App / NBA.com/vote, 3 kat oy günleri)", "Nacionale: ağırlık %50 taraftar, %25 oyuncu, %25 medya; günde 1 oy, konferans başına 5 oyuncu, pozisyon serbest"]
+}
