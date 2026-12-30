@@ -337,6 +337,12 @@
       "week": "2026-W53",
       "file": "stories/music/sakin-akis_31319.mp3",
       "neden": "Büyükçekmece'de hava yağmurlu: hesap sahibinin yağmurlu hava parçası."
+    },
+    {
+      "date": "2026-12-30",
+      "week": "2026-W53",
+      "file": "stories/music/gunesli_22975.mp3",
+      "neden": "Büyükçekmece'de hava parçalı bulutlu/güneşli: hesap sahibinin güneşli hava parçası."
     }
   ]
 }
