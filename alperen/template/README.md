@@ -1,6 +1,7 @@
 # Alperen maç analizi — Instagram story şablonu
 
 ## >>> v3 (GÜNCEL, 07.12.2026'da kullanıcı onayladı) — aşağıdaki v2 kurallarından ÖNCE gelir <<<
+- ZEMİN (31.12.2026 kullanıcı isteği: "siyah arka plandan çıkalım"): render_v3.py varsayılanı artık KREM zemin (`tema: "acik"`, koyu yazı, kırmızı vurgu). Eski siyah için mac.json'a `"tema": "koyu"` yazılır; kullanıcı istemedikçe yazma.
 - Render: `python3 render_v3.py mac.json ../gorseller video.mp4` (önizleme: `... x.mp4 preview 2.5 8.5 16 24.5 32.5 37.5 41.5 46.5` → kareler `prev3/`, AÇ BAK, sonra `prev3/` klasörünü sil). Eski `render.py` (v2) yalnız yedek.
 - mac.json şeması v2 ile AYNI (alanlar aşağıda). Onaylı v3 örnek: `../maclar/2026-12-06_hou-phx_analiz.json` → `../videos/ornek_v3_2026-12-06_hou-phx.mp4`.
 - Tasarım: Barlow Condensed (başlık/rakam) + IBM Plex Mono (etiket/veri), `fonts/` içinde. İnce çizgi + 12 kolon grid, sahne numarası "02 / 07", üstte isim + skor ve sahne ilerleme çubuğu, altta @demiralpgoals + kaynak satırı, kırmızı şerit geçişleri, yavaş kamera itişi.
@@ -13,7 +14,7 @@
 ## >>> ALL-STAR OYLAMA STORY'Sİ (31.12.2026 kullanıcı isteği; 19.01.2027'ye kadar) <<<
 - Ne zaman: Alperen'in maç story'si olmayan sabahlar (Rockets dün gece oynamadı ya da Alperen oynamadı). `state.json` → `oylama.aktif` true ve TSİ bugün ≤ `oylama.bitis` olmalı; `oylama.posted` içinde bugünün tarihi varsa tekrar paylaşma.
 - Veri: `alperen/oylama/veri.json` (3 kat oy günleri, ağırlık, nasıl oy verilir, taraftar sonuçları). Her çalışmada web'de yeni taraftar sonucu (fan returns) açıklandı mı bak; açıklandıysa Batı ilk 10'u (isim, takım, oy) en az 2 kaynakla doğrulayıp `donusler` listesinin SONUNA ekle (isimler BÜYÜK HARF, Alperen satırı "ŞENGÜN"). Hafızadan rakam yok.
-- Render (template içinden): `python3 render_oylama.py ../oylama/veri.json <TSİ bugün YYYY-MM-DD> ../gorseller video.mp4 plan.json` (önizleme: `... x.mp4 preview 3.5 12.5 23.5 30.5 37` → `prev_oy/`, AÇ BAK, sil). 40 sn; 5 sahne: geri sayım, Batı ilk 10 (ilk 5 çizgisi), nasıl oy verilir, 3 kat oy günleri + ağırlık, "BUGÜN OY VER". Altyazılar veriden otomatik (alttaki kutu, köşe figürünün solunda).
+- Render (template içinden): `python3 render_oylama.py ../oylama/veri.json <TSİ bugün YYYY-MM-DD> ../gorseller video.mp4 plan.json` (önizleme: `... x.mp4 preview 3.5 12.5 23.5 30.5 37` → `prev_oy/`, AÇ BAK, sil). 40 sn; 5 sahne: geri sayım, Batı ilk 10 (ilk 5 çizgisi), nasıl oy verilir, 3 kat oy günleri + ağırlık, "BUGÜN OY VER". Altyazılar veriden otomatik (alttaki kutu, köşe figürünün solunda). Renkler Phoenix/Valley (mor zemin → gün batımı turuncusu, turuncu vurgu, sarı büyük ALL-STAR başlığı); logo yok.
 - Müzik: yalnız Houston parçaları, sırayla: `oylama.muzik[oylama.muzik_sira % 2]` → `python3 music.py plan.json music.wav ../muzik/<dosya> <baslangic>`; ffmpeg birleştirme maç story'siyle aynı.
 - Dosya: `alperen/videos/oylama/<YYYY-MM-DD>_allstar_oylama.mp4` (ara dosyaları commit etme).
 - Paylaşım: `create_story` params `{"video_url": <raw adres>, "user_tags": [{"username": "alperen.sengun", "x": 0.87, "y": 0.79}]}`. Instagram API story'ye tıklanabilir link (link çıkartması) ekleyemez; yönlendirme videodaki NBA.COM/VOTE yazısıyla yapılır.

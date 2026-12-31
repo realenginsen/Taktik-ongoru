@@ -9,8 +9,9 @@ W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = os.path.join(HERE, 'fonts')
 FONTS = {'D': 'BarlowCondensed-Black.ttf', 'DX': 'BarlowCondensed-ExtraBold.ttf', 'DS': 'BarlowCondensed-SemiBold.ttf',
          'M': 'IBMPlexMono-Medium.ttf', 'MS': 'IBMPlexMono-SemiBold.ttf', 'MB': 'IBMPlexMono-Bold.ttf'}
-BG = (10, 11, 14); INK = (242, 240, 235); SUB = (132, 137, 148); DIM = (78, 82, 92); HAIR = (44, 47, 56)
-RED = (218, 26, 64); MADE = (61, 220, 151); AMBER = (255, 189, 72); BAR = (64, 68, 80)
+# Phoenix / Valley renkleri (31.12.2026 kullanıcı isteği): mor zemin, turuncu vurgu, gün batımı sarısı; logo yok
+BG = (34, 15, 78); INK = (252, 248, 242); SUB = (214, 200, 236); DIM = (150, 128, 196); HAIR = (98, 72, 152)
+RED = (240, 98, 28); MADE = (61, 220, 151); AMBER = (255, 194, 46); BAR = (122, 96, 180)
 L, R = 72, 1008; CWID = R - L
 AYLAR = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK']
 AYK = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
@@ -88,10 +89,13 @@ def fit(s, k, size, mx):
 
 def make_bg():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    a = np.zeros((H, W, 3), np.float32) + np.array(BG, np.float32)
-    g = np.exp(-(((x - 760) / 700) ** 2 + ((y - 520) / 760) ** 2)); a += g[..., None] * np.array([26, 6, 12])
-    v = ((x - 540) / 760) ** 2 + ((y - 960) / 1150) ** 2; a *= (1 - .35 * np.clip(v, 0, 1))[..., None]
-    a[(x.astype(int) - L) % 78 == 0] += 3
+    t = y / H; stops = [(0, (30, 13, 70)), (.5, (66, 24, 112)), (.82, (150, 46, 92)), (1, (226, 96, 34))]   # gece moru → gün batımı
+    a = np.zeros((H, W, 3), np.float32)
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        m = ((t >= t0) & (t <= t1))[..., None]; u = ((t - t0) / (t1 - t0))[..., None]
+        a = np.where(m, np.array(c0, np.float32) * (1 - u) + np.array(c1, np.float32) * u, a)
+    g = np.exp(-(((x - 860) / 420) ** 2 + ((y - 420) / 420) ** 2)); a += g[..., None] * np.array([60, 30, -10])   # güneş ışığı
+    a[(x.astype(int) - L) % 78 == 0] += 5
     return Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert('RGBA')
 BGI = make_bg()
 GRAIN = [Image.fromarray(np.random.default_rng(i).normal(128, 16, (H // 2, W // 2)).clip(0, 255).astype(np.uint8), 'L').resize((W, H)) for i in range(6)]
@@ -160,7 +164,7 @@ def subtitle(fr, t):
     # daktilo: karakterler ilk 0,9 sn'de akar
     n = sum(len(x) for x in lines); shown = int(n * cl((t - a) / .9))
     l, d = lay(); lh = 46; h = 30 + lh * len(lines); y0 = 1580 - h
-    d.rounded_rectangle([SUBX0, y0, SUBX1, 1580], 10, fill=(0, 0, 0, int(175 * k)))
+    d.rounded_rectangle([SUBX0, y0, SUBX1, 1580], 10, fill=(22, 8, 44, int(190 * k)))
     d.rectangle([SUBX0, y0, SUBX0 + 6, 1580], fill=A(RED, k))
     c = 0
     for j, ln in enumerate(lines):
@@ -172,9 +176,10 @@ def subtitle(fr, t):
 def sc_intro(c, t):
     lt = t; l, d = lay()
     d.line([L, 560, L + CWID * eio(lt / .9), 560], fill=A(HAIR, 1), width=2)
-    TT(d, L, 596, 'NBA ALL-STAR 2027', F('MS', 26), RED, eo((lt - .2) / .3), 3)
+    TT(d, L, 596, '2027 · PHOENIX', F('MS', 26), RED, eo((lt - .2) / .3), 3)
     TT(d, R, 596, 'TARAFTAR OYLAMASI', F('M', 24), SUB, eo((lt - .3) / .3), 3, 'r')
     c.alpha_composite(l)
+    rev(c, L - 8, 336, 'ALL-STAR', fit('ALL-STAR', 'D', 210, CWID + 8), AMBER, (lt - .1) / .5)
     rev(c, L - 8, 640, 'ALPEREN', F('D', 200), INK, (lt - .3) / .5)
     rev(c, L - 8, 836, 'ŞENGÜN', F('D', 200), INK, (lt - .55) / .5, stroke=3)
     l, d = lay(); a = eo((lt - 1.0) / .4); y = 1190
@@ -200,7 +205,7 @@ def sc_rank(c, t):
     for i, (nm, tm, v) in enumerate(LST):
         k = eo((lt - .4 - i * .12) / .4); y = y0 + i * step; me = i == ai
         if me:
-            km = eo((lt - 2.0) / .4); d.rectangle([L - 16, y - 34, R + 8, y + 34], fill=A((40, 12, 20), km))
+            km = eo((lt - 2.0) / .4); d.rectangle([L - 16, y - 34, R + 8, y + 34], fill=A((112, 40, 78), km))
             d.rectangle([L - 16, y - 34, L - 10, y + 34], fill=A(RED, km))
         TT(d, L, y, f"{i + 1:02d}", F('MB', 24), RED if me else DIM, k, 1)
         TT(d, L + 56, y, nm, fit(nm, 'DX', 46, 250), INK if me else (205, 205, 210), k)

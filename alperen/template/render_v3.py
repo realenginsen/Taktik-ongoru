@@ -12,10 +12,16 @@ FONTS = {'D': 'BarlowCondensed-Black.ttf', 'DX': 'BarlowCondensed-ExtraBold.ttf'
 BG = (10, 11, 14); INK = (242, 240, 235); SUB = (132, 137, 148); DIM = (78, 82, 92); HAIR = (44, 47, 56)
 RED = (218, 26, 64); MADE = (61, 220, 151); MISS = (255, 94, 94); AMBER = (255, 189, 72); BAR = (64, 68, 80)
 L, R = 72, 1008; CWID = R - L
+ONRED = INK; SUBN = (200, 200, 205)
 
 cfg = json.load(open(sys.argv[1])); GDIR = sys.argv[2]; OUT = sys.argv[3]
 PREVIEW = [float(x) for x in sys.argv[5:]] if len(sys.argv) > 4 and sys.argv[4] == 'preview' else None
 BEAT = 60 / cfg.get('bpm', 120); JER = cfg.get('jersey', 'kirmizi')
+TEMA = cfg.get('tema', 'acik')          # 'acik' (krem zemin, 31.12.2026 kullanıcı isteği) | 'koyu' (eski siyah)
+LIGHT = TEMA == 'acik'
+if LIGHT:
+    BG = (243, 238, 229); INK = (22, 22, 28); SUB = (98, 100, 110); DIM = (160, 157, 160); HAIR = (212, 205, 194)
+    MADE = (14, 150, 96); MISS = (214, 48, 60); AMBER = (190, 112, 0); BAR = (196, 190, 182); ONRED = (255, 255, 255); SUBN = (120, 120, 128)
 M = cfg['match']; LN = cfg['line']; INS = cfg['insights']
 AWAY = M['away'].lstrip('@'); ATH = M['away'].startswith('@')
 _f = {}
@@ -86,9 +92,15 @@ def badge(dst, name, cx, cy, size, a=1., sc=1.):
 def make_bg():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     a = np.zeros((H, W, 3), np.float32) + np.array(BG, np.float32)
-    g = np.exp(-(((x - 760) / 700) ** 2 + ((y - 520) / 760) ** 2)); a += g[..., None] * np.array([26, 6, 12])   # sıcak kırmızı ışık
-    v = ((x - 540) / 760) ** 2 + ((y - 960) / 1150) ** 2; a *= (1 - .35 * np.clip(v, 0, 1))[..., None]          # vinyet
-    a[(x.astype(int) - L) % 78 == 0] += 3                                                                       # 12 kolon grid
+    g = np.exp(-(((x - 760) / 700) ** 2 + ((y - 520) / 760) ** 2))
+    if LIGHT:
+        a += g[..., None] * np.array([8, -10, -10])                                                             # hafif sıcak ışık
+        v = ((x - 540) / 760) ** 2 + ((y - 960) / 1150) ** 2; a *= (1 - .10 * np.clip(v, 0, 1))[..., None]
+        a[(x.astype(int) - L) % 78 == 0] -= 7
+    else:
+        a += g[..., None] * np.array([26, 6, 12])   # sıcak kırmızı ışık
+        v = ((x - 540) / 760) ** 2 + ((y - 960) / 1150) ** 2; a *= (1 - .35 * np.clip(v, 0, 1))[..., None]          # vinyet
+        a[(x.astype(int) - L) % 78 == 0] += 3                                                                       # 12 kolon grid
     return Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert('RGBA')
 BGI = make_bg()
 GRAIN = [Image.fromarray(np.random.default_rng(i).normal(128, 16, (H // 2, W // 2)).clip(0, 255).astype(np.uint8), 'L').resize((W, H)) for i in range(6)]
@@ -105,8 +117,8 @@ def zone_of(x, y, three=None):
 def make_court():
     k = 3; im = Image.new('RGBA', (CW * k, CHt * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     def P(x, y): return (x * S * k, (y + 5.25) * S * k)
-    lw = 2 * k; col = (200, 200, 205, 150); soft = (200, 200, 205, 70)
-    d.rectangle([*P(17, -5.25), *P(33, 13.75)], fill=(255, 255, 255, 10), outline=col, width=lw)
+    lw = 2 * k; col = (60, 60, 70, 170) if LIGHT else (200, 200, 205, 150); soft = (60, 60, 70, 80) if LIGHT else (200, 200, 205, 70)
+    d.rectangle([*P(17, -5.25), *P(33, 13.75)], fill=(0, 0, 0, 10) if LIGHT else (255, 255, 255, 10), outline=col, width=lw)
     cx, cy = P(25, 13.75); r = 6 * S * k
     d.arc([cx - r, cy - r, cx + r, cy + r], 0, 180, fill=col, width=lw)
     for a0 in range(180, 360, 12): d.arc([cx - r, cy - r, cx + r, cy + r], a0, a0 + 6, fill=soft, width=lw)
@@ -259,7 +271,7 @@ def sc_intro(c, t):
     l, d = lay(); a3 = eo((lt - 1.6) / .35)
     wv = tw('MAÇ ANALİZİ', F('MB', 34), 6) + 56
     d.rectangle([L, 1430, L + wv * a3, 1500], fill=A(RED, 1 if a3 > 0 else 0))
-    if a3 > .6: TT(d, L + 28, 1465, 'MAÇ ANALİZİ', F('MB', 34), INK, (a3 - .6) / .4, 6)
+    if a3 > .6: TT(d, L + 28, 1465, 'MAÇ ANALİZİ', F('MB', 34), ONRED, (a3 - .6) / .4, 6)
     c.alpha_composite(l)
 
 def sc_card(c, t):
@@ -269,7 +281,7 @@ def sc_card(c, t):
         if b:
             l, d = lay(); k = eo((lt - 2.4) / .3); f = F('DX', 40); w = tw(b, f, 2) + 36
             d.rectangle([R - w, 420, R - w + w * k, 478], fill=A(RED, 1 if k > 0 else 0))
-            if k > .5: TT(d, R - w + 18, 449, b, f, INK, (k - .5) * 2, 2)
+            if k > .5: TT(d, R - w + 18, 449, b, f, ONRED, (k - .5) * 2, 2)
             dst.alpha_composite(l)
     title(c, t0, t, 2, 'MAÇ KARTI', f"{LN['min']} DAKİKA  ·  ARTI/EKSİ {LN['pm']}", right)
     l, d = lay()
@@ -369,7 +381,7 @@ def sc_quarters(c, t):
         st = .3 + i * BEAT * .5; k = eo((lt - st) / .6); x = L + 56 + i * cw + cw / 2
         h = hmax * q['pts'] / top * k; hl = q['pts'] == mx; bw = 92
         d.rectangle([x - bw / 2, base - h, x + bw / 2, base], fill=A(RED if hl else BAR, cl(k * 4)))
-        if k > 0: TT(d, x, base - h - 52, str(int(round(q['pts'] * k))), F('D', 92), INK if hl else (200, 200, 205), cl(k * 3), 0, 'm')
+        if k > 0: TT(d, x, base - h - 52, str(int(round(q['pts'] * k))), F('D', 92), INK if hl else SUBN, cl(k * 3), 0, 'm')
     # tablo
     rows = [('', [f"Ç{q['q']}" for q in Q]), ('FG', [q['fg'] for q in Q]), ('HOU', [str(q['team'][0]) for q in Q]), (AWAY, [str(q['team'][1]) for q in Q])]
     for r_, (lab, vals) in enumerate(rows):
@@ -433,7 +445,7 @@ def sc_final(c, t):
     if len(rec) > 2:
         l, d = lay(); k = eo((lt - 1.0) / .35); f = F('DX', 70); w = tw(rec[2], f) + 48
         d.rectangle([L, 890, L + w * k, 985], fill=A(RED, 1 if k > 0 else 0))
-        if k > .6: TT(d, L + 24, 937, rec[2], f, INK, (k - .6) / .4)
+        if k > .6: TT(d, L + 24, 937, rec[2], f, ONRED, (k - .6) / .4)
         c.alpha_composite(l)
     l, d = lay(); k = eo((lt - 1.8) / .4)
     d.line([L, 1080, R, 1080], fill=A(HAIR, k), width=2)
