@@ -1,0 +1,532 @@
+{
+ "slug": "2026-12-30_hou-gsw",
+ "dur": 48,
+ "bpm": 120,
+ "jersey": "siyah",
+ "match": {
+  "date": "30 ARALIK 2026",
+  "comp": "NBA",
+  "home": "HOU",
+  "away": "@GSW",
+  "hs": 105,
+  "as": 106,
+  "venue": "CHASE CENTER"
+ },
+ "line": {
+  "pts": 17,
+  "reb": 10,
+  "oreb": 3,
+  "ast": 9,
+  "fgm": 8,
+  "fga": 20,
+  "tpm": 0,
+  "tpa": 2,
+  "ftm": 1,
+  "fta": 2,
+  "min": 34,
+  "pm": "0",
+  "to": 4
+ },
+ "quarters": [
+  {
+   "q": 1,
+   "pts": 3,
+   "fg": "1/4",
+   "team": [
+    30,
+    30
+   ],
+   "ft": "1/2"
+  },
+  {
+   "q": 2,
+   "pts": 2,
+   "fg": "1/3",
+   "team": [
+    24,
+    27
+   ]
+  },
+  {
+   "q": 3,
+   "pts": 6,
+   "fg": "3/4",
+   "team": [
+    30,
+    26
+   ]
+  },
+  {
+   "q": 4,
+   "pts": 6,
+   "fg": "3/9",
+   "team": [
+    21,
+    23
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "q": 1,
+   "clk": "9:54",
+   "tip": "İKİLİK",
+   "ft": 3,
+   "x": 25,
+   "y": 4,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "9:10",
+   "tip": "PENETRE TURNİKE",
+   "ft": 4,
+   "x": 28,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 1,
+   "clk": "6:07",
+   "tip": "İKİLİK",
+   "ft": 8,
+   "x": 17,
+   "y": 1,
+   "m": 0
+  },
+  {
+   "q": 1,
+   "clk": "5:26",
+   "tip": "İKİLİK",
+   "ft": 6,
+   "x": 19,
+   "y": 2,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "9:53",
+   "tip": "PENETRE FLOATER",
+   "ft": 8,
+   "x": 28,
+   "y": 7,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "1:44",
+   "tip": "İKİLİK",
+   "ft": 9,
+   "x": 24,
+   "y": 10,
+   "m": 0
+  },
+  {
+   "q": 2,
+   "clk": "0:09",
+   "tip": "KOŞARAK TURNİKE",
+   "ft": 1,
+   "x": 24,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "9:07",
+   "tip": "İKİLİK",
+   "ft": 6,
+   "x": 31,
+   "y": 3,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "8:38",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 27,
+   "x": 42,
+   "y": 21,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 3,
+   "clk": "8:14",
+   "tip": "İKİLİK",
+   "ft": 5,
+   "x": 26,
+   "y": 5,
+   "m": 1
+  },
+  {
+   "q": 3,
+   "clk": "7:29",
+   "tip": "TURNİKE",
+   "ft": 2,
+   "x": 24,
+   "y": 2,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "11:27",
+   "tip": "ÜÇLÜK · SAĞ KANAT",
+   "ft": 26,
+   "x": 44,
+   "y": 20,
+   "m": 0,
+   "three": 1
+  },
+  {
+   "q": 4,
+   "clk": "8:53",
+   "tip": "PENETRE FLOATER",
+   "ft": 6,
+   "x": 26,
+   "y": 6,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "8:10",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 28,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "3:21",
+   "tip": "İKİLİK",
+   "ft": 2,
+   "x": 26,
+   "y": 3,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "2:51",
+   "tip": "İKİLİK",
+   "ft": 7,
+   "x": 28,
+   "y": 7,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "2:23",
+   "tip": "PENETRE TURNİKE",
+   "ft": 3,
+   "x": 28,
+   "y": 1,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "0:33",
+   "tip": "PENETRE TURNİKE",
+   "ft": 5,
+   "x": 22,
+   "y": 4,
+   "m": 0
+  },
+  {
+   "q": 4,
+   "clk": "0:32",
+   "tip": "TİP-İN",
+   "ft": 0,
+   "x": 25,
+   "y": 0,
+   "m": 1
+  },
+  {
+   "q": 4,
+   "clk": "0:04",
+   "tip": "PENETRE TURNİKE",
+   "ft": 5,
+   "x": 25,
+   "y": 5,
+   "m": 0
+  }
+ ],
+ "zones": {
+  "rim": "6/8",
+  "paint": "2/10",
+  "mid": "0/0",
+  "left": "0/0",
+  "top": "0/0",
+  "right": "0/2",
+  "corner": "0/0"
+ },
+ "fts": [
+  [
+   1,
+   "6:43",
+   1
+  ],
+  [
+   1,
+   "6:43",
+   0
+  ]
+ ],
+ "insights": {
+  "map": [
+   "POTA DİBİNDE 6/8 · EN GÜÇLÜ YÖN",
+   "BOYALI ALAN 2/10 · EN ZAYIF YÖN",
+   "FLOATER 0/2 · ÜÇLÜK 0/2"
+  ],
+  "quarters": [
+   "Ç3'TE 3/4 SAHA İÇİ · 6 SAYI",
+   "SON ÇEYREK 3/9 · TİP-İN İLE 105–106"
+  ],
+  "ft": "1/2 · MAÇTAKİ TEK SERİ Ç1'DE",
+  "ft_tag": "1/2",
+  "play": [
+   "9 ASİST · 4 TOP KAYBI",
+   "10 RİBAUND · 3 HÜCUM",
+   "34 DAKİKADA DOUBLE-DOUBLE"
+  ],
+  "record": [
+   "1 SAYI FARKLA KAYIP",
+   "32 SN KALA TİP-İN · 105–106",
+   "4 SN KALA TURNİKE KAÇTI"
+  ],
+  "record_title": "MAÇIN ÖZETİ"
+ },
+ "card_badge": "DOUBLE-DOUBLE",
+ "card_line": "17 SAYI · 10 RİBAUND · 9 ASİST",
+ "card_photo": "08_odak",
+ "quarters_sub": "ALPEREN SAYI · SAHA İÇİ · ROCKETS–WARRIORS",
+ "zone_tags": [
+  [
+   36.5,
+   1,
+   "rim",
+   "POTA DİBİ"
+  ],
+  [
+   8,
+   8,
+   "paint",
+   "BOYALI ALAN"
+  ],
+  [
+   44.5,
+   26,
+   "right",
+   "SAĞ KANAT"
+  ]
+ ],
+ "ft_photo": "08_odak",
+ "play_title": "ASİST VE RİBAUND",
+ "play_items": [
+  [
+   "04_pas",
+   "9",
+   "ASİST",
+   "4 TOP KAYBI"
+  ],
+  [
+   "05_ribaund-smac",
+   "10",
+   "RİBAUND",
+   "3 HÜCUM"
+  ]
+ ],
+ "final_photo": "07_eller-basta",
+ "sections": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "full"
+  ],
+  [
+   10,
+   18,
+   "groove"
+  ],
+  [
+   18,
+   26,
+   "build"
+  ],
+  [
+   26,
+   34,
+   "full"
+  ],
+  [
+   34,
+   38,
+   "break"
+  ],
+  [
+   38,
+   42,
+   "full"
+  ],
+  [
+   42,
+   46,
+   "outro"
+  ],
+  [
+   46,
+   48,
+   "outro_tail"
+  ]
+ ],
+ "hits": [
+  4,
+  26,
+  38,
+  42
+ ],
+ "whoosh": [
+  10,
+  20,
+  34
+ ],
+ "kaynak": [
+  "ESPN summary play-by-play (gameId 401910225; şut koordinatları, saatleri; tüm offsetler)",
+  "ESPN box score (34 dk, 17-10-9, 8/20, 0/2, 1/2, OREB 3, TO 4, PF 4, +/- 0); çeyrekler HOU 30-24-30-21, GSW 30-27-26-23; durum Final (core API)",
+  "VAVEL: Houston Rockets 105-106 Golden State Warriors"
+ ],
+ "shot_sfx": [
+  [
+   11.0,
+   0
+  ],
+  [
+   11.5,
+   1
+  ],
+  [
+   12.0,
+   0
+  ],
+  [
+   12.5,
+   0
+  ],
+  [
+   13.0,
+   0
+  ],
+  [
+   13.5,
+   0
+  ],
+  [
+   14.0,
+   1
+  ],
+  [
+   14.5,
+   1
+  ],
+  [
+   15.0,
+   0
+  ],
+  [
+   15.5,
+   1
+  ],
+  [
+   16.0,
+   1
+  ],
+  [
+   16.5,
+   0
+  ],
+  [
+   17.0,
+   0
+  ],
+  [
+   17.5,
+   1
+  ],
+  [
+   18.0,
+   0
+  ],
+  [
+   18.5,
+   0
+  ],
+  [
+   19.0,
+   1
+  ],
+  [
+   19.5,
+   0
+  ],
+  [
+   20.0,
+   1
+  ],
+  [
+   20.5,
+   0
+  ],
+  [
+   34.3,
+   1
+  ],
+  [
+   34.55,
+   0
+  ]
+ ],
+ "scenes": [
+  [
+   0,
+   4,
+   "intro"
+  ],
+  [
+   4,
+   10,
+   "card"
+  ],
+  [
+   10,
+   26,
+   "map"
+  ],
+  [
+   26,
+   34,
+   "quarters"
+  ],
+  [
+   34,
+   38,
+   "ft"
+  ],
+  [
+   38,
+   42,
+   "play"
+  ],
+  [
+   42,
+   48,
+   "final"
+  ]
+ ],
+ "shot_t0": 11.0,
+ "shot_dt": 0.5,
+ "zone_t": 22.0
+}
