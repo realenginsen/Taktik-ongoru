@@ -350,6 +350,12 @@
       "week": "2026-W53",
       "file": "stories/music/gunesli_22975.mp3",
       "neden": "Büyükçekmece'de hava parçalı bulutlu/güneşli: hesap sahibinin güneşli hava parçası."
+    },
+    {
+      "date": "2027-01-01",
+      "week": "2026-W53",
+      "file": "stories/music/gunesli_22975.mp3",
+      "neden": "Büyükçekmece'de hava güneşli: hesap sahibinin güneşli hava parçası."
     }
   ]
 }
