@@ -56,6 +56,12 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 
 - TEMPO (hesap sahibi 11.12: "taktik anlatımı yavaşlat, 90 sn'ye kadar çık, ek süreyi saha içine ver"): `M.reel.speed: .55` (oyun ağır çekim), `teleSlow: 2.2` (çizimler yavaş), `shape.beats: 32`, her senaryoda `freeze.pad: 4–6` (anlatımdan sonra donmuş çizimi izleme payı, vuruş). Senaryo anlatımı 3–4 cümle: mekanizma → boşluk → kim kullanır. Taktik sahnelerde `VO_SPEED=0.94` ile üret. Toplam en fazla 60 sn (hesap sahibi, 02.01.2027; eski 80–90 sn hedefi geçersiz, eyp_gs.js 88 sn'lik eski örnek).
 
+### Yeni klon referansları (2 Ocak 2027, hesap sahibi onayladı)
+- `voice/config.json` artık `voice/demiralp_0102/` kayıtlarını kullanır (Demiralp'in 2 Ocak kaydı, Şükran Cd. 148 sn): default/analiz = akıcı taktik anlatım (9,7 sn),
+  enerjik = kapak, tahmin = skor tahmini, kapanis = yorum çağrısı. Aşağıdaki 21.12 referansları (ref.wav, ref_enerjik.wav) yedek olarak duruyor.
+- Yeni ses biraz hızlı ve akıcı: Konya–GS'de anlatım 45 sn tuttu; kalan süreyi `freeze.pad` ve `shape.beats` ile saha içine ver (toplam 58–60 sn).
+- Bellek: `voice.py gen`'i `VO_BATCH=2` ile çalıştır (4'lük partide bulut makinede bellek yetmedi), render ile aynı anda çalıştırma.
+
 ### Ses ve altyazı güncellemesi (21.12.2026, hesap sahibinin isteği)
 - Klon referansları hesap sahibinin 21.12'de gönderdiği iki yeni kayıt: `voice/ref.wav` = kayit_6 (Şükran Cd. 5) ilk 9 sn, akıcı anlatım (default);
   `voice/ref_enerjik.wav` = kayit_5 (Şükran Cd. 4) ilk 6,8 sn — cover/verdict/cta. Eski referanslar `voice/arsiv/`. Tam kayıtlar `voice/yeni/`.
