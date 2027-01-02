@@ -6,7 +6,8 @@ Hesap sahibi bu akışı 11 Aralık 2026'da onayladı: videolar onay beklemeden 
 - Video toplam **60 saniyeyi GEÇMEZ** (eski 70–90 / 80–90 sn hedefleri geçersiz; `eyp_gs.js` 88 sn, süresini örnek alma). Birleştirmeden sonra `ffprobe` ile süreyi ölç; 60'ı aşıyorsa paylaşmadan kısalt.
 - Sığdırmak için anlatımı hızlandırma; önce rakam kartlarını azalt, sonra metni kısalt, yine sığmazsa 3 varyasyonu 2'ye indir.
 - Her paylaşımda `user_tags` içine hesap sahibi de eklenir: `realenginsen` (açıklama metnine yazma). 2 Ocak 2027'de bu etiket "Invalid user id" hatası verdi: hata alırsan videonun yayınlanmadığını doğrula, sonra bir kez `realenginsen` olmadan (yalnız kulüp etiketleriyle) paylaş ve bitiş mesajında belirt.
-- Hesap sahibinden not: "Selam! Konyaspor–Galatasaray'ı deneme yapıp kurguyu yeniden konuşalım, geliyorum." Kurgu henüz değişmedi; sohbette yeni karar çıkarsa bu dosya güncellenir.
+- **ONAYLI KURGU (hesap sahibi, 2 Ocak 2027; Konya–GS denemesi "ok"):** `matches/kon_gs.js` yeni örnek kurgudur (59,5 sn). Sıra: kapak → 1 rakam kartı → diziliş + maç içi yerleşim (`shape.beats` ≈ 24, `inGame.at` 7 vuruş) → 2 varyasyon (biri GS/favori tarafın yolu, biri rakibin yolu; `freeze.pad` 1–2) → skor tahmini → yorum çağrısı. Puan durumu yalnız lig maçında ve süre kalırsa. Anlatım kısa: dizilişte 2 cümle, varyasyonda 2–3 cümle. Süreyi render'dan önce `sceneList()` toplamıyla ölç (hedef 58–60 sn); fazlaysa önce pad, sonra anlatım cümlesi kısalt.
+- Seslendirme klonu: hesap sahibi Demiralp ile yeni referans kayıtları hazırlıyor; `voice/config.json` güncellenene kadar mevcut referanslar kullanılır.
 
 Tüm içerik Türkçe, saat dilimi Europe/Istanbul (TSİ). Yeni zamanlanmış görev oluşturma (tek istisna: aşağıdaki "saat değiştiyse").
 
