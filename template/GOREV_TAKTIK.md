@@ -5,7 +5,7 @@ Hesap sahibi bu akışı 11 Aralık 2026'da onayladı: videolar onay beklemeden 
 **GÜNCEL (hesap sahibi, 2 Ocak 2027) — aşağıdaki ve README'deki daha eski süre kurallarından önce gelir:**
 - Video toplam **60 saniyeyi GEÇMEZ** (eski 70–90 / 80–90 sn hedefleri geçersiz; `eyp_gs.js` 88 sn, süresini örnek alma). Birleştirmeden sonra `ffprobe` ile süreyi ölç; 60'ı aşıyorsa paylaşmadan kısalt.
 - Sığdırmak için anlatımı hızlandırma; önce rakam kartlarını azalt, sonra metni kısalt, yine sığmazsa 3 varyasyonu 2'ye indir.
-- Her paylaşımda `user_tags` içine hesap sahibi de eklenir: `realenginsen` (açıklama metnine yazma).
+- Her paylaşımda `user_tags` içine hesap sahibi de eklenir: `realenginsen` (açıklama metnine yazma). 2 Ocak 2027'de bu etiket "Invalid user id" hatası verdi: hata alırsan videonun yayınlanmadığını doğrula, sonra bir kez `realenginsen` olmadan (yalnız kulüp etiketleriyle) paylaş ve bitiş mesajında belirt.
 - Hesap sahibinden not: "Selam! Konyaspor–Galatasaray'ı deneme yapıp kurguyu yeniden konuşalım, geliyorum." Kurgu henüz değişmedi; sohbette yeni karar çıkarsa bu dosya güncellenir.
 
 Tüm içerik Türkçe, saat dilimi Europe/Istanbul (TSİ). Yeni zamanlanmış görev oluşturma (tek istisna: aşağıdaki "saat değiştiyse").
