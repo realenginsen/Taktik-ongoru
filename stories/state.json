@@ -199,6 +199,13 @@
       "file": "stories/2027-01-01_08.mp4",
       "music": "stories/music/gunesli_22975.mp3",
       "weather": "gunes 13°C"
+    },
+    {
+      "media_id": "18226912594353757",
+      "posted_at": "2027-01-02T08:00:58+03:00",
+      "file": "stories/2027-01-02_08.mp4",
+      "music": "stories/music/gunesli_22975.mp3",
+      "weather": "parcali 15°C"
     }
   ],
   "music_log": [
