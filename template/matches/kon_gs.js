@@ -88,7 +88,7 @@ M.reel = {
     { big: '0-4', kick: "EKİMDE KONYA'DA · 10. HAFTA", line: "GS ligde Konya'yı 4-0 yendi; ilk iki gol duran toptan geldi.", src: 'Kaynak: Yeni Asır, Hürriyet (İlhan Palut)', side: 'a' }
   ],
   shape: {
-    beats: 24,
+    beats: 26,
     kicker: "OLASI 11'LER", head: '4-4-2 KARŞISINDA 4-2-3-1',
     missing: [{ pid: 'den', lab: 'OSİMHEN YOK', ly: 74, lx: -150 }, { pid: 'bar', lab: 'LEÃO YOK', ly: -74, lx: 60 }],
     note: "Muhtemel 11'ler henüz açıklanmadı; iki takımda da son lig maçı 11'i. GS'de Osimhen ve Leão sakat, Lemina bel sakatlığı yaşıyor.",
@@ -113,7 +113,7 @@ M.reel = {
   altShort: "İkinci gol gelmez ve GS geç dakikalarda duran top verirse, Konya arka direkten skoru 1-2'ye taşır."
 };
 Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'JAKOBS DIŞTAN, TORREIRA ARKADAN', result: 'BOŞ ADAM',
-  freeze: { at: 1.5, lead: 0, beats: 8, pad: 1, focus: ['jak', 'bar', 'ahm', 'tor'],
+  freeze: { at: 1.5, lead: 0, beats: 8, pad: 3, focus: ['jak', 'bar', 'ahm', 'tor'],
     note: "Alanya maçındaki gol: Jakobs soldan ortaladı, Barış Alper çevirdi, Torreira arkadan gelip attı (Aydınlık).",
     draw: [
       { k: 'circle', a: 'ahm', r: 5, c: 'danger', at: 0, d: .35, lab: 'İKİ ADAM ARASINDA', lx: 60, ly: 140 },
@@ -121,7 +121,7 @@ Object.assign(M.scen[0], { side: 'a', kicker2: 'GALATASARAY', head: 'JAKOBS DIŞ
       { k: 'arrow', a: 'jak', b: [.55, .79], c: 'acc', bend: .12, at: 1.0, d: .4, dash: true, lab: 'GERİ PAS', lx: 20, ly: -70 }
     ] } });
 Object.assign(M.scen[1], { side: 'h', kicker2: 'KONYASPOR', head: 'ARKA DİREKTE MULEKA', result: 'TEHLİKE',
-  freeze: { at: 1.7, lead: 0, beats: 8, pad: 2, focus: ['tur', 'jak', 'mul', 'sal'],
+  freeze: { at: 1.7, lead: 0, beats: 8, pad: 4, focus: ['tur', 'jak', 'mul', 'sal'],
     note: "Muleka, Gaziantep'e karşı Türüç'ün sağdan ortasına arka direkte kafayla gol attı (NTV).",
     draw: [
       { k: 'zone', pts: [[.74, .20], [.96, .20], [.96, .36], [.74, .36]], c: 'danger', at: 0, d: .35, lab: "JAKOBS'UN ARKASI", lx: -130, ly: 120 },
