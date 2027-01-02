@@ -2,6 +2,12 @@
 
 Bu dosyayı, haftalık plan görevinin her maç için kurduğu **tek seferlik** zamanlanmış görev okur ve uygular.
 Hesap sahibi bu akışı 11 Aralık 2026'da onayladı: videolar onay beklemeden @demiralpgoals'ta paylaşılır.
+**GÜNCEL (hesap sahibi, 2 Ocak 2027) — aşağıdaki ve README'deki daha eski süre kurallarından önce gelir:**
+- Video toplam **60 saniyeyi GEÇMEZ** (eski 70–90 / 80–90 sn hedefleri geçersiz; `eyp_gs.js` 88 sn, süresini örnek alma). Birleştirmeden sonra `ffprobe` ile süreyi ölç; 60'ı aşıyorsa paylaşmadan kısalt.
+- Sığdırmak için anlatımı hızlandırma; önce rakam kartlarını azalt, sonra metni kısalt, yine sığmazsa 3 varyasyonu 2'ye indir.
+- Her paylaşımda `user_tags` içine hesap sahibi de eklenir: `realenginsen` (açıklama metnine yazma).
+- Hesap sahibinden not: "Selam! Konyaspor–Galatasaray'ı deneme yapıp kurguyu yeniden konuşalım, geliyorum." Kurgu henüz değişmedi; sohbette yeni karar çıkarsa bu dosya güncellenir.
+
 Tüm içerik Türkçe, saat dilimi Europe/Istanbul (TSİ). Yeni zamanlanmış görev oluşturma (tek istisna: aşağıdaki "saat değiştiyse").
 
 ## 0) Maç hâlâ geçerli mi
@@ -20,7 +26,7 @@ Tüm içerik Türkçe, saat dilimi Europe/Istanbul (TSİ). Yeni zamanlanmış g�
 - Gol canlandırma YAPMA ("geçen maç X kafa golü attı, yine atar" analiz değildir). Maçı analiz et: iki takımın sistemi, güçlü/zayıf yönleri, teknik direktörlerin açıklamaları, son maçlarda gollerin hangi mekanizmayla atılıp yendiği, eksiklerin yarattığı boşluk, kilit eşleşmeler; bu iki sistem karşılaşınca sahada ne olur?
 - Maç içi yerleşim (RL.shape.inGame): kadrolar verildikten sonra AYNI ekranda oyuncular, o maçta ağırlıklı oynayacakları yerlere kayar (savunma çizgisinin yüksekliği, ön liberonun stoperlerin arasına düşmesi, beklerin kanada çıkması, kanatların içe kayması; rakibin 5-3-1-1 gibi geriye yaslanması). Her maç farklıdır; yerleşimi o maçın verisine göre kur ve anlatımda açıkla. Ölçü (measure) otomatik hesaplanır.
 - 3 taktik varyasyon, her biri FARKLI mekanizma: blok kayması ve karşı kanat, çizgiler arası/ara bölge, pres kırılması, geçiş, bindirme, duran top organizasyonu vb. Takım hatlarını spec.bands ile kayan şeritler olarak göster. Sonuç damgası "GOL" değil, durumu anlatan kısa ifade (BOŞ KANAT, BOŞ ADAM, TEHLİKE vb.). En az bir varyasyon zayıf tarafın yolunu göstersin.
-- TEMPO: saha içi taktik anlatım (maç içi yerleşim + 3 varyasyon) yavaş ve anlaşılır. Video 80–90 sn; ek süreyi saha içi anlatıma ver (kapak/puan/rakam kartlarını uzatma). README'deki tempo ayarlarını eyp_gs.js örneğindeki gibi kullan.
+- TEMPO: saha içi taktik anlatım (maç içi yerleşim + 3 varyasyon) yavaş ve anlaşılır. Video en fazla 60 sn; sürenin çoğunu saha içi anlatıma ver (kapak/puan/rakam kartlarını uzatma). README'deki tempo ayarlarını eyp_gs.js örneğindeki gibi kullan.
 - Rakam kartları (2–3) hikâyeye hizmet etsin; tüm rakamlar kaynaklı. Opta olasılığı varsa kullan, yoksa basın tahmini/form. Bahis tavsiyesi verme.
 
 ## 3) Video
@@ -32,7 +38,7 @@ Tüm içerik Türkçe, saat dilimi Europe/Istanbul (TSİ). Yeni zamanlanmış g�
 - Adres: `https://raw.githubusercontent.com/realenginsen/Taktik-ongoru/main/videos/<dosya>.mp4` — `curl -sI` ile HTTP 200 doğrula.
 
 ## 4) Instagram'a paylaş (onay bekleme)
-Windsor.ai for Social Media: execute_action, connector "instagram", account "17841424127723501", action "create_video_post", params: video_url = yukarıdaki adres, share_to_feed = true, thumb_offset = 1800, user_tags = iki takımın resmî Instagram hesapları (TheSportsDB ya da kulübün resmî sitesinden doğrula; doğrulanamayanı ekleme), caption = maç adı, turnuva/hafta, tarih/saat (TSİ), stat; 3–4 cümlelik taktik öngörü (maç içi yerleşim + ana varyasyon + rakibin yolu), skor tahmini ve alternatif, "Bu bir tahmindir, bahis tavsiyesi değildir.", "Sen ne diyorsun? Skorunu yorumlara yaz 👇" ve 5–8 hashtag (#maçöngörüsü #taktikanaliz + takım/lig). En fazla 2200 karakter.
+Windsor.ai for Social Media: execute_action, connector "instagram", account "17841424127723501", action "create_video_post", params: video_url = yukarıdaki adres, share_to_feed = true, thumb_offset = 1800, user_tags = `realenginsen` (her zaman) + iki takımın resmî Instagram hesapları (TheSportsDB ya da kulübün resmî sitesinden doğrula; doğrulanamayanı ekleme), caption = maç adı, turnuva/hafta, tarih/saat (TSİ), stat; 3–4 cümlelik taktik öngörü (maç içi yerleşim + ana varyasyon + rakibin yolu), skor tahmini ve alternatif, "Bu bir tahmindir, bahis tavsiyesi değildir.", "Sen ne diyorsun? Skorunu yorumlara yaz 👇" ve 5–8 hashtag (#maçöngörüsü #taktikanaliz + takım/lig). En fazla 2200 karakter.
 Windsor erişilemezse ya da paylaşım başarısız olursa: videoyu SendUserFile ile, caption'ı SendUserMessage ile gönder, hatayı bir cümleyle yaz ve PushNotification ile bildir.
 
 ## 5) Bitiş

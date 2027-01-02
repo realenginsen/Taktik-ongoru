@@ -37,7 +37,7 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 ### Seslendirme kuralları (M.vo, v3 sahne adları)
 - Anahtarlar: `cover, hook, table, stat1, stat2, .., shape, s1, s2, .., duel, verdict, cta` (olmayan sahneyi yazma).
 - Her sahne 1–2 kısa cümle, konuşma dili, enerjik; ekrandaki metni aynen okuma, en çarpıcı bilgiyi söyle. cover ≤ 9 kelime, hook ≤ 16,
-  stat ≤ 12, senaryo ≤ 22, verdict ≤ 26, cta: "Sen ne diyorsun? Skorunu yorumlara yaz!". Toplam video 70–90 sn.
+  stat ≤ 12, senaryo ≤ 22, verdict ≤ 26, cta: "Sen ne diyorsun? Skorunu yorumlara yaz!". Toplam video en fazla 60 sn (hesap sahibi, 02.01.2027).
 - Yazım: ekranda görünen{okunan}: "2-1{iki bir}", "Tzolis{Tsolis}". Yabancı isimlerin okunuşu `../voice/lexicon.json`'da (yeni isim gerekirse ekle).
   Rakamları mümkünse yazıyla yaz ("on beş puan").
 - "gol" kelimesi açık/ince L ile okunmalı (hesap sahibinin uyarısı). Referans kayıtta doğru söyleniyor; kalite kontrolü bozuk cümleyi yeniden üretir.
@@ -54,7 +54,7 @@ ffmpeg -i joined.mp4 -i audio_<kod>_vo.wav -map 0:v -map 1:a -c:v libx264 -prese
 - Armalar: logos/ içinde Süper Lig 18 kulüp + lig_sl ve Avrupa büyükleri (rma, bar, atm, bay, ars, che, liv, mun, mci, int, mil, juv, bvb, psg); hesap sahibinin gönderdiği görsellerden kesildi.
 - Örnek tam maç dosyası: matches/eyp_gs.js.
 
-- TEMPO (hesap sahibi 11.12: "taktik anlatımı yavaşlat, 90 sn'ye kadar çık, ek süreyi saha içine ver"): `M.reel.speed: .55` (oyun ağır çekim), `teleSlow: 2.2` (çizimler yavaş), `shape.beats: 32`, her senaryoda `freeze.pad: 4–6` (anlatımdan sonra donmuş çizimi izleme payı, vuruş). Senaryo anlatımı 3–4 cümle: mekanizma → boşluk → kim kullanır. Taktik sahnelerde `VO_SPEED=0.94` ile üret. Hedef toplam 80–90 sn (eyp_gs.js: 88 sn).
+- TEMPO (hesap sahibi 11.12: "taktik anlatımı yavaşlat, 90 sn'ye kadar çık, ek süreyi saha içine ver"): `M.reel.speed: .55` (oyun ağır çekim), `teleSlow: 2.2` (çizimler yavaş), `shape.beats: 32`, her senaryoda `freeze.pad: 4–6` (anlatımdan sonra donmuş çizimi izleme payı, vuruş). Senaryo anlatımı 3–4 cümle: mekanizma → boşluk → kim kullanır. Taktik sahnelerde `VO_SPEED=0.94` ile üret. Toplam en fazla 60 sn (hesap sahibi, 02.01.2027; eski 80–90 sn hedefi geçersiz, eyp_gs.js 88 sn'lik eski örnek).
 
 ### Ses ve altyazı güncellemesi (21.12.2026, hesap sahibinin isteği)
 - Klon referansları hesap sahibinin 21.12'de gönderdiği iki yeni kayıt: `voice/ref.wav` = kayit_6 (Şükran Cd. 5) ilk 9 sn, akıcı anlatım (default);
